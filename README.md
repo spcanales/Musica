@@ -1,8 +1,26 @@
-# Musica 1.3.0 para macOS
+<div align="center">
+  <img src="assets/icon-256.png" alt="Icono de Musica" width="116">
+  <h1>Musica para macOS</h1>
+  <p>Tu biblioteca local, YouTube Music y SoundCloud en un reproductor para Mac con Apple Silicon.</p>
+  <p>
+    <a href="https://github.com/spcanales/Musica/releases/download/v1.3.0/Musica-1.3.0-macOS-arm64.zip"><img src="assets/descargar-mac.svg" width="264" alt="Descargar Musica para Mac con Apple Silicon"></a>
+  </p>
+  <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y novedades</a> · v1.3.0 · ZIP de 48,7 MiB · arm64</p>
+</div>
 
-Musica es un reproductor en Rust para Mac con Apple Silicon. Reproduce archivos locales y permite buscar y escuchar audio de YouTube Music y SoundCloud. Usa egui, CoreAudio y un puente Swift para los controles multimedia de macOS.
+<a href="assets/biblioteca.png"><img src="assets/biblioteca.png" width="100%" alt="Biblioteca de Musica con búsqueda local, canciones, álbumes, artistas y controles de reproducción"></a>
 
-**Basado en [Senthym](https://github.com/fabox-os/Senthym) de fabox-os.** Esta adaptación parte de [Senthym 1.2.0](https://github.com/fabox-os/Senthym/tree/75accd2d0192870e605e7fb1908357f97f4d2fda) y conserva la [licencia GPL-3.0](LICENSE) y la [documentación original](UPSTREAM.md).
+| Escuchar en línea | Cola de reproducción |
+|:---:|:---:|
+| [![Accesos a YouTube Music y SoundCloud](assets/inicio.png)](assets/inicio.png) | [![Pista actual y próximas canciones de la cola](assets/cola.png)](assets/cola.png) |
+
+## Instalación
+
+1. Descarga el ZIP para **Mac con Apple Silicon** y descomprímelo.
+2. Si ya usas Musica, cierra la app. Arrastra `Musica.app` a **Aplicaciones**.
+3. Para el streaming directo y el inicio rápido, instala FFmpeg, Node.js y Python 3. Si usas Homebrew, ejecuta `brew install ffmpeg node python`.
+
+El paquete tiene firma local ad hoc y carece de notarización de Apple. macOS puede mostrar una advertencia al abrirlo.
 
 ## Uso
 
@@ -31,7 +49,11 @@ La versión 1.3 incluye en `macos/runtime` las dependencias del proceso auxiliar
 
 El catálogo y la disponibilidad dependen de los servicios externos, la región y la cuenta. Las letras en línea pueden enviar título, artista y álbum al proveedor. Usa solo contenido al que tengas derecho de acceso.
 
-## Cambios de esta edición
+## Proyecto y licencia
+
+Musica está basado en [Senthym](https://github.com/fabox-os/Senthym) de fabox-os. Esta adaptación parte de [Senthym 1.2.0](https://github.com/fabox-os/Senthym/tree/75accd2d0192870e605e7fb1908357f97f4d2fda) y conserva la [licencia GPL-3.0](LICENSE) y la [documentación original](UPSTREAM.md). Usa Rust, egui, CoreAudio y un puente Swift para los controles multimedia de macOS.
+
+### Cambios de esta edición
 
 - Arranque en español con tema Musica, pantalla local y carga diferida del catálogo.
 - Importación en segundo plano con deduplicación por ruta y búsqueda indexada en memoria.
@@ -40,7 +62,7 @@ El catálogo y la disponibilidad dependen de los servicios externos, la región 
 - Se guarda el progreso por separado y se conservan hasta 300 pistas de la cola alrededor de la canción activa.
 - Radio automática desactivada de inicio. La actualización de la app original queda desactivada para conservar esta edición.
 
-Los datos se guardan en `~/Library/Application Support/Musica` y `~/Library/Caches/Musica`. La instalación utiliza firma local ad hoc y carece de notarización de Apple.
+Los datos se guardan en `~/Library/Application Support/Musica` y `~/Library/Caches/Musica`.
 
 ## Compilación
 
@@ -58,7 +80,6 @@ Prueba opcional de la app compilada con biblioteca temporal, audio silencioso y 
 ```sh
 python3 macos/smoke.py
 ```
-
 
 Prueba de integración de streaming con dos fragmentos de voz de la NASA, sin cuenta y con el volumen de la app a cero
 
