@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleDevelopmentRegion</key><string>es</string>
+  <key>CFBundleName</key><string>Musica</string>
+  <key>CFBundleDisplayName</key><string>Musica</string>
+  <key>CFBundleIdentifier</key><string>local.musica.player</string>
+  <key>CFBundleExecutable</key><string>Musica</string>
+  <key>CFBundleIconFile</key><string>Musica.icns</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>1.3.0</string>
+  <key>CFBundleVersion</key><string>2</string>
+  <key>LSMinimumSystemVersion</key><string>11.0</string>
+  <key>LSApplicationCategoryType</key><string>public.app-category.music</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSHumanReadableCopyright</key><string>Musica · Basado en Senthym de fabox-os · GPL-3.0</string>
+  <key>NSMusicUsageDescription</key><string>Para leer los archivos de música que selecciones.</string>
+</dict></plist>

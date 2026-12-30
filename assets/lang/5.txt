@@ -1,0 +1,922 @@
+Couldn't reach GitHub ({})
+Sem ligação ao GitHub ({})
+No se pudo conectar a GitHub ({})
+GitHub injoignable ({})
+Fikk ikke kontakt med GitHub ({})
+Kunde inte nå GitHub ({})
+GitHub niet bereikbaar ({})
+GitHub irraggiungibile ({})
+GitHub недоступний ({})
+无法连接 GitHub（{}）
+GitHub 연결 실패 ({})
+GitHub に接続できません（{}）
+
+GitHub's answer had no version
+A resposta do GitHub não tinha versão
+GitHub no indicó versión
+Réponse GitHub sans version
+GitHub-svaret manglet versjon
+GitHubs svar saknade version
+Geen versie in GitHub-antwoord
+Risposta GitHub senza versione
+GitHub не вказав версію
+GitHub 响应中没有版本
+GitHub 응답에 버전 없음
+GitHub の応答に版がありません
+
+This release has no package for how Musica is installed here
+Esta versão não tem pacote para esta instalação
+Esta versión no tiene paquete para tu instalación
+Pas de paquet pour cette installation
+Ingen pakke for denne installasjonen
+Inget paket för denna installation
+Geen pakket voor deze installatie
+Nessun pacchetto per questa installazione
+Немає пакета для цієї інсталяції
+此版本没有适合当前安装方式的安装包
+이 설치 방식용 패키지가 없습니다
+この環境向けのパッケージがありません
+
+Couldn't download the update ({})
+Falha ao transferir a atualização ({})
+No se pudo descargar ({})
+Échec du téléchargement ({})
+Kunne ikke laste ned ({})
+Kunde inte ladda ner ({})
+Update downloaden mislukt ({})
+Download fallito ({})
+Не вдалося завантажити ({})
+无法下载更新（{}）
+업데이트 다운로드 실패 ({})
+更新を取得できません（{}）
+
+The download stopped ({})
+A transferência parou ({})
+La descarga se detuvo ({})
+Téléchargement interrompu ({})
+Nedlastingen stoppet ({})
+Nedladdningen avbröts ({})
+Download gestopt ({})
+Download interrotto ({})
+Завантаження зупинено ({})
+下载中断（{}）
+다운로드 중단 ({})
+ダウンロードが停止（{}）
+
+The download is bigger than it should be, so it was thrown away
+O ficheiro era grande demais e foi descartado
+La descarga era demasiado grande y se descartó
+Fichier trop gros, il a été supprimé
+Filen var for stor og ble slettet
+Filen var för stor och kastades
+Download te groot en verwijderd
+File troppo grande, eliminato
+Файл завеликий і видалений
+下载文件过大，已丢弃
+파일이 예상보다 커서 삭제함
+サイズ超過のため破棄しました
+
+The download is incomplete, please try again
+Transferência incompleta, tente de novo
+Descarga incompleta, inténtalo de nuevo
+Téléchargement incomplet, réessayez
+Ufullstendig nedlasting, prøv igjen
+Ofullständig nedladdning, försök igen
+Download onvolledig, probeer opnieuw
+Download incompleto, riprova
+Неповне завантаження, спробуйте ще
+下载不完整，请重试
+다운로드 미완료, 다시 시도하세요
+不完全です。再試行してください
+
+The download doesn't match its checksum, so it was not kept
+O checksum não confere, ficheiro removido
+El checksum no coincide, se descartó
+Somme de contrôle invalide, fichier rejeté
+Sjekksummen stemte ikke, filen forkastet
+Kontrollsumman stämde inte, filen kastad
+Checksum klopt niet, bestand verwijderd
+Checksum errato, file scartato
+Контрольна сума не збігається
+校验和不匹配，已丢弃
+체크섬 불일치로 삭제함
+チェックサム不一致のため破棄
+
+Downloaded. Run the new AppImage to update.
+Transferido. Execute o novo AppImage.
+Descargado. Ejecuta el nuevo AppImage.
+Téléchargé. Lancez le nouvel AppImage.
+Lastet ned. Kjør den nye AppImage-filen.
+Nedladdad. Kör nya AppImage-filen.
+Gedownload. Start de nieuwe AppImage.
+Scaricato. Avvia il nuovo AppImage.
+Завантажено. Запустіть новий AppImage.
+已下载，运行新的 AppImage 完成更新。
+다운로드 완료. 새 AppImage를 실행하세요.
+取得しました。新しい AppImage を実行。
+
+Couldn't replace the AppImage ({})
+Não deu para trocar o AppImage ({})
+No se pudo reemplazar el AppImage ({})
+Remplacement de l'AppImage impossible ({})
+Kunne ikke erstatte AppImage ({})
+Kunde inte ersätta AppImage ({})
+AppImage vervangen mislukt ({})
+Impossibile sostituire l'AppImage ({})
+Не вдалося замінити AppImage ({})
+无法替换 AppImage（{}）
+AppImage 교체 실패 ({})
+AppImage を置換できません（{}）
+
+Updated. Opening the new version…
+Atualizado. A abrir a nova versão…
+Actualizado. Abriendo la nueva versión…
+Mis à jour. Ouverture…
+Oppdatert. Åpner ny versjon…
+Uppdaterad. Öppnar nya versionen…
+Bijgewerkt. Nieuwe versie openen…
+Aggiornato. Apro la nuova versione…
+Оновлено. Відкриваю нову версію…
+已更新，正在打开新版本…
+업데이트 완료. 새 버전 여는 중…
+更新しました。新版を起動中…
+
+Downloaded. Close Musica and run the new file to update.
+Transferido. Feche o Musica e execute o novo ficheiro.
+Descargado. Cierra Musica y ejecuta el nuevo archivo.
+Téléchargé. Fermez Musica et lancez le nouveau fichier.
+Lastet ned. Lukk Musica og kjør den nye filen.
+Nedladdad. Stäng Musica och kör nya filen.
+Gedownload. Sluit Musica en start het nieuwe bestand.
+Scaricato. Chiudi Musica e avvia il nuovo file.
+Завантажено. Закрийте Musica і запустіть новий файл.
+已下载，关闭 Musica 后运行新文件。
+다운로드 완료. Musica을 닫고 새 파일을 실행하세요.
+取得しました。Musica を閉じて新ファイルを実行。
+
+Downloaded. Drag the new Musica over the old one, then open it.
+Transferido. Arraste o novo Musica sobre o antigo e abra.
+Descargado. Arrastra el nuevo Musica sobre el antiguo.
+Téléchargé. Glissez le nouveau Musica sur l'ancien.
+Lastet ned. Dra ny Musica over den gamle.
+Nedladdad. Dra nya Musica över den gamla.
+Gedownload. Sleep de nieuwe Musica over de oude.
+Scaricato. Trascina il nuovo Musica sul vecchio.
+Завантажено. Перетягніть новий Musica на старий.
+已下载，将新版 Musica 拖到旧版上替换后打开。
+다운로드 완료. 새 Musica을 기존 위에 덮어쓴 뒤 여세요.
+新しい Musica を古い方へドラッグして開いてください。
+
+Downloaded. Finish the install in the window that opened, then open Musica again.
+Transferido. Conclua na janela aberta e reabra o Musica.
+Descargado. Termina en la ventana abierta y reabre Musica.
+Téléchargé. Terminez l'installation, puis rouvrez Musica.
+Lastet ned. Fullfør i vinduet og åpne Musica igjen.
+Nedladdad. Slutför i fönstret och öppna Musica igen.
+Gedownload. Rond af in het venster en open Musica opnieuw.
+Scaricato. Completa nella finestra e riapri Musica.
+Завантажено. Завершіть у вікні та відкрийте Musica.
+已下载，请在打开的窗口完成安装后重新打开 Musica。
+다운로드 완료. 열린 창에서 설치 후 Musica을 다시 여세요.
+開いた画面で導入後、Musica を再起動。
+
+Windows program
+Programa Windows
+Programa Windows
+Programme Windows
+Windows-program
+Windows-program
+Windows-programma
+Programma Windows
+Програма Windows
+Windows 程序
+Windows 프로그램
+Windows アプリ
+
+this copy
+esta cópia
+esta copia
+cette copie
+denne kopien
+denna kopia
+deze kopie
+questa copia
+ця копія
+当前副本
+이 사본
+このコピー
+
+the server refused the request
+o servidor recusou o pedido
+el servidor rechazó la solicitud
+le serveur a refusé
+serveren avviste forespørselen
+servern nekade begäran
+server weigerde de aanvraag
+il server ha rifiutato
+сервер відхилив запит
+服务器拒绝了请求
+서버가 요청을 거부함
+サーバーが拒否しました
+
+Enter a server address and a username.
+Indique o endereço e o utilizador.
+Escribe la dirección y el usuario.
+Saisissez adresse et utilisateur.
+Skriv inn adresse og brukernavn.
+Ange adress och användarnamn.
+Vul adres en gebruikersnaam in.
+Inserisci indirizzo e nome utente.
+Вкажіть адресу й користувача.
+请输入服务器地址和用户名。
+서버 주소와 사용자 이름을 입력하세요.
+アドレスとユーザー名を入力。
+
+Not connected to a server
+Sem ligação ao servidor
+Sin conexión a servidor
+Aucun serveur connecté
+Ikke koblet til server
+Inte ansluten till server
+Niet verbonden
+Nessun server collegato
+Сервер не під’єднано
+未连接服务器
+서버에 연결되지 않음
+サーバー未接続
+
+Signed out
+Sessão terminada
+Sesión cerrada
+Déconnecté
+Logget ut
+Utloggad
+Uitgelogd
+Disconnesso
+Вихід виконано
+已退出
+로그아웃됨
+ログアウトしました
+
+YouTube says this browser isn't signed in. Sign in to music.youtube.com there, then connect again.
+O YouTube diz que o navegador não tem sessão. Entre em music.youtube.com e volte a ligar.
+YouTube indica que no hay sesión en el navegador. Entra en music.youtube.com y conecta.
+YouTube : navigateur non connecté. Connectez-vous à music.youtube.com puis réessayez.
+YouTube sier nettleseren ikke er innlogget. Logg inn på music.youtube.com og koble til igjen.
+YouTube säger att webbläsaren inte är inloggad. Logga in på music.youtube.com och anslut igen.
+Volgens YouTube niet ingelogd. Log in op music.youtube.com en verbind opnieuw.
+YouTube: browser non connesso. Accedi a music.youtube.com e ricollega.
+YouTube: браузер без входу. Увійдіть на music.youtube.com і під’єднайте знову.
+YouTube 显示此浏览器未登录。请登录 music.youtube.com 后重新连接。
+이 브라우저에 로그인이 없습니다. music.youtube.com 로그인 후 다시 연결하세요.
+このブラウザは未ログインです。music.youtube.com にログイン後、再接続。
+
+No Google sign-in found in that browser. Sign in to music.youtube.com there first, then try again.
+Sem sessão Google nesse navegador. Entre em music.youtube.com e tente de novo.
+No hay sesión de Google en ese navegador. Entra en music.youtube.com y reintenta.
+Aucune session Google dans ce navigateur. Connectez-vous puis réessayez.
+Ingen Google-innlogging i nettleseren. Logg inn på music.youtube.com og prøv igjen.
+Ingen Google-inloggning i webbläsaren. Logga in på music.youtube.com och försök igen.
+Geen Google-login in die browser. Log in op music.youtube.com en probeer opnieuw.
+Nessun accesso Google nel browser. Accedi a music.youtube.com e riprova.
+У браузері немає входу Google. Увійдіть на music.youtube.com і повторіть.
+该浏览器未找到 Google 登录。请先登录 music.youtube.com 再试。
+해당 브라우저에 Google 로그인이 없습니다. music.youtube.com 로그인 후 재시도.
+Google ログインがありません。music.youtube.com にログインして再試行。
+
+couldn't read the browser's sign-in
+não deu para ler a sessão do navegador
+no se pudo leer la sesión del navegador
+lecture de la session impossible
+kunne ikke lese innloggingen
+kunde inte läsa inloggningen
+browsersessie niet leesbaar
+impossibile leggere l'accesso
+не вдалося прочитати вхід
+无法读取浏览器登录信息
+브라우저 로그인 읽기 실패
+ブラウザのログインを読めません
+
+Not signed in with Google
+Sem sessão Google
+Sin sesión de Google
+Non connecté à Google
+Ikke logget inn med Google
+Inte inloggad med Google
+Niet ingelogd bij Google
+Accesso Google assente
+Немає входу Google
+未使用 Google 登录
+Google 로그인 안 됨
+Google 未ログイン
+
+YouTube Music didn't return a library for this account. Check you're signed in to music.youtube.com in that browser.
+O YouTube Music não devolveu biblioteca. Confirme a sessão no navegador.
+YouTube Music no devolvió biblioteca. Revisa la sesión en el navegador.
+Aucune bibliothèque reçue. Vérifiez la connexion dans le navigateur.
+Fikk ikke noe bibliotek. Sjekk at du er innlogget i nettleseren.
+Inget bibliotek returnerades. Kontrollera inloggningen i webbläsaren.
+Geen bibliotheek ontvangen. Controleer de login in de browser.
+Nessuna libreria ricevuta. Controlla l'accesso nel browser.
+YouTube Music не повернув бібліотеку. Перевірте вхід у браузері.
+YouTube Music 未返回音乐库。请确认浏览器已登录。
+라이브러리를 받지 못했습니다. 브라우저 로그인을 확인하세요.
+ライブラリを取得できません。ログインを確認。
+
+YouTube Music didn't accept the sign-in
+O YouTube Music recusou a sessão
+YouTube Music no aceptó la sesión
+YouTube Music a refusé la session
+YouTube Music godtok ikke innloggingen
+YouTube Music godkände inte inloggningen
+YouTube Music weigerde de sessie
+YouTube Music ha rifiutato l'accesso
+YouTube Music відхилив вхід
+YouTube Music 未接受登录
+YouTube Music가 로그인을 거부함
+YouTube Music がログインを拒否
+
+YouTube Music answered with error {}
+O YouTube Music devolveu o erro {}
+YouTube Music devolvió el error {}
+YouTube Music : erreur {}
+YouTube Music ga feil {}
+YouTube Music svarade med fel {}
+YouTube Music gaf fout {}
+YouTube Music: errore {}
+Помилка YouTube Music {}
+YouTube Music 返回错误 {}
+YouTube Music 오류 {}
+YouTube Music エラー {}
+
+Couldn't reach YouTube Music ({})
+Sem ligação ao YouTube Music ({})
+No se pudo conectar a YouTube Music ({})
+YouTube Music injoignable ({})
+Får ikke kontakt med YouTube Music ({})
+Kunde inte nå YouTube Music ({})
+YouTube Music niet bereikbaar ({})
+YouTube Music irraggiungibile ({})
+YouTube Music недоступний ({})
+无法连接 YouTube Music（{}）
+YouTube Music 연결 실패 ({})
+YouTube Music に接続できません（{}）
+
+SoundCloud didn't answer
+O SoundCloud não respondeu
+SoundCloud no respondió
+SoundCloud n'a pas répondu
+SoundCloud svarte ikke
+SoundCloud svarade inte
+SoundCloud antwoordde niet
+SoundCloud non risponde
+SoundCloud не відповів
+SoundCloud 无响应
+SoundCloud 응답 없음
+SoundCloud が応答しません
+
+Couldn't download the Musica streaming engine ({})
+Falha ao transferir o motor Musica ({})
+No se pudo descargar el motor Musica ({})
+Téléchargement du moteur impossible ({})
+Kunne ikke laste ned motoren ({})
+Kunde inte ladda ner motorn ({})
+Engine downloaden mislukt ({})
+Download del motore fallito ({})
+Не вдалося завантажити рушій ({})
+无法下载 Musica 串流引擎（{}）
+엔진 다운로드 실패 ({})
+エンジンを取得できません（{}）
+
+The Musica streaming engine download looks broken
+A transferência do motor está danificada
+La descarga del motor parece dañada
+Le moteur téléchargé semble abîmé
+Motornedlastingen virker ødelagt
+Motorns nedladdning verkar trasig
+Engine-download lijkt beschadigd
+Il download del motore è danneggiato
+Файл рушія пошкоджений
+串流引擎下载已损坏
+엔진 파일이 손상된 것 같음
+エンジンが破損しています
+
+Couldn't check the Musica streaming engine download ({})
+Não deu para verificar o motor ({})
+No se pudo verificar el motor ({})
+Vérification du moteur impossible ({})
+Kunne ikke sjekke motoren ({})
+Kunde inte kontrollera motorn ({})
+Engine controleren mislukt ({})
+Impossibile verificare il motore ({})
+Не вдалося перевірити рушій ({})
+无法校验串流引擎（{}）
+엔진 확인 실패 ({})
+エンジンを検証できません（{}）
+
+The Musica streaming engine's checksum wasn't found
+Checksum do motor não encontrado
+No se encontró el checksum del motor
+Somme de contrôle du moteur introuvable
+Fant ikke motorens sjekksum
+Motorns kontrollsumma saknas
+Checksum van engine niet gevonden
+Checksum del motore non trovato
+Немає контрольної суми рушія
+未找到串流引擎校验和
+엔진 체크섬 없음
+チェックサムがありません
+
+The Musica streaming engine download doesn't match its checksum, so it was not installed
+Checksum do motor errado, não instalado
+El checksum no coincide, motor no instalado
+Somme invalide, moteur non installé
+Feil sjekksum, motoren ble ikke installert
+Fel kontrollsumma, motorn installerades inte
+Checksum fout, engine niet geïnstalleerd
+Checksum errato, motore non installato
+Сума не збігається, рушій не встановлено
+校验和不匹配，引擎未安装
+체크섬 불일치로 설치 안 함
+チェックサム不一致のため未導入
+
+The Musica streaming engine won't start. On Windows 10 this usually means the Microsoft Visual C++ Redistributable (x64) is missing: install it from aka.ms/vs/17/release/vc_redist.x64.exe and try again
+O motor não arranca. No Windows 10 costuma faltar o Visual C++ Redistributable (x64): instale de aka.ms/vs/17/release/vc_redist.x64.exe e tente de novo
+El motor no arranca. En Windows 10 suele faltar Visual C++ Redistributable (x64): instálalo desde aka.ms/vs/17/release/vc_redist.x64.exe y reintenta
+Le moteur ne démarre pas. Sous Windows 10, installez Visual C++ Redistributable (x64) : aka.ms/vs/17/release/vc_redist.x64.exe puis réessayez
+Motoren starter ikke. På Windows 10 mangler ofte Visual C++ Redistributable (x64): aka.ms/vs/17/release/vc_redist.x64.exe
+Motorn startar inte. På Windows 10 saknas ofta Visual C++ Redistributable (x64): aka.ms/vs/17/release/vc_redist.x64.exe
+Engine start niet. Op Windows 10 ontbreekt vaak Visual C++ Redistributable (x64): aka.ms/vs/17/release/vc_redist.x64.exe
+Il motore non parte. Su Windows 10 serve Visual C++ Redistributable (x64): aka.ms/vs/17/release/vc_redist.x64.exe
+Рушій не запускається. У Windows 10 встановіть Visual C++ Redistributable (x64): aka.ms/vs/17/release/vc_redist.x64.exe
+串流引擎无法启动。Windows 10 常缺少 Visual C++ Redistributable (x64)，请从 aka.ms/vs/17/release/vc_redist.x64.exe 安装后重试
+엔진이 시작되지 않습니다. Windows 10은 Visual C++ Redistributable(x64)을 aka.ms/vs/17/release/vc_redist.x64.exe 에서 설치 후 재시도
+エンジンが起動しません。Windows 10 では aka.ms/vs/17/release/vc_redist.x64.exe の Visual C++ 再頒布可能パッケージ(x64)を導入してください
+
+The Musica streaming engine won't start
+O motor Musica não arranca
+El motor Musica no arranca
+Le moteur ne démarre pas
+Musica-motoren starter ikke
+Musica-motorn startar inte
+Musica-engine start niet
+Il motore Musica non parte
+Рушій не запускається
+Musica 串流引擎无法启动
+Musica 엔진이 시작되지 않음
+エンジンが起動しません
+
+{} is still open and keeps its sign-in locked. Close {} completely (also from the tray icon near the clock) and press Connect again.
+{} está aberto e bloqueia a sessão. Feche {} por completo (também na bandeja) e prima Ligar.
+{} sigue abierto y bloquea la sesión. Cierra {} del todo (también en la bandeja) y pulsa Conectar.
+{} est ouvert et verrouille la session. Fermez {} (aussi dans la zone de notification) puis Connecter.
+{} er åpen og låser innloggingen. Lukk {} helt (også i systemfeltet) og trykk Koble til.
+{} är öppen och låser inloggningen. Stäng {} helt (även i aktivitetsfältet) och tryck Anslut.
+{} staat open en vergrendelt de login. Sluit {} volledig (ook in het systeemvak) en klik Verbinden.
+{} è aperto e blocca l'accesso. Chiudi {} del tutto (anche dal tray) e premi Collega.
+{} відкритий і блокує вхід. Закрийте {} повністю (і в треї) та натисніть «Під’єднати».
+{} 仍在运行并锁定了登录信息。请完全关闭 {}（包括托盘图标）后再点连接。
+{} 실행 중이라 로그인이 잠겨 있습니다. {}을(를) 트레이까지 완전히 닫고 연결하세요.
+{} が起動中でロックされています。{} をトレイからも完全終了して接続。
+
+{} on Windows protects its sign-in so other programs can't read it. Pick Firefox instead (sign in to music.youtube.com there once), or use Musica without an account.
+No Windows, {} protege a sessão. Use o Firefox (entre em music.youtube.com) ou use sem conta.
+En Windows, {} protege la sesión. Usa Firefox (entra en music.youtube.com) o sigue sin cuenta.
+Sous Windows, {} protège la session. Utilisez Firefox ou Musica sans compte.
+{} på Windows beskytter innloggingen. Bruk Firefox, eller Musica uten konto.
+{} på Windows skyddar inloggningen. Använd Firefox eller Musica utan konto.
+{} op Windows beschermt de login. Gebruik Firefox of Musica zonder account.
+Su Windows {} protegge l'accesso. Usa Firefox o Musica senza account.
+У Windows {} захищає вхід. Оберіть Firefox або користуйтесь без акаунта.
+Windows 上的 {} 会保护登录信息。请改用 Firefox，或无账号使用。
+Windows의 {}은(는) 로그인을 보호합니다. Firefox를 쓰거나 계정 없이 사용하세요.
+Windows の {} はログインを保護します。Firefox を使うか、アカウントなしで。
+
+Musica couldn't decrypt {}'s sign-in ({}).
+O Musica não conseguiu desencriptar a sessão do {} ({}).
+Musica no pudo descifrar la sesión de {} ({}).
+Déchiffrement de la session {} impossible ({}).
+Kunne ikke dekryptere {}-innloggingen ({}).
+Kunde inte dekryptera {}-inloggningen ({}).
+Login van {} niet te ontsleutelen ({}).
+Impossibile decifrare l'accesso di {} ({}).
+Не вдалося розшифрувати вхід {} ({}).
+无法解密 {} 的登录信息（{}）。
+{} 로그인을 해독하지 못함 ({}).
+{} のログインを復号できません（{}）。
+
+Musica couldn't find a {} profile on this computer. Pick the browser you use, and sign in to music.youtube.com in it first.
+Sem perfil do {} neste PC. Escolha o seu navegador e entre em music.youtube.com.
+No hay perfil de {} en este equipo. Elige tu navegador y entra en music.youtube.com.
+Aucun profil {} trouvé. Choisissez votre navigateur et connectez-vous.
+Fant ingen {}-profil. Velg nettleseren du bruker og logg inn først.
+Ingen {}-profil hittades. Välj din webbläsare och logga in först.
+Geen {}-profiel gevonden. Kies uw browser en log eerst in.
+Nessun profilo {} trovato. Scegli il tuo browser e accedi prima.
+Профіль {} не знайдено. Виберіть свій браузер і увійдіть.
+本机未找到 {} 配置。请选择常用浏览器并先登录 music.youtube.com。
+{} 프로필이 없습니다. 사용하는 브라우저를 고르고 먼저 로그인하세요.
+{} のプロファイルがありません。お使いのブラウザでログインを。
+
+{}'s sign-in is stored in your system keyring, which Musica couldn't open. Unlock the keyring and try again.
+A sessão do {} está no chaveiro do sistema, que não abriu. Desbloqueie e tente de novo.
+La sesión de {} está en el llavero del sistema, que no se abrió. Desbloquéalo y reintenta.
+La session de {} est dans le trousseau. Déverrouillez-le et réessayez.
+{}-innloggingen ligger i nøkkelringen. Lås den opp og prøv igjen.
+{}-inloggningen ligger i nyckelringen. Lås upp den och försök igen.
+Login van {} staat in de sleutelbos. Ontgrendel die en probeer opnieuw.
+L'accesso di {} è nel portachiavi. Sbloccalo e riprova.
+Вхід {} у сховищі ключів. Розблокуйте й спробуйте знову.
+{} 的登录信息在系统密钥环中，无法打开。请解锁后重试。
+{} 로그인은 시스템 키링에 있습니다. 잠금 해제 후 재시도.
+{} のログインはキーリングにあります。解除して再試行。
+
+Couldn't read your Google sign-in from {}: {}
+Não deu para ler a sessão Google do {}: {}
+No se pudo leer la sesión de Google de {}: {}
+Lecture de la session Google de {} impossible : {}
+Kunne ikke lese Google-innloggingen fra {}: {}
+Kunde inte läsa Google-inloggningen från {}: {}
+Google-login uit {} niet leesbaar: {}
+Impossibile leggere l'accesso Google da {}: {}
+Не вдалося прочитати вхід Google з {}: {}
+无法从 {} 读取 Google 登录：{}
+{}에서 Google 로그인 읽기 실패: {}
+{} から Google ログインを読めません: {}
+
+{} — open Settings › YouTube Music account and pick the browser where you're signed in to YouTube
+{} — abra Definições › conta YouTube Music e escolha o navegador com sessão
+{} — abre Ajustes › cuenta YouTube Music y elige el navegador con sesión
+{} — Réglages › compte YouTube Music : choisissez le navigateur connecté
+{} — åpne Innstillinger › YouTube Music-konto og velg innlogget nettleser
+{} — öppna Inställningar › YouTube Music-konto och välj inloggad webbläsare
+{} — open Instellingen › YouTube Music-account en kies de ingelogde browser
+{} — apri Impostazioni › account YouTube Music e scegli il browser connesso
+{} — Налаштування › акаунт YouTube Music: виберіть браузер із входом
+{} — 打开 设置 › YouTube Music 账号，选择已登录的浏览器
+{} — 설정 › YouTube Music 계정에서 로그인한 브라우저를 선택하세요
+{} — 設定 › YouTube Music アカウントでログイン中のブラウザを選択
+
+Couldn't start the Musica streaming engine ({})
+Falha ao iniciar o motor Musica ({})
+No se pudo iniciar el motor ({})
+Impossible de lancer le moteur ({})
+Kunne ikke starte motoren ({})
+Kunde inte starta motorn ({})
+Engine starten mislukt ({})
+Impossibile avviare il motore ({})
+Не вдалося запустити рушій ({})
+无法启动串流引擎（{}）
+엔진 시작 실패 ({})
+エンジンを起動できません（{}）
+
+Couldn't get this song: {}
+Falha ao obter a música: {}
+No se pudo obtener la canción: {}
+Titre indisponible : {}
+Kunne ikke hente sangen: {}
+Kunde inte hämta låten: {}
+Nummer niet opgehaald: {}
+Impossibile ottenere il brano: {}
+Не вдалося отримати пісню: {}
+无法获取歌曲：{}
+곡을 가져오지 못함: {}
+曲を取得できません: {}
+
+the downloaded audio is damaged, please try again
+o áudio está danificado, tente de novo
+el audio está dañado, reintenta
+audio endommagé, réessayez
+lyden er skadet, prøv igjen
+ljudet är skadat, försök igen
+audio beschadigd, probeer opnieuw
+audio danneggiato, riprova
+аудіо пошкоджене, спробуйте ще
+下载的音频已损坏，请重试
+오디오 손상, 다시 시도하세요
+音声が破損しています。再試行してください
+
+Can't create the music folder ({})
+Não deu para criar a pasta ({})
+No se pudo crear la carpeta ({})
+Impossible de créer le dossier ({})
+Kan ikke lage musikkmappen ({})
+Kan inte skapa musikmappen ({})
+Muziekmap maken mislukt ({})
+Impossibile creare la cartella ({})
+Не вдалося створити теку ({})
+无法创建音乐文件夹（{}）
+음악 폴더 생성 실패 ({})
+フォルダを作成できません（{}）
+
+ffmpeg.exe not found in the download
+ffmpeg.exe não está no ficheiro
+ffmpeg.exe no está en la descarga
+ffmpeg.exe absent du téléchargement
+Fant ikke ffmpeg.exe i nedlastingen
+ffmpeg.exe saknas i nedladdningen
+ffmpeg.exe niet in download
+ffmpeg.exe non trovato nel download
+ffmpeg.exe немає в архіві
+下载中未找到 ffmpeg.exe
+다운로드에 ffmpeg.exe 없음
+ffmpeg.exe が見つかりません
+
+this song couldn't be fetched
+não foi possível obter a música
+no se pudo obtener la canción
+titre impossible à récupérer
+sangen kunne ikke hentes
+låten kunde inte hämtas
+nummer niet op te halen
+brano non recuperabile
+не вдалося отримати пісню
+无法获取此歌曲
+곡을 가져올 수 없음
+この曲を取得できません
+
+That Client ID doesn't look right: copy the 32-letter code from your Spotify app's settings
+Client ID inválido: copie o código de 32 carateres da app Spotify
+Client ID no válido: copia el código de 32 caracteres
+Client ID incorrect : copiez le code de 32 caractères
+Feil Client ID: kopier 32-tegnskoden fra Spotify-appen
+Fel Client ID: kopiera 32-teckenskoden från Spotify
+Client ID klopt niet: kopieer de code van 32 tekens
+Client ID errato: copia il codice di 32 caratteri
+Невірний Client ID: скопіюйте 32-символьний код
+Client ID 不正确：请复制 32 位代码
+Client ID 오류: 32자 코드를 복사하세요
+Client ID が不正です。32文字のコードをコピー
+
+Couldn't listen for Spotify's answer on port {} ({})
+Porta {} indisponível para o Spotify ({})
+No se pudo escuchar a Spotify en el puerto {} ({})
+Port {} indisponible pour Spotify ({})
+Kunne ikke lytte på port {} ({})
+Kunde inte lyssna på port {} ({})
+Poort {} niet beschikbaar ({})
+Porta {} non disponibile ({})
+Порт {} недоступний ({})
+无法在端口 {} 监听 Spotify（{}）
+포트 {} 수신 실패 ({})
+ポート {} で待受できません（{}）
+
+Sign-in timed out. Try again and approve the request in your browser.
+O tempo expirou. Tente de novo e aprove no navegador.
+Tiempo agotado. Reintenta y aprueba en el navegador.
+Délai dépassé. Réessayez et validez dans le navigateur.
+Tidsavbrudd. Prøv igjen og godkjenn i nettleseren.
+Tidsgränsen gick ut. Försök igen och godkänn.
+Time-out. Probeer opnieuw en keur goed.
+Tempo scaduto. Riprova e approva nel browser.
+Час вийшов. Повторіть і підтвердьте в браузері.
+登录超时，请重试并在浏览器中批准。
+시간 초과. 다시 시도해 브라우저에서 승인하세요.
+タイムアウト。再試行して承認してください。
+
+Sign-in cancelled
+Entrada cancelada
+Inicio cancelado
+Connexion annulée
+Innlogging avbrutt
+Inloggningen avbruten
+Inloggen geannuleerd
+Accesso annullato
+Вхід скасовано
+登录已取消
+로그인 취소됨
+ログインを中止
+
+You can close this tab and try again in Musica.
+Pode fechar este separador e tentar no Musica.
+Puedes cerrar la pestaña y reintentar en Musica.
+Fermez l'onglet et réessayez dans Musica.
+Lukk fanen og prøv igjen i Musica.
+Stäng fliken och försök igen i Musica.
+Sluit dit tabblad en probeer opnieuw in Musica.
+Chiudi la scheda e riprova in Musica.
+Закрийте вкладку й повторіть у Musica.
+可关闭此标签页，在 Musica 中重试。
+탭을 닫고 Musica에서 다시 시도하세요.
+タブを閉じて Musica で再試行。
+
+Signed in to Spotify
+Sessão no Spotify iniciada
+Sesión de Spotify iniciada
+Connecté à Spotify
+Logget inn på Spotify
+Inloggad på Spotify
+Ingelogd bij Spotify
+Accesso a Spotify eseguito
+Вхід у Spotify виконано
+已登录 Spotify
+Spotify 로그인됨
+Spotify にログインしました
+
+All set. You can close this tab and go back to Musica.
+Pronto. Feche o separador e volte ao Musica.
+Listo. Cierra la pestaña y vuelve a Musica.
+C'est prêt. Fermez l'onglet et revenez à Musica.
+Ferdig. Lukk fanen og gå tilbake til Musica.
+Klart. Stäng fliken och gå tillbaka till Musica.
+Klaar. Sluit het tabblad en ga terug naar Musica.
+Fatto. Chiudi la scheda e torna a Musica.
+Готово. Закрийте вкладку та поверніться в Musica.
+完成。可关闭此页返回 Musica。
+완료. 탭을 닫고 Musica으로 돌아가세요.
+完了。タブを閉じて Musica へ。
+
+You cancelled the Spotify sign-in.
+Cancelou a entrada no Spotify.
+Cancelaste el inicio en Spotify.
+Connexion Spotify annulée.
+Du avbrøt Spotify-innloggingen.
+Du avbröt Spotify-inloggningen.
+U hebt het Spotify-inloggen geannuleerd.
+Hai annullato l'accesso a Spotify.
+Ви скасували вхід у Spotify.
+你已取消 Spotify 登录。
+Spotify 로그인을 취소했습니다.
+Spotify ログインを中止しました。
+
+Spotify said: {}
+O Spotify disse: {}
+Spotify respondió: {}
+Spotify : {}
+Spotify sa: {}
+Spotify sa: {}
+Spotify meldde: {}
+Spotify: {}
+Spotify: {}
+Spotify 返回：{}
+Spotify: {}
+Spotify の応答: {}
+
+The sign-in answer didn't match this request; please try again.
+A resposta não corresponde ao pedido; tente de novo.
+La respuesta no coincide; reintenta.
+Réponse incohérente, réessayez.
+Svaret passet ikke, prøv igjen.
+Svaret matchade inte, försök igen.
+Antwoord klopt niet, probeer opnieuw.
+Risposta non valida, riprova.
+Відповідь не збігається, повторіть.
+登录响应不匹配，请重试。
+응답 불일치. 다시 시도하세요.
+応答が一致しません。再試行してください。
+
+Spotify didn't send a sign-in token
+O Spotify não enviou o token
+Spotify no envió el token
+Spotify n'a pas envoyé de jeton
+Spotify sendte ingen token
+Spotify skickade ingen token
+Spotify stuurde geen token
+Spotify non ha inviato il token
+Spotify не надіслав токен
+Spotify 未发送登录令牌
+Spotify 토큰 없음
+Spotify からトークンがありません
+
+Not signed in to Spotify
+Sem sessão no Spotify
+Sin sesión de Spotify
+Non connecté à Spotify
+Ikke logget inn på Spotify
+Inte inloggad på Spotify
+Niet ingelogd bij Spotify
+Non connesso a Spotify
+Немає входу в Spotify
+未登录 Spotify
+Spotify 로그인 안 됨
+Spotify 未ログイン
+
+Spotify refused this ({}). If your Spotify app is in development mode, add your account under “User Management” in the Spotify dashboard.
+O Spotify recusou ({}). Em modo de desenvolvimento, adicione a conta em “User Management”.
+Spotify lo rechazó ({}). En modo desarrollo, añade tu cuenta en “User Management”.
+Spotify a refusé ({}). En mode développement, ajoutez votre compte dans « User Management ».
+Spotify avviste ({}). I utviklingsmodus: legg til kontoen under «User Management».
+Spotify nekade ({}). I utvecklingsläge: lägg till kontot under ”User Management”.
+Spotify weigerde ({}). In ontwikkelmodus: voeg uw account toe bij “User Management”.
+Spotify ha rifiutato ({}). In modalità sviluppo aggiungi l'account in “User Management”.
+Spotify відмовив ({}). У режимі розробки додайте акаунт у «User Management».
+Spotify 拒绝了请求（{}）。开发模式下请在“User Management”中添加账号。
+Spotify 거부 ({}). 개발 모드라면 “User Management”에 계정을 추가하세요.
+Spotify が拒否（{}）。開発モードは「User Management」に追加。
+
+Spotify answered {}
+O Spotify respondeu {}
+Spotify respondió {}
+Spotify a répondu {}
+Spotify svarte {}
+Spotify svarade {}
+Spotify antwoordde {}
+Spotify ha risposto {}
+Spotify відповів {}
+Spotify 返回 {}
+Spotify 응답 {}
+Spotify の応答 {}
+
+Couldn't reach Spotify ({})
+Sem ligação ao Spotify ({})
+No se pudo conectar a Spotify ({})
+Spotify injoignable ({})
+Får ikke kontakt med Spotify ({})
+Kunde inte nå Spotify ({})
+Spotify niet bereikbaar ({})
+Spotify irraggiungibile ({})
+Spotify недоступний ({})
+无法连接 Spotify（{}）
+Spotify 연결 실패 ({})
+Spotify に接続できません（{}）
+
+Spotify didn't answer
+O Spotify não respondeu
+Spotify no respondió
+Spotify n'a pas répondu
+Spotify svarte ikke
+Spotify svarade inte
+Spotify antwoordde niet
+Spotify non risponde
+Spotify не відповів
+Spotify 无响应
+Spotify 응답 없음
+Spotify が応答しません
+
+Spotify refused the sign-in ({}: {})
+O Spotify recusou a entrada ({}: {})
+Spotify rechazó el inicio ({}: {})
+Spotify a refusé la connexion ({} : {})
+Spotify avviste innloggingen ({}: {})
+Spotify nekade inloggningen ({}: {})
+Spotify weigerde inloggen ({}: {})
+Spotify ha rifiutato l'accesso ({}: {})
+Spotify відхилив вхід ({}: {})
+Spotify 拒绝登录（{}: {}）
+Spotify 로그인 거부 ({}: {})
+Spotify がログインを拒否（{}: {}）
+
+Language
+Idioma
+Idioma
+Langue
+Språk
+Språk
+Taal
+Lingua
+Мова
+语言
+언어
+言語
+
+App language
+Idioma da aplicação
+Idioma de la app
+Langue de l'application
+Appens språk
+Appens språk
+Taal van de app
+Lingua dell'app
+Мова застосунку
+应用语言
+앱 언어
+アプリの言語
+
+Automatic ({})
+Automático ({})
+Automático ({})
+Automatique ({})
+Automatisk ({})
+Automatiskt ({})
+Automatisch ({})
+Automatico ({})
+Авто ({})
+自动（{}）
+자동 ({})
+自動（{}）
+
+Follows your computer's language
+Segue o idioma do computador
+Sigue el idioma del equipo
+Suit la langue de l'ordinateur
+Følger maskinens språk
+Följer datorns språk
+Volgt de computertaal
+Segue la lingua del PC
+Відповідає мові комп’ютера
+跟随电脑语言
+컴퓨터 언어를 따름
+PCの言語に合わせます
+
+Your computer's language isn't available yet. Choose one from the list.
+O idioma do computador não está disponível. Escolha um da lista.
+El idioma del equipo no está disponible. Elige uno de la lista.
+La langue de l'ordinateur n'est pas disponible. Choisissez-en une.
+Maskinens språk finnes ikke ennå. Velg fra listen.
+Datorns språk finns inte än. Välj i listan.
+Uw computertaal is er nog niet. Kies uit de lijst.
+La lingua del PC non è disponibile. Scegline una.
+Мови комп’ютера ще немає. Виберіть зі списку.
+暂不支持电脑语言，请从列表中选择。
+컴퓨터 언어가 아직 지원되지 않습니다. 목록에서 고르세요.
+PCの言語は未対応です。一覧から選んでください。

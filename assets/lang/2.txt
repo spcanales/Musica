@@ -1,0 +1,1169 @@
+Your music, in lossless
+A sua música, sem perdas
+Tu música, sin pérdidas
+Votre musique, sans perte
+Musikken din, tapsfritt
+Din musik, förlustfritt
+Uw muziek, lossless
+La tua musica, lossless
+Ваша музика без втрат
+无损畅听你的音乐
+무손실로 듣는 내 음악
+ロスレスで楽しむ音楽
+
+{} songs · {} h {} min · on this computer
+{} músicas · {} h {} min · neste PC
+{} canciones · {} h {} min · en este equipo
+{} titres · {} h {} min · sur ce PC
+{} sanger · {} t {} min · på denne PC-en
+{} låtar · {} h {} min · på datorn
+{} nummers · {} u {} min · op deze pc
+{} brani · {} h {} min · sul PC
+Пісень: {} · {} год {} хв · на ПК
+{} 首 · {} 小时 {} 分 · 本机
+{}곡 · {}시간 {}분 · 내 PC
+{}曲 · {}時間{}分 · このPC
+
+Add folder
+Adicionar pasta
+Añadir carpeta
+Ajouter dossier
+Legg til mappe
+Lägg till mapp
+Map toevoegen
+Aggiungi cartella
+Додати теку
+添加文件夹
+폴더 추가
+フォルダ追加
+
+Choose a music folder
+Escolha uma pasta de música
+Elige una carpeta de música
+Choisir un dossier de musique
+Velg en musikkmappe
+Välj en musikmapp
+Kies een muziekmap
+Scegli cartella musica
+Виберіть теку з музикою
+选择音乐文件夹
+음악 폴더 선택
+音楽フォルダを選択
+
+Add songs
+Adicionar músicas
+Añadir canciones
+Ajouter titres
+Legg til sanger
+Lägg till låtar
+Nummers toevoegen
+Aggiungi brani
+Додати пісні
+添加歌曲
+곡 추가
+曲を追加
+
+Choose music files
+Escolha ficheiros de música
+Elige archivos de música
+Choisir des fichiers audio
+Velg musikkfiler
+Välj musikfiler
+Kies muziekbestanden
+Scegli file musicali
+Виберіть музичні файли
+选择音乐文件
+음악 파일 선택
+音楽ファイルを選択
+
+Audio
+Áudio
+Audio
+Audio
+Lyd
+Ljud
+Audio
+Audio
+Аудіо
+音频
+오디오
+オーディオ
+
+Reading your music…
+A ler a sua música…
+Leyendo tu música…
+Lecture de votre musique…
+Leser musikken…
+Läser in musiken…
+Muziek inlezen…
+Lettura della musica…
+Читання музики…
+正在读取音乐…
+음악 읽는 중…
+音楽を読込中…
+
+Or type a folder:
+Ou escreva uma pasta:
+O escribe una carpeta:
+Ou saisir un dossier :
+Eller skriv en mappe:
+Eller skriv en mapp:
+Of typ een map:
+O digita una cartella:
+Або впишіть теку:
+或输入文件夹：
+또는 폴더 입력:
+またはフォルダを入力:
+
+/home/you/Music
+/home/você/Música
+/home/tu/Música
+/home/vous/Musique
+/home/deg/Musikk
+/home/du/Musik
+/home/u/Muziek
+/home/tu/Musica
+/home/ви/Music
+/home/you/Music
+/home/you/Music
+/home/you/Music
+
+Import
+Importar
+Importar
+Importer
+Importer
+Importera
+Importeren
+Importa
+Імпорт
+导入
+가져오기
+取り込む
+
+Add music
+Adicionar música
+Añadir música
+Ajouter de la musique
+Legg til musikk
+Lägg till musik
+Muziek toevoegen
+Aggiungi musica
+Додати музику
+添加音乐
+음악 추가
+音楽を追加
+
+Import FLAC, MP3, WAV and more from your computer. They play offline, with your albums and artists, next to your streaming music.
+Importe FLAC, MP3, WAV e mais do PC. Tocam offline, com álbuns e artistas, junto ao streaming.
+Importa FLAC, MP3, WAV y más. Suenan sin conexión, con álbumes y artistas, junto al streaming.
+Importez FLAC, MP3, WAV… Lecture hors ligne, avec albums et artistes, à côté du streaming.
+Importer FLAC, MP3, WAV m.m. De spilles uten nett, med album og artister, ved siden av strømming.
+Importera FLAC, MP3, WAV m.m. De spelas offline, med album och artister, bredvid streamingen.
+Importeer FLAC, MP3, WAV en meer. Ze spelen offline, met albums en artiesten, naast uw streaming.
+Importa FLAC, MP3, WAV e altro. Si ascoltano offline, con album e artisti, accanto allo streaming.
+Імпортуйте FLAC, MP3, WAV тощо. Вони грають офлайн, з альбомами й артистами.
+从电脑导入 FLAC、MP3、WAV 等，可离线播放，按专辑和艺人整理。
+FLAC, MP3, WAV 등을 가져오세요. 오프라인 재생, 앨범·아티스트별 정리.
+FLAC・MP3・WAV などを取り込めます。オフライン再生、アルバムやアーティストも表示。
+
+Search in local files
+Procurar nos ficheiros
+Buscar en archivos
+Chercher dans les fichiers
+Søk i lokale filer
+Sök i lokala filer
+Zoek in bestanden
+Cerca nei file
+Пошук у файлах
+搜索本地文件
+로컬 파일 검색
+ローカルを検索
+
+Unknown album
+Álbum desconhecido
+Álbum desconocido
+Album inconnu
+Ukjent album
+Okänt album
+Onbekend album
+Album sconosciuto
+Невідомий альбом
+未知专辑
+알 수 없는 앨범
+不明なアルバム
+
+Unknown artist
+Artista desconhecido
+Artista desconocido
+Artiste inconnu
+Ukjent artist
+Okänd artist
+Onbekende artiest
+Artista sconosciuto
+Невідомий артист
+未知艺人
+알 수 없는 아티스트
+不明なアーティスト
+
+{} downloaded • saved in {}
+{} transferidas • em {}
+{} descargadas • en {}
+{} téléchargés • dans {}
+{} nedlastet • lagret i {}
+{} nedladdade • sparade i {}
+{} gedownload • in {}
+{} scaricati • in {}
+Завантажено: {} • у {}
+已下载 {} 首 • 保存于 {}
+{}곡 다운로드 • 저장 위치 {}
+{}曲ダウンロード • 保存先 {}
+
+Downloading {} …
+A transferir {} …
+Descargando {} …
+Téléchargement de {} …
+Laster ned {} …
+Laddar ner {} …
+{} downloaden …
+Scarico {} …
+Завантаження {} …
+正在下载 {} …
+{} 다운로드 중 …
+{} をダウンロード中 …
+
+Cancel all downloads ({})
+Cancelar transferências ({})
+Cancelar descargas ({})
+Tout annuler ({})
+Avbryt alle ({})
+Avbryt alla ({})
+Alles annuleren ({})
+Annulla tutto ({})
+Скасувати всі ({})
+取消全部下载（{}）
+모두 취소 ({})
+すべて中止（{}）
+
+Nothing downloaded yet
+Ainda sem transferências
+Aún no hay descargas
+Aucun téléchargement
+Ingenting lastet ned ennå
+Inget nedladdat än
+Nog niets gedownload
+Nessun download
+Ще нічого не завантажено
+暂无下载
+다운로드한 곡 없음
+ダウンロードはまだありません
+
+Right-click a song and choose Download, or use the download button on an album or playlist.
+Clique direito numa música e escolha Transferir, ou use o botão num álbum ou playlist.
+Clic derecho en una canción y Descargar, o usa el botón de un álbum o lista.
+Clic droit sur un titre puis Télécharger, ou le bouton d'un album ou playlist.
+Høyreklikk en sang og velg Last ned, eller bruk knappen på et album/en liste.
+Högerklicka på en låt och välj Ladda ner, eller använd knappen på album/listor.
+Rechtsklik op een nummer en kies Downloaden, of gebruik de knop bij album/playlist.
+Clic destro su un brano e Scarica, o usa il pulsante di album o playlist.
+Клацніть правою на пісні → «Завантажити», або кнопка альбому чи плейлиста.
+右键歌曲选择“下载”，或使用专辑/歌单的下载按钮。
+곡을 우클릭해 다운로드하거나 앨범·재생목록의 버튼을 쓰세요.
+曲を右クリックしてダウンロード、またはアルバム等のボタンから。
+
+Clear all
+Limpar tudo
+Borrar todo
+Tout effacer
+Tøm alt
+Rensa allt
+Alles wissen
+Cancella tutto
+Очистити
+全部清除
+모두 지우기
+すべて消去
+
+{} plays logged
+{} reproduções
+{} reproducciones
+{} écoutes
+{} avspillinger
+{} spelningar
+{} plays
+{} ascolti
+Прослуховувань: {}
+共 {} 次播放
+재생 {}회
+再生 {} 回
+
+History
+Histórico
+Historial
+Historique
+Historikk
+Historik
+Geschiedenis
+Cronologia
+Історія
+历史
+기록
+履歴
+
+Stats
+Estatísticas
+Datos
+Stats
+Statistikk
+Statistik
+Statistieken
+Statistiche
+Статистика
+统计
+통계
+統計
+
+Songs you play will show up here.
+As músicas que ouvir aparecem aqui.
+Lo que escuches aparecerá aquí.
+Vos écoutes apparaîtront ici.
+Sanger du spiller vises her.
+Spelade låtar visas här.
+Gespeelde nummers verschijnen hier.
+I brani ascoltati appaiono qui.
+Тут з’являться прослухані пісні.
+播放过的歌曲会显示在这里。
+재생한 곡이 여기에 표시됩니다.
+再生した曲がここに表示されます。
+
+Remove
+Remover
+Quitar
+Retirer
+Fjern
+Ta bort
+Verwijderen
+Rimuovi
+Прибрати
+移除
+삭제
+削除
+
+Top tracks
+Mais ouvidas
+Más escuchadas
+Top titres
+Mest spilt
+Topplåtar
+Topnummers
+Brani top
+Топ пісень
+热门歌曲
+인기 곡
+よく聴く曲
+
+Top artists
+Artistas top
+Artistas top
+Top artistes
+Toppartister
+Toppartister
+Topartiesten
+Artisti top
+Топ артистів
+热门艺人
+인기 아티스트
+よく聴く歌手
+
+Nothing playing. Pick a song to start.
+Nada a tocar. Escolha uma música.
+Nada en reproducción. Elige una canción.
+Aucune lecture. Choisissez un titre.
+Ingenting spilles. Velg en sang.
+Inget spelas. Välj en låt.
+Er speelt niets. Kies een nummer.
+Niente in riproduzione. Scegli un brano.
+Нічого не грає. Виберіть пісню.
+当前无播放，选一首歌开始吧。
+재생 중 아님. 곡을 선택하세요.
+再生していません。曲を選んでください。
+
+Now playing
+A tocar
+Sonando
+En lecture
+Spilles nå
+Spelas nu
+Nu speelt
+In riproduzione
+Зараз грає
+正在播放
+지금 재생
+再生中
+
+Next up
+A seguir
+A continuación
+À suivre
+Neste
+Näst på tur
+Hierna
+Prossimi
+Далі
+接下来
+다음 곡
+次に再生
+
+Next from: {}
+A seguir de: {}
+Siguiente de: {}
+Suite de : {}
+Neste fra: {}
+Nästa från: {}
+Hierna uit: {}
+Prossimi da: {}
+Далі з: {}
+下一首来自：{}
+다음 출처: {}
+次の再生元: {}
+
+Similar songs will play next.
+Músicas parecidas vêm a seguir.
+Después sonarán similares.
+Des titres similaires suivront.
+Lignende sanger spilles etterpå.
+Liknande låtar spelas sedan.
+Hierna volgen soortgelijke nummers.
+Poi brani simili.
+Далі — схожі пісні.
+之后播放相似歌曲。
+이후 비슷한 곡이 재생됩니다.
+続けて似た曲を再生します。
+
+The queue ends here.
+A fila termina aqui.
+La cola termina aquí.
+Fin de la file.
+Køen slutter her.
+Kön slutar här.
+Einde van de wachtrij.
+La coda finisce qui.
+Кінець черги.
+队列到此结束。
+대기열의 끝입니다.
+キューはここまでです。
+
+Move up
+Subir
+Subir
+Monter
+Flytt opp
+Flytta upp
+Omhoog
+Sposta su
+Вгору
+上移
+위로
+上へ
+
+Move down
+Descer
+Bajar
+Descendre
+Flytt ned
+Flytta ned
+Omlaag
+Sposta giù
+Вниз
+下移
+아래로
+下へ
+
+Play a song to see its lyrics.
+Toque uma música para ver a letra.
+Reproduce una canción para ver su letra.
+Lancez un titre pour voir les paroles.
+Spill en sang for å se teksten.
+Spela en låt för att se texten.
+Speel een nummer voor de songtekst.
+Riproduci un brano per il testo.
+Увімкніть пісню, щоб бачити текст.
+播放歌曲即可查看歌词。
+곡을 재생하면 가사가 보입니다.
+曲を再生すると歌詞が表示されます。
+
+Stop translating lyrics
+Parar tradução
+Parar traducción
+Arrêter la traduction
+Stopp oversetting
+Sluta översätta
+Niet meer vertalen
+Ferma traduzione
+Без перекладу
+停止翻译歌词
+번역 끄기
+翻訳を停止
+
+Translate lyrics
+Traduzir letra
+Traducir letra
+Traduire les paroles
+Oversett tekst
+Översätt texten
+Songtekst vertalen
+Traduci testo
+Перекласти текст
+翻译歌词
+가사 번역
+歌詞を翻訳
+
+No lyrics found for this track
+Sem letra para esta música
+No hay letra para esta canción
+Aucune parole trouvée
+Fant ingen sangtekst
+Ingen text hittades
+Geen songtekst gevonden
+Nessun testo trovato
+Тексту не знайдено
+未找到歌词
+가사를 찾을 수 없음
+歌詞が見つかりません
+
+Loading lyrics…
+A carregar letra…
+Cargando letra…
+Chargement des paroles…
+Laster tekst…
+Laddar text…
+Songtekst laden…
+Carico il testo…
+Завантаження тексту…
+歌词加载中…
+가사 로딩 중…
+歌詞を読込中…
+
+Translating…
+A traduzir…
+Traduciendo…
+Traduction…
+Oversetter…
+Översätter…
+Vertalen…
+Traduzione…
+Переклад…
+翻译中…
+번역 중…
+翻訳中…
+
+Couldn't translate: {}
+Falha na tradução: {}
+No se pudo traducir: {}
+Échec de traduction : {}
+Kunne ikke oversette: {}
+Kunde inte översätta: {}
+Vertalen mislukt: {}
+Traduzione fallita: {}
+Не вдалося перекласти: {}
+无法翻译：{}
+번역 실패: {}
+翻訳できません: {}
+
+These lyrics aren't synced to the song yet.
+Esta letra ainda não está sincronizada.
+Esta letra aún no está sincronizada.
+Paroles pas encore synchronisées.
+Teksten er ikke synkronisert ennå.
+Texten är inte synkad än.
+Deze tekst is nog niet gesynchroniseerd.
+Testo non ancora sincronizzato.
+Текст ще не синхронізовано.
+歌词尚未与歌曲同步。
+아직 싱크되지 않은 가사입니다.
+この歌詞はまだ同期されていません。
+
+Nothing playing
+Nada a tocar
+Nada en reproducción
+Aucune lecture
+Ingenting spilles
+Inget spelas
+Er speelt niets
+Niente in riproduzione
+Нічого не грає
+当前无播放
+재생 중인 곡 없음
+再生していません
+
+Search for a song or open your library to start listening.
+Procure uma música ou abra a biblioteca.
+Busca una canción o abre tu biblioteca.
+Cherchez un titre ou ouvrez la bibliothèque.
+Søk etter en sang eller åpne biblioteket.
+Sök efter en låt eller öppna biblioteket.
+Zoek een nummer of open uw bibliotheek.
+Cerca un brano o apri la libreria.
+Знайдіть пісню або відкрийте бібліотеку.
+搜索歌曲或打开音乐库开始聆听。
+곡을 검색하거나 라이브러리를 여세요.
+曲を検索するかライブラリを開いてください。
+
+Like
+Gosto
+Me gusta
+J'aime
+Lik
+Gilla
+Leuk
+Mi piace
+Вподобати
+喜欢
+좋아요
+いいね
+
+Alternative stream • local file
+Fonte alternativa • ficheiro
+Fuente alternativa • archivo
+Source alternative • fichier
+Alternativ kilde • fil
+Alternativ källa • fil
+Andere bron • bestand
+Fonte alternativa • file
+Інше джерело • файл
+替代音源 • 本地文件
+대체 음원 • 로컬 파일
+別の音源 • ローカル
+
+Alternative stream • YouTube
+Fonte alternativa • YouTube
+Fuente alternativa • YouTube
+Source alternative • YouTube
+Alternativ kilde • YouTube
+Alternativ källa • YouTube
+Andere bron • YouTube
+Fonte alternativa • YouTube
+Інше джерело • YouTube
+替代音源 • YouTube
+대체 음원 • YouTube
+別の音源 • YouTube
+
+Local file • {}
+Ficheiro local • {}
+Archivo local • {}
+Fichier local • {}
+Lokal fil • {}
+Lokal fil • {}
+Lokaal bestand • {}
+File locale • {}
+Локальний файл • {}
+本地文件 • {}
+로컬 파일 • {}
+ローカル • {}
+
+Link • {}
+Ligação • {}
+Enlace • {}
+Lien • {}
+Lenke • {}
+Länk • {}
+Link • {}
+Link • {}
+Посилання • {}
+链接 • {}
+링크 • {}
+リンク • {}
+
+Your server
+O seu servidor
+Tu servidor
+Votre serveur
+Din server
+Din server
+Uw server
+Il tuo server
+Ваш сервер
+你的服务器
+내 서버
+マイサーバー
+
+Downloaded
+Transferida
+Descargada
+Téléchargé
+Lastet ned
+Nedladdad
+Gedownload
+Scaricato
+Завантажено
+已下载
+다운로드됨
+ダウンロード済
+
+Streamed from YouTube Music • {}
+Via YouTube Music • {}
+Desde YouTube Music • {}
+Depuis YouTube Music • {}
+Strømmet fra YouTube Music • {}
+Strömmas från YouTube Music • {}
+Via YouTube Music • {}
+Da YouTube Music • {}
+З YouTube Music • {}
+来自 YouTube Music • {}
+YouTube Music 스트리밍 • {}
+YouTube Music から配信 • {}
+
+From Spotify • downloaded
+Do Spotify • transferida
+De Spotify • descargada
+De Spotify • téléchargé
+Fra Spotify • lastet ned
+Från Spotify • nedladdad
+Van Spotify • gedownload
+Da Spotify • scaricato
+Зі Spotify • завантажено
+来自 Spotify • 已下载
+Spotify • 다운로드됨
+Spotify より • 保存済
+
+From Spotify • streamed from YouTube Music • {}
+Spotify • via YouTube Music • {}
+Spotify • desde YouTube Music • {}
+Spotify • via YouTube Music • {}
+Spotify • fra YouTube Music • {}
+Spotify • via YouTube Music • {}
+Spotify • via YouTube Music • {}
+Spotify • da YouTube Music • {}
+Spotify • з YouTube Music • {}
+Spotify • 由 YouTube Music 播放 • {}
+Spotify • YouTube Music 재생 • {}
+Spotify • YouTube Music 再生 • {}
+
+Streamed • {}
+Em streaming • {}
+En streaming • {}
+En streaming • {}
+Strømmet • {}
+Strömmad • {}
+Gestreamd • {}
+In streaming • {}
+Потоково • {}
+串流 • {}
+스트리밍 • {}
+ストリーミング • {}
+
+{}  •  Listening on {}
+{}  •  A ouvir em {}
+{}  •  Sonando en {}
+{}  •  Écoute sur {}
+{}  •  Spiller på {}
+{}  •  Spelas på {}
+{}  •  Speelt op {}
+{}  •  In ascolto su {}
+{}  •  Пристрій: {}
+{}  •  播放设备：{}
+{}  •  재생 기기: {}
+{}  •  再生先: {}
+
+More
+Mais
+Más
+Plus
+Mer
+Mer
+Meer
+Altro
+Ще
+更多
+더보기
+その他
+
+Lyrics preview
+Prévia da letra
+Vista de la letra
+Aperçu des paroles
+Forhåndsvis tekst
+Textförhandsvisning
+Voorbeeld songtekst
+Anteprima testo
+Уривок тексту
+歌词预览
+가사 미리보기
+歌詞プレビュー
+
+Show lyrics
+Ver letra
+Ver letra
+Voir les paroles
+Vis tekst
+Visa texten
+Songtekst tonen
+Mostra testo
+Показати текст
+显示歌词
+가사 보기
+歌詞を表示
+
+Next in queue
+Próxima na fila
+Siguiente en cola
+Suivant dans la file
+Neste i køen
+Nästa i kön
+Volgende in rij
+Prossimo in coda
+Наступна в черзі
+队列下一首
+대기열 다음 곡
+次の曲
+
+Connected to {} as {}. Its songs show in search.
+Ligado a {} como {}. As músicas aparecem na pesquisa.
+Conectado a {} como {}. Sus canciones salen al buscar.
+Connecté à {} ({}). Ses titres sont dans la recherche.
+Koblet til {} som {}. Sangene vises i søk.
+Ansluten till {} som {}. Låtarna visas i sökningen.
+Verbonden met {} als {}. Nummers staan bij zoeken.
+Collegato a {} come {}. I brani appaiono in Cerca.
+Під’єднано до {} як {}. Пісні є в пошуку.
+已连接到 {}（账号 {}）。歌曲会显示在搜索中。
+{}에 {}(으)로 연결됨. 검색에 곡이 표시됩니다.
+{} に {} で接続中。曲は検索に表示されます。
+
+Optional. Your own Subsonic or Ampache-compatible server (Navidrome, Airsonic, Nextcloud Music...).
+Opcional. O seu servidor Subsonic ou Ampache (Navidrome, Airsonic, Nextcloud Music...).
+Opcional. Tu servidor Subsonic o Ampache (Navidrome, Airsonic, Nextcloud Music...).
+Facultatif. Votre serveur Subsonic ou Ampache (Navidrome, Airsonic, Nextcloud Music...).
+Valgfritt. Din egen Subsonic/Ampache-server (Navidrome, Airsonic, Nextcloud Music...).
+Valfritt. Din egen Subsonic/Ampache-server (Navidrome, Airsonic, Nextcloud Music...).
+Optioneel. Uw eigen Subsonic/Ampache-server (Navidrome, Airsonic, Nextcloud Music...).
+Facoltativo. Il tuo server Subsonic o Ampache (Navidrome, Airsonic, Nextcloud Music...).
+Необов’язково. Ваш сервер Subsonic чи Ampache (Navidrome, Airsonic, Nextcloud Music...).
+可选。你自己的 Subsonic/Ampache 兼容服务器（Navidrome、Airsonic、Nextcloud Music…）。
+선택 사항. Subsonic/Ampache 호환 개인 서버(Navidrome, Airsonic, Nextcloud Music...).
+任意。Subsonic/Ampache 互換の自分のサーバー（Navidrome、Airsonic、Nextcloud Music…）。
+
+Your server (optional)
+O seu servidor (opcional)
+Tu servidor (opcional)
+Votre serveur (facultatif)
+Din server (valgfritt)
+Din server (valfritt)
+Uw server (optioneel)
+Il tuo server (opzionale)
+Ваш сервер (за бажанням)
+你的服务器（可选）
+내 서버(선택)
+マイサーバー（任意）
+
+Disconnect
+Desligar
+Desconectar
+Déconnecter
+Koble fra
+Koppla från
+Verbreken
+Scollega
+Від’єднати
+断开连接
+연결 해제
+切断
+
+Set up
+Configurar
+Configurar
+Configurer
+Sett opp
+Ställ in
+Instellen
+Configura
+Налаштувати
+设置
+설정하기
+設定する
+
+Server address
+Endereço do servidor
+Dirección del servidor
+Adresse du serveur
+Serveradresse
+Serveradress
+Serveradres
+Indirizzo server
+Адреса сервера
+服务器地址
+서버 주소
+サーバーアドレス
+
+Username
+Utilizador
+Usuario
+Nom d'utilisateur
+Brukernavn
+Användarnamn
+Gebruikersnaam
+Nome utente
+Користувач
+用户名
+사용자 이름
+ユーザー名
+
+Password
+Palavra-passe
+Contraseña
+Mot de passe
+Passord
+Lösenord
+Wachtwoord
+Password
+Пароль
+密码
+비밀번호
+パスワード
+
+Connect
+Ligar
+Conectar
+Connecter
+Koble til
+Anslut
+Verbinden
+Collega
+Під’єднати
+连接
+연결
+接続
+
+Audio quality
+Qualidade de áudio
+Calidad de audio
+Qualité audio
+Lydkvalitet
+Ljudkvalitet
+Audiokwaliteit
+Qualità audio
+Якість звуку
+音质
+음질
+音質
+
+Streaming quality
+Qualidade do streaming
+Calidad de streaming
+Qualité du streaming
+Strømmekvalitet
+Streamingkvalitet
+Streamingkwaliteit
+Qualità streaming
+Якість стримінгу
+串流音质
+스트리밍 음질
+ストリーミング音質
+
+Used when a song plays from YouTube Music
+Para músicas do YouTube Music
+Para canciones de YouTube Music
+Pour les titres de YouTube Music
+Brukes for sanger fra YouTube Music
+Används för låtar från YouTube Music
+Voor nummers van YouTube Music
+Per i brani di YouTube Music
+Для пісень із YouTube Music
+用于 YouTube Music 歌曲
+YouTube Music 곡 재생 시 사용
+YouTube Music の曲で使用
+
+Download quality
+Qualidade das transferências
+Calidad de descarga
+Qualité de téléchargement
+Nedlastingskvalitet
+Nedladdningskvalitet
+Downloadkwaliteit
+Qualità download
+Якість завантажень
+下载音质
+다운로드 음질
+ダウンロード音質
+
+Used when you download songs
+Para músicas transferidas
+Para canciones que descargas
+Pour les titres téléchargés
+Brukes når du laster ned
+Används vid nedladdning
+Voor gedownloade nummers
+Per i brani scaricati
+Для завантажень
+用于下载歌曲
+곡 다운로드 시 사용
+曲のダウンロードで使用
+
+YouTube Music doesn't offer FLAC, so Lossless plays the High quality stream. Your own FLAC files always play in full quality.
+O YouTube Music não tem FLAC: Sem perdas usa Alta. Os seus FLAC tocam sempre na íntegra.
+YouTube Music no ofrece FLAC: Sin pérdida usa Alta. Tus FLAC siempre suenan completos.
+YouTube Music n'a pas de FLAC : Sans perte utilise Élevée. Vos FLAC restent intacts.
+YouTube Music har ikke FLAC, så Tapsfri bruker Høy. Egne FLAC-filer spilles i full kvalitet.
+YouTube Music saknar FLAC, så Förlustfri ger Hög. Egna FLAC-filer spelas i full kvalitet.
+YouTube Music heeft geen FLAC: Lossless speelt Hoog. Eigen FLAC speelt altijd volledig.
+YouTube Music non offre FLAC: Lossless usa Alta. I tuoi FLAC suonano sempre integri.
+У YouTube Music немає FLAC, тож «Без втрат» = висока. Ваші FLAC грають повністю.
+YouTube Music 不提供 FLAC，“无损”将播放高音质。本地 FLAC 始终全质量播放。
+YouTube Music에는 FLAC이 없어 무손실은 높음으로 재생됩니다. 내 FLAC은 원음 재생.
+YouTube Music に FLAC はないためロスレスは高音質で再生。自分の FLAC は常に原音です。
+
+Playback
+Reprodução
+Reproducción
+Lecture
+Avspilling
+Uppspelning
+Afspelen
+Riproduzione
+Відтворення
+播放
+재생
+再生
+
+Crossfade
+Transição suave
+Fundido
+Fondu enchaîné
+Krysstoning
+Övertoning
+Crossfade
+Dissolvenza
+Кросфейд
+淡入淡出
+크로스페이드
+クロスフェード
+
+Blend the end of a song into the start of the next
+Mistura o fim de uma música com o início da seguinte
+Mezcla el final de una canción con la siguiente
+Fond la fin d'un titre dans le suivant
+Glir fra slutten av en sang til neste
+Tonar ihop slutet av en låt med nästa
+Mengt het einde met het volgende nummer
+Sfuma la fine di un brano nel successivo
+Плавно поєднує кінець пісні з наступною
+将歌曲结尾与下一首融合
+곡 끝을 다음 곡 시작과 섞습니다
+曲の終わりを次の曲に重ねます
+
+Crossfade length
+Duração da transição
+Duración del fundido
+Durée du fondu
+Krysstoningens lengde
+Övertoningens längd
+Duur van crossfade
+Durata dissolvenza
+Тривалість кросфейду
+淡化时长
+크로스페이드 길이
+クロスフェード時間
+
+Sweep filters during the crossfade: the old song fades out its highs while the new one brings in its bass
+Filtros na transição: a antiga perde os agudos e a nova traz os graves
+Filtros en el fundido: la vieja pierde agudos y la nueva trae graves
+Filtres pendant le fondu : l'ancien perd ses aigus, le nouveau amène ses basses
+Filtre under toningen: gammel sang mister diskant, ny gir bass
+Filter vid övertoning: gamla tappar diskant, nya får in basen
+Filters bij crossfade: oud verliest hoog, nieuw brengt de bas
+Filtri in dissolvenza: il vecchio perde gli alti, il nuovo porta i bassi
+Фільтри: стара пісня втрачає верхи, нова додає баси
+淡化时应用滤波：旧歌减高音，新歌引入低音
+전환 필터: 이전 곡은 고음, 새 곡은 저음을 조절
+切替時のフィルター：前の曲は高音を下げ、次の曲は低音を加えます
+
+Preload the next song
+Pré-carregar a seguinte
+Precargar la siguiente
+Précharger le suivant
+Forhåndslast neste sang
+Förladda nästa låt
+Volgende vooraf laden
+Precarica il prossimo
+Підвантажувати наступну
+预加载下一首
+다음 곡 미리 불러오기
+次の曲を先読み
+
+Gets the next song ready while this one plays, so it starts instantly
+Prepara a seguinte para começar de imediato
+Prepara la siguiente para que empiece al instante
+Prépare le suivant pour un départ immédiat
+Klargjør neste så den starter straks
+Förbereder nästa så den startar direkt
+Zet het volgende klaar voor directe start
+Prepara il prossimo per un avvio immediato
+Готує наступну, щоб почалась миттєво
+播放时准备下一首，切歌即播
+미리 준비해 바로 시작합니다
+次の曲を準備して即座に再生
+
+Autoplay similar songs
+Tocar músicas parecidas
+Autoreproducir similares
+Lecture auto similaire
+Spill lignende automatisk
+Spela liknande automatiskt
+Vergelijkbaar doorspelen
+Riproduci brani simili
+Автопрограш схожих
+自动播放相似歌曲
+비슷한 곡 자동 재생
+似た曲を自動再生
+
+When your queue ends, keep playing songs like the last one
+No fim da fila, continua com músicas parecidas
+Al acabar la cola, sigue con canciones similares
+En fin de file, continue avec des titres similaires
+Når køen tar slutt, spill lignende sanger
+När kön tar slut spelas liknande låtar
+Na de wachtrij verder met soortgelijke nummers
+A fine coda, continua con brani simili
+Після черги грати схожі пісні
+队列结束后继续播放相似歌曲
+대기열이 끝나면 비슷한 곡 재생
+キュー終了後も似た曲を再生
+
+Using your computer's language
+Usa o idioma do computador
+Usa el idioma del equipo
+Langue de l'ordinateur
+Bruker maskinens språk
+Använder datorns språk
+Volgt de computertaal
+Usa la lingua del PC
+Мова комп’ютера
+使用电脑的语言
+컴퓨터 언어 사용
+PCの言語を使用
+
+Translate lyrics into
+Traduzir letras para
+Traducir letras a
+Traduire les paroles en
+Oversett tekster til
+Översätt texter till
+Songtekst vertalen naar
+Traduci testi in
+Перекладати текст на
+歌词翻译为
+가사 번역 언어
+歌詞の翻訳先
+
+Computer language
+Idioma do PC
+Idioma del equipo
+Langue du PC
+Maskinens språk
+Datorns språk
+Computertaal
+Lingua del PC
+Мова ПК
+电脑语言
+컴퓨터 언어
+PCの言語

@@ -1,0 +1,597 @@
+Appearance
+Aspeto
+Apariencia
+Apparence
+Utseende
+Utseende
+Uiterlijk
+Aspetto
+Вигляд
+外观
+모양
+外観
+
+Theme
+Tema
+Tema
+Thème
+Tema
+Tema
+Thema
+Tema
+Тема
+主题
+테마
+テーマ
+
+Customize
+Personalizar
+Personalizar
+Personnaliser
+Tilpass
+Anpassa
+Aanpassen
+Personalizza
+Налаштувати
+自定义
+사용자 지정
+カスタマイズ
+
+Import theme
+Importar tema
+Importar tema
+Importer un thème
+Importer tema
+Importera tema
+Thema importeren
+Importa tema
+Імпорт теми
+导入主题
+테마 가져오기
+テーマ読込
+
+Open themes folder
+Abrir pasta de temas
+Abrir temas
+Dossier des thèmes
+Åpne temamappen
+Öppna temamappen
+Themamap openen
+Cartella dei temi
+Тека тем
+打开主题文件夹
+테마 폴더 열기
+テーマフォルダ
+
+That file has no theme
+Ficheiro sem tema
+El archivo no tiene tema
+Aucun thème dans ce fichier
+Filen har ikke tema
+Filen saknar tema
+Geen thema in bestand
+Nessun tema nel file
+У файлі немає теми
+该文件中没有主题
+파일에 테마 없음
+テーマがありません
+
+Colors
+Cores
+Colores
+Couleurs
+Farger
+Färger
+Kleuren
+Colori
+Кольори
+颜色
+색상
+色
+
+Window background
+Fundo da janela
+Fondo de ventana
+Fond de fenêtre
+Vindusbakgrunn
+Fönsterbakgrund
+Vensterachtergrond
+Sfondo finestra
+Тло вікна
+窗口背景
+창 배경
+ウィンドウ背景
+
+Panels
+Painéis
+Paneles
+Panneaux
+Paneler
+Paneler
+Panelen
+Pannelli
+Панелі
+面板
+패널
+パネル
+
+Cards
+Cartões
+Tarjetas
+Cartes
+Kort
+Kort
+Kaarten
+Schede
+Картки
+卡片
+카드
+カード
+
+Buttons
+Botões
+Botones
+Boutons
+Knapper
+Knappar
+Knoppen
+Pulsanti
+Кнопки
+按钮
+버튼
+ボタン
+
+Hover
+Ao passar
+Al pasar
+Survol
+Ved peker
+Vid pekare
+Bij aanwijzen
+Al passaggio
+Наведення
+悬停
+마우스 오버
+ホバー
+
+Menus
+Menus
+Menús
+Menus
+Menyer
+Menyer
+Menu's
+Menu
+Меню
+菜单
+메뉴
+メニュー
+
+Text
+Texto
+Texto
+Texte
+Tekst
+Text
+Tekst
+Testo
+Текст
+文字
+글자
+文字
+
+Secondary text
+Texto secundário
+Texto secundario
+Texte secondaire
+Sekundærtekst
+Sekundär text
+Secundaire tekst
+Testo secondario
+Другорядний текст
+次要文字
+보조 글자
+補助文字
+
+Accent
+Destaque
+Acento
+Accent
+Aksent
+Accent
+Accent
+Accento
+Акцент
+强调色
+강조색
+アクセント
+
+Play button
+Botão tocar
+Botón play
+Bouton lecture
+Spillknapp
+Spelaknapp
+Afspeelknop
+Tasto play
+Кнопка грати
+播放按钮
+재생 버튼
+再生ボタン
+
+Play icon
+Ícone tocar
+Icono play
+Icône lecture
+Spillikon
+Spelaikon
+Afspeelicoon
+Icona play
+Значок грати
+播放图标
+재생 아이콘
+再生アイコン
+
+Panel border
+Borda dos painéis
+Borde del panel
+Bordure
+Panelkant
+Panelkant
+Paneelrand
+Bordo pannelli
+Рамка панелей
+面板边框
+패널 테두리
+パネル枠
+
+Shapes
+Formas
+Formas
+Formes
+Former
+Former
+Vormen
+Forme
+Форми
+形状
+모양새
+形
+
+Panel corners
+Cantos dos painéis
+Esquinas de panel
+Coins des panneaux
+Panelhjørner
+Panelhörn
+Paneelhoeken
+Angoli pannelli
+Кути панелей
+面板圆角
+패널 모서리
+パネルの角
+
+Card corners
+Cantos dos cartões
+Esquinas de tarjeta
+Coins des cartes
+Korthjørner
+Korthörn
+Kaarthoeken
+Angoli schede
+Кути карток
+卡片圆角
+카드 모서리
+カードの角
+
+Button corners
+Cantos dos botões
+Esquinas de botón
+Coins des boutons
+Knappehjørner
+Knapphörn
+Knophoeken
+Angoli pulsanti
+Кути кнопок
+按钮圆角
+버튼 모서리
+ボタンの角
+
+Cover corners
+Cantos das capas
+Esquinas de carátula
+Coins des pochettes
+Omslagshjørner
+Omslagshörn
+Hoeshoeken
+Angoli copertine
+Кути обкладинок
+封面圆角
+커버 모서리
+ジャケットの角
+
+Spacing
+Espaçamento
+Espaciado
+Espacement
+Mellomrom
+Mellanrum
+Tussenruimte
+Spaziatura
+Відступи
+间距
+간격
+間隔
+
+Row height
+Altura das linhas
+Altura de fila
+Hauteur des lignes
+Radhøyde
+Radhöjd
+Rijhoogte
+Altezza righe
+Висота рядків
+行高
+행 높이
+行の高さ
+
+Card size
+Tamanho dos cartões
+Tamaño de tarjeta
+Taille des cartes
+Kortstørrelse
+Kortstorlek
+Kaartgrootte
+Misura schede
+Розмір карток
+卡片大小
+카드 크기
+カードの大きさ
+
+Layout
+Disposição
+Diseño
+Disposition
+Oppsett
+Layout
+Indeling
+Disposizione
+Компонування
+布局
+배치
+レイアウト
+
+Page color wash
+Cor no topo
+Color de página
+Teinte de page
+Sidefarge
+Sidfärg
+Paginatint
+Sfumatura pagina
+Відтінок сторінки
+页面渐变色
+페이지 색조
+ページの色味
+
+Text size
+Tamanho do texto
+Tamaño de texto
+Taille du texte
+Tekststørrelse
+Textstorlek
+Tekstgrootte
+Dimensione testo
+Розмір тексту
+文字大小
+글자 크기
+文字サイズ
+
+Titles
+Títulos
+Títulos
+Titres
+Titler
+Rubriker
+Titels
+Titoli
+Заголовки
+标题样式
+제목
+見出し
+
+UPPERCASE
+MAIÚSCULAS
+MAYÚSCULAS
+MAJUSCULES
+STORE
+VERSALER
+HOOFDLETTERS
+MAIUSCOLO
+ВЕЛИКІ
+大写
+대문자
+大文字
+
+lowercase
+minúsculas
+minúsculas
+minuscules
+små
+gemener
+kleine letters
+minuscolo
+малі
+小写
+소문자
+小文字
+
+Song lists
+Listas de músicas
+Listas de canciones
+Listes de titres
+Sanglister
+Låtlistor
+Nummerlijsten
+Elenchi brani
+Списки пісень
+歌曲列表
+곡 목록
+曲リスト
+
+Plain
+Simples
+Simple
+Simple
+Enkel
+Enkel
+Effen
+Semplice
+Прості
+简洁
+기본형
+シンプル
+
+Lines
+Linhas
+Líneas
+Lignes
+Linjer
+Linjer
+Lijnen
+Linee
+Лінії
+分隔线
+줄
+罫線
+
+Stripes
+Riscas
+Franjas
+Rayures
+Striper
+Ränder
+Strepen
+Strisce
+Смуги
+条纹
+줄무늬
+縞模様
+
+Player on top
+Leitor em cima
+Reproductor arriba
+Lecteur en haut
+Spiller øverst
+Spelare överst
+Speler bovenaan
+Player in alto
+Плеєр угорі
+播放器置顶
+플레이어 상단
+プレーヤーを上に
+
+Library on the right
+Biblioteca à direita
+Biblioteca a la derecha
+Bibliothèque à droite
+Bibliotek til høyre
+Bibliotek till höger
+Bibliotheek rechts
+Libreria a destra
+Бібліотека праворуч
+音乐库在右侧
+라이브러리 오른쪽
+ライブラリを右に
+
+Font file
+Ficheiro de letra
+Archivo de fuente
+Fichier de police
+Skriftfil
+Typsnittsfil
+Lettertypebestand
+File del font
+Файл шрифту
+字体文件
+글꼴 파일
+フォントファイル
+
+Wallpaper
+Imagem de fundo
+Fondo de pantalla
+Fond d'écran
+Bakgrunnsbilde
+Bakgrundsbild
+Achtergrond
+Sfondo
+Шпалери
+壁纸
+배경 그림
+壁紙
+
+Wallpaper strength
+Intensidade do fundo
+Intensidad del fondo
+Intensité du fond
+Bildestyrke
+Bildstyrka
+Sterkte achtergrond
+Intensità sfondo
+Яскравість шпалер
+壁纸强度
+배경 강도
+壁紙の濃さ
+
+Theme name
+Nome do tema
+Nombre del tema
+Nom du thème
+Temanavn
+Temanamn
+Themanaam
+Nome del tema
+Назва теми
+主题名称
+테마 이름
+テーマ名
+
+Save theme
+Guardar tema
+Guardar tema
+Enregistrer le thème
+Lagre tema
+Spara tema
+Thema opslaan
+Salva tema
+Зберегти тему
+保存主题
+테마 저장
+テーマを保存
+
+Delete theme
+Eliminar tema
+Eliminar tema
+Supprimer le thème
+Slett tema
+Radera tema
+Thema wissen
+Elimina tema
+Видалити тему
+删除主题
+테마 삭제
+テーマを削除
+
+Theme saved
+Tema guardado
+Tema guardado
+Thème enregistré
+Tema lagret
+Tema sparat
+Thema opgeslagen
+Tema salvato
+Тему збережено
+主题已保存
+테마 저장됨
+テーマを保存しました

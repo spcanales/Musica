@@ -1,0 +1,1429 @@
+Go back
+Voltar
+Atrás
+Retour
+Tilbake
+Tillbaka
+Terug
+Indietro
+Назад
+后退
+뒤로
+戻る
+
+Go forward
+Avançar
+Adelante
+Suivant
+Frem
+Framåt
+Vooruit
+Avanti
+Вперед
+前进
+앞으로
+進む
+
+Home
+Início
+Inicio
+Accueil
+Hjem
+Hem
+Home
+Home
+Головна
+首页
+홈
+ホーム
+
+Settings
+Definições
+Ajustes
+Réglages
+Innstillinger
+Inställningar
+Instellingen
+Impostazioni
+Налаштування
+设置
+설정
+設定
+
+Set up streaming
+Ativar streaming
+Activar streaming
+Activer le streaming
+Sett opp strømming
+Ställ in streaming
+Streaming instellen
+Attiva streaming
+Налаштувати стрим
+设置串流
+스트리밍 설정
+配信を準備
+
+Sets up the Musica streaming engine that plays songs from YouTube Music
+Instala o motor de streaming do Musica que toca músicas do YouTube Music
+Instala el motor de Musica que reproduce canciones de YouTube Music
+Installe le moteur Musica qui lit les titres de YouTube Music
+Setter opp Musica-motoren som spiller sanger fra YouTube Music
+Ställer in Musica-motorn som spelar låtar från YouTube Music
+Installeert de Musica-engine die nummers van YouTube Music afspeelt
+Installa il motore Musica che riproduce i brani di YouTube Music
+Встановлює рушій Musica для пісень із YouTube Music
+安装用于播放 YouTube Music 歌曲的 Musica 引擎
+YouTube Music 곡을 재생하는 Musica 엔진을 설치합니다
+YouTube Music の曲を再生する Musica エンジンを準備します
+
+Setting up streaming…
+A preparar streaming…
+Preparando streaming…
+Préparation…
+Setter opp strømming…
+Ställer in streaming…
+Streaming instellen…
+Preparazione…
+Налаштування…
+正在设置…
+설정 중…
+準備中…
+
+Minimize
+Minimizar
+Minimizar
+Réduire
+Minimer
+Minimera
+Minimaliseren
+Riduci
+Згорнути
+最小化
+최소화
+最小化
+
+Restore
+Restaurar
+Restaurar
+Restaurer
+Gjenopprett
+Återställ
+Herstellen
+Ripristina
+Відновити
+还原
+이전 크기로
+元に戻す
+
+Maximize
+Maximizar
+Maximizar
+Agrandir
+Maksimer
+Maximera
+Maximaliseren
+Ingrandisci
+Розгорнути
+最大化
+최대화
+最大化
+
+Close
+Fechar
+Cerrar
+Fermer
+Lukk
+Stäng
+Sluiten
+Chiudi
+Закрити
+关闭
+닫기
+閉じる
+
+Liked Songs
+Gostei
+Tus me gusta
+Titres likés
+Likte sanger
+Gillade låtar
+Favorieten
+Brani preferiti
+Уподобані
+喜欢的歌曲
+좋아요한 곡
+お気に入りの曲
+
+Playlist • {} songs
+Playlist • {} músicas
+Lista • {} canciones
+Playlist • {} titres
+Spilleliste • {} sanger
+Spellista • {} låtar
+Playlist • {} nummers
+Playlist • {} brani
+Плейлист • пісень: {}
+歌单 • {} 首
+재생목록 • {}곡
+プレイリスト • {}曲
+
+Local files
+Ficheiros locais
+Archivos locales
+Fichiers locaux
+Lokale filer
+Lokala filer
+Lokale bestanden
+File locali
+Локальні файли
+本地文件
+로컬 파일
+ローカルファイル
+
+Music on this computer • {}
+Música neste PC • {}
+Música en este equipo • {}
+Musique sur ce PC • {}
+Musikk på denne PC-en • {}
+Musik på datorn • {}
+Muziek op deze pc • {}
+Musica sul PC • {}
+Музика на ПК • {}
+本机音乐 • {}
+내 PC의 음악 • {}
+このPCの音楽 • {}
+
+Downloads
+Transferências
+Descargas
+Téléchargements
+Nedlastinger
+Nedladdningar
+Downloads
+Download
+Завантаження
+下载
+다운로드
+ダウンロード
+
+Listening history
+Histórico
+Historial
+Historique
+Lyttehistorikk
+Historik
+Luistergeschiedenis
+Cronologia
+Історія
+播放记录
+감상 기록
+再生履歴
+
+Your plays and stats
+Reproduções e dados
+Tus escuchas y datos
+Écoutes et stats
+Avspillinger og tall
+Spelningar och statistik
+Plays en statistieken
+Ascolti e statistiche
+Прослуховування
+播放与统计
+재생 및 통계
+再生と統計
+
+Artist
+Artista
+Artista
+Artiste
+Artist
+Artist
+Artiest
+Artista
+Виконавець
+艺人
+아티스트
+アーティスト
+
+Spotify • {} songs
+Spotify • {} músicas
+Spotify • {} canciones
+Spotify • {} titres
+Spotify • {} sanger
+Spotify • {} låtar
+Spotify • {} nummers
+Spotify • {} brani
+Spotify • пісень: {}
+Spotify • {} 首
+Spotify • {}곡
+Spotify • {}曲
+
+{} Popular
+{} Populares
+{} Populares
+{} Populaires
+{} Populært
+{} Populärt
+{} Populair
+{} Popolari
+{} Популярне
+{} 热门
+{} 인기곡
+{} 人気曲
+
+Open Now playing
+Abrir A tocar
+Abrir reproducción
+Ouvrir la lecture
+Åpne Spilles nå
+Öppna Spelas nu
+Nu speelt openen
+Apri In riproduzione
+Відкрити «Зараз грає»
+打开正在播放
+지금 재생 열기
+再生中を開く
+
+Switch to video
+Ver vídeo
+Ver video
+Voir la vidéo
+Bytt til video
+Byt till video
+Video tonen
+Passa al video
+До відео
+切换到视频
+동영상 보기
+動画に切替
+
+Related music videos
+Videoclipes parecidos
+Videoclips similares
+Clips similaires
+Lignende musikkvideoer
+Liknande musikvideor
+Verwante videoclips
+Video correlati
+Схожі кліпи
+相关 MV
+관련 뮤직비디오
+関連ミュージックビデオ
+
+Loading…
+A carregar…
+Cargando…
+Chargement…
+Laster…
+Laddar…
+Laden…
+Caricamento…
+Завантаження…
+加载中…
+로딩 중…
+読み込み中…
+
+In this video
+Neste vídeo
+En este video
+Dans cette vidéo
+I denne videoen
+I videon
+In deze video
+In questo video
+У цьому відео
+本视频中
+이 동영상
+この動画では
+
+Song • {}
+Música • {}
+Canción • {}
+Titre • {}
+Sang • {}
+Låt • {}
+Nummer • {}
+Brano • {}
+Пісня • {}
+歌曲 • {}
+곡 • {}
+曲 • {}
+
+About the artist
+Sobre o artista
+Sobre el artista
+À propos de l'artiste
+Om artisten
+Om artisten
+Over de artiest
+Info sull'artista
+Про виконавця
+关于艺人
+아티스트 정보
+アーティスト情報
+
+Following
+A seguir
+Siguiendo
+Suivi
+Følger
+Följer
+Volgend
+Segui già
+Підписано
+已关注
+팔로잉
+フォロー中
+
+Follow
+Seguir
+Seguir
+Suivre
+Følg
+Följ
+Volgen
+Segui
+Стежити
+关注
+팔로우
+フォロー
+
+Credits
+Créditos
+Créditos
+Crédits
+Krediteringer
+Medverkande
+Credits
+Crediti
+Автори
+制作名单
+크레딧
+クレジット
+
+Show less
+Ver menos
+Ver menos
+Voir moins
+Vis mindre
+Visa mindre
+Minder tonen
+Mostra meno
+Згорнути
+收起
+접기
+閉じる
+
+Show all
+Ver tudo
+Ver todo
+Tout voir
+Vis alle
+Visa alla
+Alles tonen
+Mostra tutto
+Усі
+显示全部
+모두 보기
+すべて表示
+
+Main Artist
+Artista principal
+Artista principal
+Artiste principal
+Hovedartist
+Huvudartist
+Hoofdartiest
+Artista principale
+Головний артист
+主要艺人
+메인 아티스트
+メインアーティスト
+
+Remove from Liked Songs
+Remover de Gostei
+Quitar de Tus me gusta
+Retirer des titres likés
+Fjern fra Likte sanger
+Ta bort från Gillade
+Uit Favorieten halen
+Rimuovi dai preferiti
+Прибрати з уподобаних
+从喜欢中移除
+좋아요 취소
+お気に入りから削除
+
+Add to Liked Songs
+Juntar a Gostei
+Añadir a Tus me gusta
+Ajouter aux titres likés
+Legg til i Likte sanger
+Lägg till i Gillade
+Aan Favorieten toevoegen
+Aggiungi ai preferiti
+Додати до уподобаних
+添加到喜欢
+좋아요
+お気に入りに追加
+
+Your Library
+Biblioteca
+Tu biblioteca
+Bibliothèque
+Biblioteket
+Ditt bibliotek
+Bibliotheek
+La tua libreria
+Бібліотека
+音乐库
+내 라이브러리
+ライブラリ
+
+Collapse Your Library
+Fechar biblioteca
+Contraer biblioteca
+Réduire la bibliothèque
+Skjul biblioteket
+Fäll ihop biblioteket
+Bibliotheek inklappen
+Comprimi libreria
+Згорнути бібліотеку
+收起音乐库
+라이브러리 접기
+ライブラリを閉じる
+
+Expand Your Library
+Abrir biblioteca
+Ampliar biblioteca
+Agrandir la bibliothèque
+Utvid biblioteket
+Expandera biblioteket
+Bibliotheek uitklappen
+Espandi libreria
+Розгорнути бібліотеку
+展开音乐库
+라이브러리 펼치기
+ライブラリを開く
+
+Create
+Criar
+Crear
+Créer
+Lag
+Skapa
+Maken
+Crea
+Створити
+创建
+만들기
+作成
+
+Create playlist
+Criar playlist
+Crear lista
+Créer une playlist
+Lag spilleliste
+Skapa spellista
+Playlist maken
+Crea playlist
+Створити плейлист
+创建歌单
+재생목록 만들기
+プレイリストを作成
+
+Playlists
+Playlists
+Listas
+Playlists
+Spillelister
+Spellistor
+Playlists
+Playlist
+Плейлисти
+歌单
+재생목록
+プレイリスト
+
+Albums
+Álbuns
+Álbumes
+Albums
+Album
+Album
+Albums
+Album
+Альбоми
+专辑
+앨범
+アルバム
+
+Artists
+Artistas
+Artistas
+Artistes
+Artister
+Artister
+Artiesten
+Artisti
+Артисти
+艺人
+아티스트
+アーティスト
+
+Songs
+Músicas
+Canciones
+Titres
+Sanger
+Låtar
+Nummers
+Brani
+Пісні
+歌曲
+곡
+曲
+
+Videos
+Vídeos
+Videos
+Vidéos
+Videoer
+Videor
+Video's
+Video
+Відео
+视频
+동영상
+動画
+
+All
+Tudo
+Todo
+Tout
+Alle
+Alla
+Alles
+Tutto
+Усе
+全部
+전체
+すべて
+
+Music
+Música
+Música
+Musique
+Musikk
+Musik
+Muziek
+Musica
+Музика
+音乐
+음악
+音楽
+
+Podcasts
+Podcasts
+Pódcast
+Podcasts
+Podkaster
+Poddar
+Podcasts
+Podcast
+Подкасти
+播客
+팟캐스트
+ポッドキャスト
+
+Song
+Música
+Canción
+Titre
+Sang
+Låt
+Nummer
+Brano
+Пісня
+歌曲
+곡
+曲
+
+Video
+Vídeo
+Video
+Vidéo
+Video
+Video
+Video
+Video
+Відео
+视频
+동영상
+動画
+
+Album
+Álbum
+Álbum
+Album
+Album
+Album
+Album
+Album
+Альбом
+专辑
+앨범
+アルバム
+
+Single
+Single
+Sencillo
+Single
+Singel
+Singel
+Single
+Singolo
+Сингл
+单曲
+싱글
+シングル
+
+Playlist
+Playlist
+Lista
+Playlist
+Spilleliste
+Spellista
+Playlist
+Playlist
+Плейлист
+歌单
+재생목록
+プレイリスト
+
+Episode
+Episódio
+Episodio
+Épisode
+Episode
+Avsnitt
+Aflevering
+Episodio
+Епізод
+单集
+에피소드
+エピソード
+
+Podcast
+Podcast
+Pódcast
+Podcast
+Podkast
+Podd
+Podcast
+Podcast
+Подкаст
+播客
+팟캐스트
+ポッドキャスト
+
+Search in Your Library
+Procurar na biblioteca
+Buscar en biblioteca
+Chercher ici
+Søk i biblioteket
+Sök i biblioteket
+Zoek in bibliotheek
+Cerca in libreria
+Пошук у бібліотеці
+在音乐库中搜索
+라이브러리 검색
+ライブラリを検索
+
+Nothing here yet
+Ainda nada
+Aún no hay nada
+Rien pour l'instant
+Ingenting ennå
+Inget här än
+Nog niets hier
+Ancora niente
+Поки порожньо
+暂无内容
+아직 없음
+まだ何もありません
+
+Now playing view
+Vista A tocar
+Vista de reproducción
+Vue Lecture
+Spilles nå-visning
+Spelas nu-vy
+Nu speelt-weergave
+Vista riproduzione
+Панель «Зараз грає»
+正在播放视图
+지금 재생 화면
+再生中ビュー
+
+Shuffle on
+Aleatório ativo
+Aleatorio activado
+Aléatoire activé
+Tilfeldig på
+Blanda på
+Shuffle aan
+Casuale attivo
+Перемішування увімк.
+随机播放已开
+셔플 켜짐
+シャッフル中
+
+Shuffle
+Aleatório
+Aleatorio
+Aléatoire
+Tilfeldig
+Blanda
+Shuffle
+Casuale
+Перемішати
+随机播放
+셔플
+シャッフル
+
+Previous
+Anterior
+Anterior
+Précédent
+Forrige
+Föregående
+Vorige
+Precedente
+Попередня
+上一首
+이전
+前へ
+
+Pause
+Pausa
+Pausa
+Pause
+Pause
+Pausa
+Pauzeren
+Pausa
+Пауза
+暂停
+일시정지
+一時停止
+
+Play
+Tocar
+Reproducir
+Lire
+Spill av
+Spela
+Afspelen
+Riproduci
+Грати
+播放
+재생
+再生
+
+Next
+Seguinte
+Siguiente
+Suivant
+Neste
+Nästa
+Volgende
+Successivo
+Наступна
+下一首
+다음
+次へ
+
+Repeat one: on
+Repetir uma: sim
+Repetir una: sí
+Répéter 1 : activé
+Gjenta én: på
+Upprepa en: på
+Eén herhalen: aan
+Ripeti uno: sì
+Повтор однієї: увімк.
+单曲循环: 开
+한 곡 반복: 켬
+1曲リピート: オン
+
+Repeat one
+Repetir uma
+Repetir una
+Répéter 1
+Gjenta én
+Upprepa en
+Eén herhalen
+Ripeti uno
+Повтор однієї
+单曲循环
+한 곡 반복
+1曲リピート
+
+Volume {}%
+Volume {}%
+Volumen {}%
+Volume {} %
+Volum {}%
+Volym {}%
+Volume {}%
+Volume {}%
+Гучність {}%
+音量 {}%
+음량 {}%
+音量 {}%
+
+Queue
+Fila
+Cola
+File
+Kø
+Kö
+Wachtrij
+Coda
+Черга
+队列
+대기열
+キュー
+
+Close lyrics
+Fechar letra
+Cerrar letra
+Fermer les paroles
+Lukk tekst
+Stäng texten
+Songtekst sluiten
+Chiudi testo
+Закрити текст
+关闭歌词
+가사 닫기
+歌詞を閉じる
+
+Lyrics
+Letra
+Letra
+Paroles
+Sangtekst
+Låttext
+Songtekst
+Testo
+Текст
+歌词
+가사
+歌詞
+
+New playlist
+Nova playlist
+Nueva lista
+Nouvelle playlist
+Ny spilleliste
+Ny spellista
+Nieuwe playlist
+Nuova playlist
+Новий плейлист
+新建歌单
+새 재생목록
+新規プレイリスト
+
+My Playlist
+A minha playlist
+Mi lista
+Ma playlist
+Min spilleliste
+Min spellista
+Mijn playlist
+La mia playlist
+Мій плейлист
+我的歌单
+내 재생목록
+マイプレイリスト
+
+My Playlist #{}
+A minha playlist n.º {}
+Mi lista n.º {}
+Ma playlist nº {}
+Min spilleliste #{}
+Min spellista #{}
+Mijn playlist #{}
+La mia playlist #{}
+Мій плейлист №{}
+我的歌单 #{}
+내 재생목록 #{}
+マイプレイリスト #{}
+
+Cancel
+Cancelar
+Cancelar
+Annuler
+Avbryt
+Avbryt
+Annuleren
+Annulla
+Скасувати
+取消
+취소
+キャンセル
+
+Alternative stream
+Fonte alternativa
+Fuente alternativa
+Source alternative
+Alternativ kilde
+Alternativ källa
+Andere bron
+Fonte alternativa
+Інше джерело
+替代音源
+대체 음원
+別の音源
+
+Play “{}” from another YouTube video.
+Tocar “{}” de outro vídeo do YouTube.
+Reproducir “{}” desde otro video de YouTube.
+Lire « {} » depuis une autre vidéo YouTube.
+Spill «{}» fra en annen YouTube-video.
+Spela ”{}” från en annan YouTube-video.
+Speel “{}” af van een andere YouTube-video.
+Riproduci “{}” da un altro video YouTube.
+Грати «{}» з іншого відео YouTube.
+用另一个 YouTube 视频播放“{}”。
+다른 YouTube 동영상에서 “{}” 재생
+「{}」を別の YouTube 動画から再生。
+
+Paste a YouTube video link or video ID
+Cole um link ou ID do YouTube
+Pega un enlace o ID de YouTube
+Collez un lien ou ID YouTube
+Lim inn YouTube-lenke eller ID
+Klistra in YouTube-länk eller ID
+Plak een YouTube-link of -ID
+Incolla link o ID YouTube
+Вставте посилання або ID YouTube
+粘贴 YouTube 链接或视频 ID
+YouTube 링크나 ID 붙여넣기
+YouTube のリンクか ID を貼付
+
+That doesn't look like a YouTube link
+Isso não parece um link do YouTube
+No parece un enlace de YouTube
+Ce n'est pas un lien YouTube
+Det ser ikke ut som en YouTube-lenke
+Det ser inte ut som en YouTube-länk
+Dit lijkt geen YouTube-link
+Non sembra un link YouTube
+Це не схоже на посилання YouTube
+这不像 YouTube 链接
+YouTube 링크가 아닌 것 같아요
+YouTube のリンクではないようです
+
+Use YouTube
+Usar YouTube
+Usar YouTube
+Utiliser YouTube
+Bruk YouTube
+Använd YouTube
+YouTube gebruiken
+Usa YouTube
+Взяти з YouTube
+使用 YouTube
+YouTube 사용
+YouTube を使う
+
+Edit details
+Editar detalhes
+Editar detalles
+Modifier les infos
+Rediger detaljer
+Redigera info
+Details bewerken
+Modifica dettagli
+Редагувати
+编辑详情
+정보 수정
+詳細を編集
+
+Choose photo
+Escolher foto
+Elegir foto
+Choisir une photo
+Velg bilde
+Välj bild
+Foto kiezen
+Scegli foto
+Вибрати фото
+选择照片
+사진 선택
+写真を選ぶ
+
+Choose a picture
+Escolher imagem
+Elegir imagen
+Choisir une image
+Velg et bilde
+Välj en bild
+Kies een afbeelding
+Scegli un'immagine
+Виберіть зображення
+选择图片
+그림 선택
+画像を選択
+
+Pictures
+Imagens
+Imágenes
+Images
+Bilder
+Bilder
+Afbeeldingen
+Immagini
+Зображення
+图片
+사진
+画像
+
+Playlist name
+Nome da playlist
+Nombre de la lista
+Nom de la playlist
+Navn på spilleliste
+Spellistans namn
+Naam van playlist
+Nome playlist
+Назва плейлиста
+歌单名称
+재생목록 이름
+プレイリスト名
+
+Add an optional description
+Descrição (opcional)
+Descripción (opcional)
+Description (facultative)
+Beskrivelse (valgfritt)
+Beskrivning (valfritt)
+Beschrijving (optioneel)
+Descrizione (facoltativa)
+Опис (необов’язково)
+添加描述（可选）
+설명 추가(선택)
+説明を追加（任意）
+
+Remove photo
+Remover foto
+Quitar foto
+Retirer la photo
+Fjern bilde
+Ta bort bild
+Foto verwijderen
+Rimuovi foto
+Прибрати фото
+移除照片
+사진 삭제
+写真を削除
+
+Save
+Guardar
+Guardar
+Enregistrer
+Lagre
+Spara
+Opslaan
+Salva
+Зберегти
+保存
+저장
+保存
+
+The picture you choose is copied into Musica's own folder, so it stays even if the original is moved.
+A imagem é copiada para a pasta do Musica e fica mesmo que mova o original.
+La imagen se copia a la carpeta de Musica y se conserva aunque muevas la original.
+L'image est copiée dans le dossier de Musica et reste même si l'original est déplacé.
+Bildet kopieres til Musica-mappen og beholdes selv om originalen flyttes.
+Bilden kopieras till Musicas mapp och finns kvar även om originalet flyttas.
+De afbeelding wordt naar de map van Musica gekopieerd en blijft ook als u het origineel verplaatst.
+L'immagine viene copiata nella cartella di Musica e resta anche se sposti l'originale.
+Фото копіюється в теку Musica і залишиться, навіть якщо оригінал перемістити.
+图片会复制到 Musica 文件夹，即使移动原图也会保留。
+선택한 사진은 Musica 폴더에 복사되어 원본을 옮겨도 유지됩니다.
+画像は Musica のフォルダにコピーされ、元を移動しても残ります。
+
+Rename playlist
+Mudar o nome
+Renombrar lista
+Renommer la playlist
+Gi nytt navn
+Byt namn på listan
+Naam wijzigen
+Rinomina playlist
+Перейменувати
+重命名歌单
+이름 바꾸기
+名前を変更
+
+Musica {} is available
+Musica {} disponível
+Musica {} disponible
+Musica {} est disponible
+Musica {} er tilgjengelig
+Musica {} finns
+Musica {} is beschikbaar
+Musica {} disponibile
+Доступний Musica {}
+Musica {} 可用
+Musica {} 출시
+Musica {} が利用可能
+
+A new version is ready to download.
+Há uma versão nova para transferir.
+Hay una versión nueva para descargar.
+Une nouvelle version est prête.
+En ny versjon er klar til nedlasting.
+En ny version kan laddas ner.
+Er staat een nieuwe versie klaar.
+Nuova versione pronta da scaricare.
+Нова версія готова.
+新版本可供下载。
+새 버전을 받을 수 있습니다.
+新しいバージョンがあります。
+
+Downloading Musica {}
+A transferir Musica {}
+Descargando Musica {}
+Téléchargement de Musica {}
+Laster ned Musica {}
+Laddar ner Musica {}
+Musica {} downloaden
+Scarico Musica {}
+Завантаження Musica {}
+正在下载 Musica {}
+Musica {} 다운로드 중
+Musica {} を取得中
+
+Musica update
+Atualização do Musica
+Actualización de Musica
+Mise à jour Musica
+Musica-oppdatering
+Musica-uppdatering
+Musica-update
+Aggiornamento Musica
+Оновлення Musica
+Musica 更新
+Musica 업데이트
+Musica の更新
+
+Update
+Atualizar
+Actualizar
+Mettre à jour
+Oppdater
+Uppdatera
+Bijwerken
+Aggiorna
+Оновити
+更新
+업데이트
+更新
+
+Later
+Depois
+Luego
+Plus tard
+Senere
+Senare
+Later
+Più tardi
+Пізніше
+稍后
+나중에
+後で
+
+Hidden in {}.
+Oculta em {}.
+Oculta en {}.
+Masqué dans {}.
+Skjult i {}.
+Dold i {}.
+Verborgen in {}.
+Nascosto in {}.
+Приховано в {}.
+已在 {} 中隐藏。
+{}에서 숨김.
+{} で非表示にしました。
+
+Undo
+Anular
+Deshacer
+Annuler
+Angre
+Ångra
+Herstellen
+Annulla
+Повернути
+撤销
+실행 취소
+元に戻す
+
+ (not found)
+ (não encontrado)
+ (no encontrado)
+ (introuvable)
+ (ikke funnet)
+ (hittades inte)
+ (niet gevonden)
+ (non trovato)
+ (не знайдено)
+（未找到）
+ (없음)
+（未検出）
+
+Choose your browser
+Escolha o navegador
+Elige tu navegador
+Choisir le navigateur
+Velg nettleser
+Välj webbläsare
+Kies uw browser
+Scegli il browser
+Виберіть браузер
+选择浏览器
+브라우저 선택
+ブラウザを選択
+
+Sign in with Google
+Entrar com o Google
+Entrar con Google
+Connexion Google
+Logg inn med Google
+Logga in med Google
+Inloggen met Google
+Accedi con Google
+Увійти через Google
+使用 Google 登录
+Google 로그인
+Google でログイン
+
+Your YouTube Music library, right here.
+A sua biblioteca do YouTube Music, aqui.
+Tu biblioteca de YouTube Music, aquí.
+Votre bibliothèque YouTube Music, ici.
+YouTube Music-biblioteket ditt, her.
+Ditt YouTube Music-bibliotek, här.
+Uw YouTube Music-bibliotheek, hier.
+La tua libreria YouTube Music, qui.
+Ваша бібліотека YouTube Music тут.
+你的 YouTube Music 音乐库，就在这里。
+YouTube Music 라이브러리를 여기서.
+YouTube Music のライブラリをここに。
+
+Connecting…
+A ligar…
+Conectando…
+Connexion…
+Kobler til…
+Ansluter…
+Verbinden…
+Connessione…
+З’єднання…
+连接中…
+연결 중…
+接続中…
+
+Connect Google account
+Ligar conta Google
+Conectar Google
+Connecter Google
+Koble til Google
+Anslut Google-konto
+Google koppelen
+Collega Google
+Під’єднати Google
+连接 Google 账号
+Google 계정 연결
+Google を接続
+
+Continue without an account
+Continuar sem conta
+Seguir sin cuenta
+Continuer sans compte
+Fortsett uten konto
+Fortsätt utan konto
+Doorgaan zonder account
+Continua senza account
+Без облікового запису
+不登录继续
+계정 없이 계속
+アカウントなしで続行
+
+Your Music. Your Freedom.
+A tua música. A tua liberdade.
+Tu música. Tu libertad.
+Votre musique. Votre liberté.
+Din musikk. Din frihet.
+Din musik. Din frihet.
+Jouw muziek. Jouw vrijheid.
+La tua musica. La tua libertà.
+Твоя музика. Твоя свобода.
+你的音乐，你的自由。
+당신의 음악, 당신의 자유.
+あなたの音楽、あなたの自由。
+
+1. Sign in to music.youtube.com in your browser (once, as usual).
+1. Inicie sessão em music.youtube.com no navegador (uma vez).
+1. Inicia sesión en music.youtube.com en tu navegador (una vez).
+1. Connectez-vous à music.youtube.com dans le navigateur (une fois).
+1. Logg inn på music.youtube.com i nettleseren (én gang).
+1. Logga in på music.youtube.com i webbläsaren (en gång).
+1. Log eenmaal in op music.youtube.com in uw browser.
+1. Accedi a music.youtube.com nel browser (una volta).
+1. Увійдіть на music.youtube.com у браузері (один раз).
+1. 在浏览器中登录 music.youtube.com（仅一次）。
+1. 브라우저에서 music.youtube.com에 로그인하세요(한 번).
+1. ブラウザで music.youtube.com にログイン（一度だけ）。
+
+2. Pick that browser here and press Connect.
+2. Escolha aqui esse navegador e prima Ligar.
+2. Elige ese navegador aquí y pulsa Conectar.
+2. Choisissez ce navigateur et cliquez sur Connecter.
+2. Velg nettleseren her og trykk Koble til.
+2. Välj webbläsaren här och tryck Anslut.
+2. Kies die browser hier en klik op Verbinden.
+2. Scegli quel browser qui e premi Collega.
+2. Виберіть цей браузер і натисніть «Під’єднати».
+2. 在此选择该浏览器并点击“连接”。
+2. 여기서 그 브라우저를 고르고 연결을 누르세요.
+2. そのブラウザを選び「接続」を押します。
+
+3. Your liked songs, playlists, albums and artists come into Musica and are saved in the app.
+3. Gostos, playlists, álbuns e artistas passam para o Musica.
+3. Tus me gusta, listas, álbumes y artistas llegan a Musica.
+3. Vos likes, playlists, albums et artistes arrivent dans Musica.
+3. Likte sanger, spillelister, album og artister lagres i Musica.
+3. Gillade låtar, spellistor, album och artister sparas i Musica.
+3. Favorieten, playlists, albums en artiesten komen in Musica.
+3. Preferiti, playlist, album e artisti arrivano in Musica.
+3. Уподобане, плейлисти, альбоми й артисти з’являться в Musica.
+3. 喜欢的歌曲、歌单、专辑和艺人将导入并保存到 Musica。
+3. 좋아요한 곡, 재생목록, 앨범, 아티스트가 Musica에 저장됩니다.
+3. お気に入り、プレイリスト、アルバム、アーティストが取り込まれます。
+
+Spotify can be added later in Settings. SoundCloud needs no account at all.
+O Spotify pode ser adicionado nas Definições. O SoundCloud não pede conta.
+Puedes añadir Spotify luego en Ajustes. SoundCloud no pide cuenta.
+Spotify s'ajoute plus tard dans les Réglages. SoundCloud sans compte.
+Spotify kan legges til senere. SoundCloud trenger ingen konto.
+Spotify kan läggas till senare. SoundCloud kräver inget konto.
+Spotify kan later via Instellingen. SoundCloud vraagt geen account.
+Spotify si aggiunge dopo nelle Impostazioni. SoundCloud senza account.
+Spotify можна додати пізніше. SoundCloud не потребує акаунта.
+Spotify 可稍后在设置中添加。SoundCloud 无需账号。
+Spotify는 나중에 설정에서 추가. SoundCloud는 계정 불필요.
+Spotify は後で設定から追加。SoundCloud はアカウント不要。

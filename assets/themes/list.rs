@@ -1,0 +1,17 @@
+[
+    ("", include_str!("Blossom.ini")),
+    ("", include_str!("BurntSienna.ini")),
+    ("", include_str!("Default.ini")),
+    ("", include_str!("Dreary.ini")),
+    ("", include_str!("Dribbblish.ini")),
+    ("", include_str!("Flow.ini")),
+    ("", include_str!("Matte.ini")),
+    ("", include_str!("Nightlight.ini")),
+    ("", include_str!("Onepunch.ini")),
+    ("", include_str!("SharkBlue.ini")),
+    ("", include_str!("Sleek.ini")),
+    ("", include_str!("StarryNight.ini")),
+    ("", include_str!("Turntable.ini")),
+    ("", include_str!("Ziro.ini")),
+    ("", include_str!("text.ini")),
+]

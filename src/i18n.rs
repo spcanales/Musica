@@ -1,0 +1,218 @@
+//! The app's languages. The English text is the key, so anything without a translation stays readable.
+//! `assets/lang/*.txt`: blocks of one line per language, in `Lang::ALL` order, separated by a blank line.
+
+use std::collections::HashMap;
+use std::fmt::Display;
+use std::sync::atomic::{AtomicU8, Ordering};
+use std::sync::OnceLock;
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Lang {
+    En,
+    Pt,
+    Es,
+    Fr,
+    No,
+    Sv,
+    Nl,
+    It,
+    Uk,
+    Zh,
+    Ko,
+    Ja,
+}
+
+impl Lang {
+    pub const ALL: [Lang; 12] = [Lang::En, Lang::Pt, Lang::Es, Lang::Fr, Lang::No, Lang::Sv, Lang::Nl, Lang::It, Lang::Uk, Lang::Zh, Lang::Ko, Lang::Ja];
+
+    pub fn code(self) -> &'static str {
+        ["en", "pt", "es", "fr", "no", "sv", "nl", "it", "uk", "zh", "ko", "ja"][self as usize]
+    }
+
+    /// The language's name in itself.
+    pub fn name(self) -> &'static str {
+        ["English", "Português", "Español", "Français", "Norsk", "Svenska", "Nederlands", "Italiano", "Українська", "中文", "한국어", "日本語"][self as usize]
+    }
+
+    /// From a locale such as "pt_PT.UTF-8", "nb-NO" or "zh-Hans-CN".
+    pub fn from_locale(locale: &str) -> Option<Lang> {
+        let code = locale.split(['_', '-', '.', '@']).next()?.to_ascii_lowercase();
+        let code = match code.as_str() {
+            "nb" | "nn" => "no",
+            c => c,
+        };
+        Lang::ALL.into_iter().find(|l| l.code() == code)
+    }
+}
+
+/// The computer's language, when Senthym has it.
+pub fn detect() -> Option<Lang> {
+    #[cfg(all(unix, not(target_os = "macos")))]
+    {
+        // The variable that decides the language of messages wins; LANGUAGE is a preference list.
+        let locale = ["LC_ALL", "LC_MESSAGES", "LANG"].iter().filter_map(|v| std::env::var(v).ok()).find(|v| !v.is_empty())?;
+        if locale.starts_with("C.") || locale == "C" || locale == "POSIX" {
+            return None;
+        }
+        if let Ok(list) = std::env::var("LANGUAGE") {
+            if let Some(l) = list.split(':').find_map(Lang::from_locale) {
+                return Some(l);
+            }
+        }
+        Lang::from_locale(&locale)
+    }
+    #[cfg(not(all(unix, not(target_os = "macos"))))]
+    {
+        sys_locale::get_locales().find_map(|l| Lang::from_locale(&l))
+    }
+}
+
+/// The computer's language as a two-letter code, whether or not Senthym is translated into it.
+pub fn computer_code() -> Option<String> {
+    #[cfg(all(unix, not(target_os = "macos")))]
+    let locale = ["LC_ALL", "LC_MESSAGES", "LANG"].iter().filter_map(|v| std::env::var(v).ok()).find(|v| !v.is_empty());
+    #[cfg(not(all(unix, not(target_os = "macos"))))]
+    let locale = sys_locale::get_locale();
+    let code = locale?.split(['_', '-', '.', '@']).next()?.to_ascii_lowercase();
+    (code.len() == 2 || code.len() == 3).then_some(code).filter(|c| c != "c")
+}
+
+static CURRENT: AtomicU8 = AtomicU8::new(0);
+
+/// Applies the saved choice: a language code, or empty for the computer's language (English if unknown).
+pub fn set(choice: &str) {
+    let lang = Lang::ALL.into_iter().find(|l| l.code() == choice).or_else(detect).unwrap_or(Lang::En);
+    CURRENT.store(lang as u8, Ordering::Relaxed);
+}
+
+pub fn current() -> Lang {
+    Lang::ALL[CURRENT.load(Ordering::Relaxed) as usize]
+}
+
+const FILES: [&str; 8] = [
+    include_str!("../assets/lang/1.txt"),
+    include_str!("../assets/lang/2.txt"),
+    include_str!("../assets/lang/3.txt"),
+    include_str!("../assets/lang/4.txt"),
+    include_str!("../assets/lang/5.txt"),
+    include_str!("../assets/lang/6.txt"),
+    include_str!("../assets/lang/7.txt"),
+    include_str!("../assets/lang/8.txt"),
+];
+
+fn table() -> &'static HashMap<&'static str, Vec<&'static str>> {
+    static TABLE: OnceLock<HashMap<&'static str, Vec<&'static str>>> = OnceLock::new();
+    TABLE.get_or_init(|| {
+        let mut map = HashMap::new();
+        for file in FILES {
+            let mut block = Vec::with_capacity(Lang::ALL.len());
+            // `lines` also strips the CR of a Windows checkout.
+            for line in file.lines().chain([""]) {
+                if !line.is_empty() {
+                    block.push(line);
+                } else if !block.is_empty() {
+                    map.insert(block[0], std::mem::take(&mut block));
+                }
+            }
+        }
+        map
+    })
+}
+
+fn lookup<'a>(lang: Lang, text: &'a str) -> &'a str {
+    if lang == Lang::Es {
+        match text {
+            "Quick start" => return "Inicio rápido",
+            "Prepare the first search results, hovered tracks and next audio in memory." => return "Prepara en memoria los primeros resultados, la pista bajo el cursor y la siguiente de la cola.",
+            "Type in the search bar and press Enter." => return "Escribe en la barra de búsqueda y pulsa Intro.",
+            "Listen online" => return "Escuchar en línea",
+            "On this Mac" => return "En este Mac",
+            "Your music" => return "Tu música",
+            "Drag files or folders from Finder" => return "Arrastra archivos o carpetas desde Finder",
+            "Drop to import" => return "Suelta para importar",
+            "Sleep timer" => return "Temporizador",
+            "Sleep timer finished" => return "Temporizador finalizado",
+            "Scan folders for new music" => return "Buscar música nueva en las carpetas",
+            "Play directly from your Mac without copying files." => return "Se reproduce desde tu Mac sin copiar los archivos.",
+            "Explore online" => return "Explorar en línea",
+            "{} paths could not be read" => return "No se pudieron leer {} rutas",
+            "20,000 songs imported. Scan again to continue." => return "Se importaron 20.000 pistas. Vuelve a escanear para continuar.",
+            "{} songs · {} h {} min" => return "{} canciones · {} h {} min",
+            "No results" => return "Sin resultados",
+            "Clear" => return "Borrar",
+            _ => {}
+        }
+    }
+    if lang == Lang::En {
+        return text;
+    }
+    table().get(text).and_then(|row| row.get(lang as usize)).copied().unwrap_or(text)
+}
+
+pub fn tr(text: &str) -> &str {
+    lookup(current(), text)
+}
+
+fn fill(pattern: &str, args: &[&dyn Display]) -> String {
+    let mut out = String::with_capacity(pattern.len() + 16);
+    let mut parts = pattern.split("{}");
+    out.push_str(parts.next().unwrap_or(""));
+    for (i, part) in parts.enumerate() {
+        if let Some(a) = args.get(i) {
+            out.push_str(&a.to_string());
+        }
+        out.push_str(part);
+    }
+    out
+}
+
+/// `tr` for a sentence with `{}` places.
+pub fn trf(text: &str, args: &[&dyn Display]) -> String {
+    fill(tr(text), args)
+}
+
+/// Text naming a shortcut, with the key the system really uses.
+pub fn keys(text: &str) -> String {
+    let t = tr(text);
+    if cfg!(target_os = "macos") { t.replace("Ctrl+", "⌘") } else { t.to_string() }
+}
+
+/// A service's subtitle ("Song • Artist"): only the leading kind word is translated.
+pub fn sub(text: &str) -> String {
+    match text.split_once(" • ") {
+        Some((kind, rest)) if matches!(kind, "Song" | "Video" | "Album" | "Single" | "Artist" | "Playlist" | "Episode" | "Podcast") => format!("{} • {rest}", tr(kind)),
+        _ if matches!(text, "Song" | "Video" | "Album" | "Single" | "Artist" | "Playlist" | "Episode" | "Podcast") => tr(text).to_string(),
+        _ => text.to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_entry_has_every_language_and_the_same_places() {
+        assert!(table().len() > 450);
+        for (key, row) in table() {
+            assert_eq!(row.len(), Lang::ALL.len(), "{key}");
+            for v in row {
+                assert_eq!(v.matches("{}").count(), key.matches("{}").count(), "{key}: {v}");
+            }
+        }
+    }
+
+    #[test]
+    fn locales_map_to_languages() {
+        assert_eq!(Lang::from_locale("pt_PT.UTF-8"), Some(Lang::Pt));
+        assert_eq!(Lang::from_locale("nb-NO"), Some(Lang::No));
+        assert_eq!(Lang::from_locale("zh-Hans-CN"), Some(Lang::Zh));
+        assert_eq!(Lang::from_locale("de_DE"), None);
+    }
+
+    #[test]
+    fn translates_fills_and_falls_back() {
+        assert_eq!(lookup(Lang::Fr, "Settings"), "Réglages");
+        assert_eq!(lookup(Lang::Fr, "a song title"), "a song title");
+        assert_eq!(fill(lookup(Lang::Es, "Added to {}"), &[&"Mix"]), "Añadida a Mix");
+    }
+}

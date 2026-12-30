@@ -1,0 +1,1494 @@
+Library
+Biblioteca
+Biblioteca
+Bibliothèque
+Bibliotek
+Bibliotek
+Bibliotheek
+Libreria
+Бібліотека
+音乐库
+라이브러리
+ライブラリ
+
+Show library as a grid
+Biblioteca em grelha
+Biblioteca en cuadrícula
+Bibliothèque en grille
+Vis biblioteket som rutenett
+Visa biblioteket som rutnät
+Bibliotheek als raster
+Libreria a griglia
+Бібліотека сіткою
+以网格显示音乐库
+격자로 보기
+グリッド表示
+
+Download folder
+Pasta de transferências
+Carpeta de descargas
+Dossier de téléchargement
+Nedlastingsmappe
+Nedladdningsmapp
+Downloadmap
+Cartella download
+Тека завантажень
+下载文件夹
+다운로드 폴더
+保存フォルダ
+
+Where downloaded songs are saved
+Onde ficam as músicas transferidas
+Dónde se guardan las descargas
+Emplacement des titres téléchargés
+Hvor nedlastede sanger lagres
+Där nedladdade låtar sparas
+Waar downloads worden bewaard
+Dove vengono salvati i brani
+Куди зберігаються пісні
+下载歌曲的保存位置
+다운로드한 곡의 저장 위치
+ダウンロードした曲の保存先
+
+Choose…
+Escolher…
+Elegir…
+Choisir…
+Velg…
+Välj…
+Kiezen…
+Scegli…
+Вибрати…
+选择…
+선택…
+選択…
+
+Accounts
+Contas
+Cuentas
+Comptes
+Kontoer
+Konton
+Accounts
+Account
+Акаунти
+账号
+계정
+アカウント
+
+YouTube no longer accepts the saved sign-in. Open music.youtube.com in your browser, make sure you're signed in, then press Reconnect.
+O YouTube já não aceita a sessão. Abra music.youtube.com, confirme que entrou e prima Religar.
+YouTube ya no acepta la sesión. Abre music.youtube.com, comprueba el inicio y pulsa Reconectar.
+YouTube refuse la session. Ouvrez music.youtube.com, vérifiez la connexion, puis Reconnecter.
+YouTube godtar ikke lenger innloggingen. Åpne music.youtube.com, logg inn og trykk Koble til igjen.
+YouTube godtar inte inloggningen längre. Öppna music.youtube.com, logga in och tryck Återanslut.
+YouTube weigert de sessie. Open music.youtube.com, log in en klik op Opnieuw verbinden.
+YouTube non accetta più l'accesso. Apri music.youtube.com, accedi e premi Ricollega.
+YouTube не приймає вхід. Відкрийте music.youtube.com, увійдіть і натисніть «Перепід’єднати».
+YouTube 不再接受已保存的登录。请在浏览器登录 music.youtube.com 后点击“重新连接”。
+저장된 로그인이 만료되었습니다. music.youtube.com에 로그인한 뒤 다시 연결을 누르세요.
+保存したログインが無効です。music.youtube.com にログインして「再接続」を押してください。
+
+Connected: {} liked songs, {} playlists, {} albums and {} artists are saved in Musica.
+Ligado: {} gostos, {} playlists, {} álbuns e {} artistas no Musica.
+Conectado: {} me gusta, {} listas, {} álbumes y {} artistas en Musica.
+Connecté : {} likes, {} playlists, {} albums et {} artistes dans Musica.
+Tilkoblet: {} likte, {} lister, {} album og {} artister i Musica.
+Ansluten: {} gillade, {} listor, {} album och {} artister i Musica.
+Verbonden: {} favorieten, {} playlists, {} albums, {} artiesten in Musica.
+Collegato: {} preferiti, {} playlist, {} album e {} artisti in Musica.
+Під’єднано. Збережено: пісні {}, плейлисти {}, альбоми {}, артисти {}.
+已连接：{} 首喜欢、{} 个歌单、{} 张专辑、{} 位艺人已保存。
+연결됨: 좋아요 {}곡, 재생목록 {}개, 앨범 {}개, 아티스트 {}명 저장됨.
+接続済：お気に入り{}曲、プレイリスト{}、アルバム{}、アーティスト{}を保存。
+
+No API key and no Premium needed. Sign in to music.youtube.com in your browser, pick that browser, then connect.
+Sem chave API nem Premium. Entre em music.youtube.com, escolha o navegador e ligue.
+Sin clave API ni Premium. Entra en music.youtube.com, elige el navegador y conecta.
+Ni clé API ni Premium. Connectez-vous à music.youtube.com, choisissez le navigateur, puis connectez.
+Ingen API-nøkkel eller Premium. Logg inn på music.youtube.com, velg nettleser og koble til.
+Ingen API-nyckel eller Premium. Logga in på music.youtube.com, välj webbläsare och anslut.
+Geen API-sleutel of Premium nodig. Log in op music.youtube.com, kies de browser en verbind.
+Niente chiave API né Premium. Accedi a music.youtube.com, scegli il browser e collega.
+Без API-ключа й Premium. Увійдіть на music.youtube.com, виберіть браузер і під’єднайте.
+无需 API 密钥或 Premium。在浏览器登录 music.youtube.com，选择该浏览器后连接。
+API 키·Premium 불필요. music.youtube.com에 로그인하고 브라우저를 골라 연결하세요.
+APIキーもPremiumも不要。music.youtube.com にログインし、ブラウザを選んで接続。
+
+Google account (YouTube Music)
+Conta Google (YouTube Music)
+Cuenta Google (YouTube Music)
+Compte Google (YouTube Music)
+Google-konto (YouTube Music)
+Google-konto (YouTube Music)
+Google-account (YouTube Music)
+Account Google (YouTube Music)
+Акаунт Google (YouTube Music)
+Google 账号（YouTube Music）
+Google 계정(YouTube Music)
+Google アカウント（YouTube Music）
+
+Sign out
+Terminar sessão
+Cerrar sesión
+Déconnexion
+Logg ut
+Logga ut
+Uitloggen
+Esci
+Вийти
+退出登录
+로그아웃
+ログアウト
+
+Reconnect
+Religar
+Reconectar
+Reconnecter
+Koble til igjen
+Återanslut
+Opnieuw verbinden
+Ricollega
+Перепід’єднати
+重新连接
+다시 연결
+再接続
+
+Refreshing…
+A atualizar…
+Actualizando…
+Actualisation…
+Oppdaterer…
+Uppdaterar…
+Vernieuwen…
+Aggiorno…
+Оновлення…
+刷新中…
+새로 고침 중…
+更新中…
+
+Refresh
+Atualizar
+Actualizar
+Actualiser
+Oppdater
+Uppdatera
+Vernieuwen
+Aggiorna
+Оновити
+刷新
+새로 고침
+更新
+
+Signed in as {}. Your Spotify library shows in the sidebar.
+Sessão: {}. A biblioteca Spotify está na barra lateral.
+Sesión: {}. Tu biblioteca de Spotify está en la barra.
+Connecté : {}. La bibliothèque Spotify est dans le volet.
+Innlogget som {}. Spotify-biblioteket vises i sidefeltet.
+Inloggad som {}. Spotify-biblioteket syns i sidofältet.
+Ingelogd als {}. Spotify staat in de zijbalk.
+Accesso: {}. La libreria Spotify è nella barra laterale.
+Вхід: {}. Бібліотека Spotify — на боковій панелі.
+已登录 {}。Spotify 音乐库显示在侧栏。
+{} 로그인됨. Spotify 라이브러리가 사이드바에 표시됩니다.
+{} でログイン中。Spotify はサイドバーに表示されます。
+
+Optional. Spotify's API needs a free developer key from you (Spotify has no keyless sign-in).
+Opcional. A API do Spotify pede uma chave gratuita sua (não há entrada sem chave).
+Opcional. La API de Spotify pide tu clave gratuita (no hay acceso sin clave).
+Facultatif. L'API Spotify exige une clé développeur gratuite de votre part.
+Valgfritt. Spotifys API krever din egen gratis utviklernøkkel.
+Valfritt. Spotifys API kräver din egen gratis utvecklarnyckel.
+Optioneel. De Spotify-API vraagt uw eigen gratis ontwikkelaarssleutel.
+Facoltativo. L'API di Spotify richiede una tua chiave gratuita.
+Необов’язково. API Spotify потребує вашого безкоштовного ключа.
+可选。Spotify API 需要你自己的免费开发者密钥。
+선택 사항. Spotify API에는 본인의 무료 개발자 키가 필요합니다.
+任意。Spotify API には無料の開発者キーが必要です。
+
+Spotify (optional)
+Spotify (opcional)
+Spotify (opcional)
+Spotify (facultatif)
+Spotify (valgfritt)
+Spotify (valfritt)
+Spotify (optioneel)
+Spotify (opzionale)
+Spotify (за бажанням)
+Spotify（可选）
+Spotify(선택)
+Spotify（任意）
+
+Log out
+Terminar sessão
+Cerrar sesión
+Déconnexion
+Logg ut
+Logga ut
+Uitloggen
+Esci
+Вийти
+退出登录
+로그아웃
+ログアウト
+
+Use without an account
+Usar sem conta
+Usar sin cuenta
+Utiliser sans compte
+Bruk uten konto
+Använd utan konto
+Zonder account gebruiken
+Usa senza account
+Без акаунта
+无账号使用
+계정 없이 사용
+アカウントなしで使う
+
+Hides the sign-in window and the Connect entries in the sidebar. You can still sign in from here at any time.
+Esconde a janela de entrada e as opções de ligar. Pode entrar aqui quando quiser.
+Oculta el inicio de sesión y las opciones de conectar. Puedes entrar aquí cuando quieras.
+Masque la fenêtre et les options de connexion. Connexion toujours possible ici.
+Skjuler innloggingsvinduet og tilkoblingsvalg. Du kan logge inn her når som helst.
+Döljer inloggningsfönstret och anslutningsval. Du kan logga in här när som helst.
+Verbergt het inlogvenster en de verbindknoppen. Inloggen kan hier altijd.
+Nasconde accesso e voci Collega. Puoi sempre accedere da qui.
+Ховає вікно входу та пункти під’єднання. Увійти можна тут будь-коли.
+隐藏登录窗口和侧栏的连接项。仍可随时在此登录。
+로그인 창과 사이드바 연결 항목을 숨깁니다. 여기서 언제든 로그인 가능.
+ログイン画面と接続項目を非表示。ここからいつでもログインできます。
+
+Updates
+Atualizações
+Actualizaciones
+Mises à jour
+Oppdateringer
+Uppdateringar
+Updates
+Aggiornamenti
+Оновлення
+更新
+업데이트
+アップデート
+
+You have version {}. Installed as: {}.
+Versão {}. Instalação: {}.
+Versión {}. Instalado como: {}.
+Version {}. Installation : {}.
+Du har versjon {}. Installert som: {}.
+Du har version {}. Installerad som: {}.
+Versie {}. Geïnstalleerd als: {}.
+Versione {}. Installato come: {}.
+Версія {}. Встановлено як: {}.
+当前版本 {}。安装方式：{}。
+현재 버전 {}. 설치 방식: {}.
+バージョン {}。インストール形式: {}。
+
+Looking for a new version…
+A procurar nova versão…
+Buscando nueva versión…
+Recherche de mise à jour…
+Ser etter ny versjon…
+Söker ny version…
+Zoeken naar nieuwe versie…
+Cerco una nuova versione…
+Пошук нової версії…
+正在查找新版本…
+새 버전 확인 중…
+新しい版を確認中…
+
+Musica {} is the newest version.
+Musica {} é a versão mais recente.
+Musica {} es la última versión.
+Musica {} est à jour.
+Musica {} er nyeste versjon.
+Musica {} är senaste versionen.
+Musica {} is de nieuwste versie.
+Musica {} è l'ultima versione.
+Musica {} — найновіша версія.
+Musica {} 已是最新版本。
+Musica {}이(가) 최신 버전입니다.
+Musica {} は最新です。
+
+Version {} is available ({} MB, {}).
+Versão {} disponível ({} MB, {}).
+Versión {} disponible ({} MB, {}).
+Version {} disponible ({} Mo, {}).
+Versjon {} er tilgjengelig ({} MB, {}).
+Version {} finns ({} MB, {}).
+Versie {} beschikbaar ({} MB, {}).
+Versione {} disponibile ({} MB, {}).
+Доступна версія {} ({} МБ, {}).
+新版本 {}（{} MB，{}）。
+버전 {} 사용 가능 ({} MB, {}).
+バージョン {} があります（{} MB、{}）。
+
+Version {} is available. Get it from the releases page.
+Versão {} disponível na página de versões.
+Versión {} disponible en la página de versiones.
+Version {} disponible sur la page des versions.
+Versjon {} finnes på utgivelsessiden.
+Version {} finns på releasesidan.
+Versie {} staat op de releasepagina.
+Versione {} disponibile nella pagina release.
+Версія {} — на сторінці релізів.
+版本 {} 可用，请到发布页面下载。
+버전 {}은(는) 릴리스 페이지에서 받으세요.
+バージョン {} はリリースページから。
+
+Downloading version {}… {}%
+A transferir versão {}… {}%
+Descargando versión {}… {}%
+Téléchargement {}… {} %
+Laster ned versjon {}… {}%
+Laddar ner version {}… {}%
+Versie {} downloaden… {}%
+Scarico versione {}… {}%
+Завантаження {}… {}%
+正在下载版本 {}… {}%
+버전 {} 다운로드 중… {}%
+バージョン {} を取得中… {}%
+
+Couldn't update: {}
+Falha ao atualizar: {}
+No se pudo actualizar: {}
+Échec de la mise à jour : {}
+Kunne ikke oppdatere: {}
+Kunde inte uppdatera: {}
+Bijwerken mislukt: {}
+Aggiornamento fallito: {}
+Не вдалося оновити: {}
+无法更新：{}
+업데이트 실패: {}
+更新できません: {}
+
+Musica updates
+Atualizações do Musica
+Actualizaciones de Musica
+Mises à jour de Musica
+Musica-oppdateringer
+Musica-uppdateringar
+Musica-updates
+Aggiornamenti Musica
+Оновлення Musica
+Musica 更新
+Musica 업데이트
+Musica の更新
+
+Download and install
+Transferir e instalar
+Descargar e instalar
+Télécharger et installer
+Last ned og installer
+Ladda ner och installera
+Downloaden en installeren
+Scarica e installa
+Завантажити й установити
+下载并安装
+다운로드 및 설치
+取得して更新
+
+Open releases page
+Abrir página de versões
+Abrir versiones
+Ouvrir les versions
+Åpne utgivelser
+Öppna releaser
+Releasepagina openen
+Apri pagina release
+Сторінка релізів
+打开发布页
+릴리스 페이지
+リリースページ
+
+Check for updates
+Procurar atualizações
+Buscar actualizaciones
+Vérifier les MAJ
+Se etter oppdateringer
+Sök uppdateringar
+Zoek updates
+Cerca aggiornamenti
+Перевірити оновлення
+检查更新
+업데이트 확인
+更新を確認
+
+Check for updates on start
+Verificar ao iniciar
+Buscar al iniciar
+Vérifier au démarrage
+Sjekk ved oppstart
+Sök vid start
+Controleren bij start
+Controlla all'avvio
+Перевіряти при запуску
+启动时检查更新
+시작 시 업데이트 확인
+起動時に確認
+
+Asks GitHub for the newest release when Musica starts and tells you when there is one. Nothing is installed without you pressing the button.
+Consulta o GitHub ao iniciar e avisa. Nada é instalado sem carregar no botão.
+Consulta GitHub al iniciar y te avisa. Nada se instala sin pulsar el botón.
+Interroge GitHub au démarrage et vous prévient. Rien ne s'installe sans votre clic.
+Spør GitHub ved oppstart og varsler. Ingenting installeres uten at du trykker.
+Frågar GitHub vid start och meddelar. Inget installeras utan att du klickar.
+Vraagt GitHub bij het starten. Niets wordt geïnstalleerd zonder uw klik.
+Chiede a GitHub all'avvio e ti avvisa. Nulla si installa senza il tuo clic.
+Перевіряє GitHub при запуску. Без натискання нічого не встановлюється.
+启动时向 GitHub 查询新版本并提醒。不点按钮不会安装任何内容。
+시작 시 GitHub에서 확인해 알려줍니다. 버튼을 누르기 전엔 설치하지 않습니다.
+起動時に GitHub を確認して通知。ボタンを押すまで何も入りません。
+
+Music source
+Fonte de música
+Fuente de música
+Source musicale
+Musikkilde
+Musikkälla
+Muziekbron
+Fonte musicale
+Джерело музики
+音乐来源
+음악 소스
+音楽ソース
+
+Musica Music Library
+Biblioteca Musica
+Biblioteca Musica
+Bibliothèque Musica
+Musica-musikkbibliotek
+Musicas musikbibliotek
+Musica-muziekbibliotheek
+Libreria Musica
+Музика Musica
+Musica 音乐库
+Musica 음악 라이브러리
+Musica ミュージック
+
+Search, albums, artists and playlists come from several online music sources, and songs are streamed by the built-in Musica engine. No key or account needed.
+Pesquisa, álbuns, artistas e playlists vêm de várias fontes; o motor Musica toca. Sem chave nem conta.
+Búsqueda, álbumes, artistas y listas vienen de varias fuentes; los reproduce Musica. Sin clave ni cuenta.
+Recherche, albums, artistes et playlists viennent de plusieurs sources, lus par Musica. Sans clé ni compte.
+Søk, album, artister og lister hentes fra flere kilder og spilles av Musica. Ingen nøkkel eller konto.
+Sök, album, artister och listor hämtas från flera källor och spelas av Musica. Inget konto behövs.
+Zoeken, albums, artiesten en playlists komen uit meerdere bronnen; Musica speelt ze. Geen account nodig.
+Ricerca, album, artisti e playlist da varie fonti, riprodotti da Musica. Nessun account.
+Пошук, альбоми й плейлисти з кількох джерел, грає рушій Musica. Без ключа й акаунта.
+搜索、专辑、艺人和歌单来自多个在线来源，由 Musica 引擎播放。无需密钥或账号。
+여러 온라인 소스에서 가져와 Musica 엔진이 재생합니다. 키·계정 불필요.
+複数の配信元から取得し Musica が再生。キーもアカウントも不要。
+
+Connected
+Ligado
+Conectado
+Connecté
+Tilkoblet
+Ansluten
+Verbonden
+Collegato
+Під’єднано
+已连接
+연결됨
+接続済
+
+Song cache
+Cache de músicas
+Caché de canciones
+Cache des titres
+Sangbuffer
+Låtcache
+Nummercache
+Cache brani
+Кеш пісень
+歌曲缓存
+곡 캐시
+曲キャッシュ
+
+{} MB used of {} MB. Songs you played recently start instantly.
+{} MB de {} MB usados. Músicas recentes começam de imediato.
+{} MB de {} MB usados. Lo reciente empieza al instante.
+{} Mo sur {} Mo. Les titres récents démarrent aussitôt.
+{} MB av {} MB brukt. Nylig spilte starter straks.
+{} MB av {} MB. Nyligen spelade startar direkt.
+{} van {} MB gebruikt. Recente nummers starten direct.
+{} MB su {} MB. I brani recenti partono subito.
+{} з {} МБ. Недавні пісні стартують миттєво.
+已用 {} / {} MB。最近播放的歌曲秒开。
+{} / {} MB 사용. 최근 곡은 바로 재생됩니다.
+{} / {} MB 使用中。最近の曲はすぐ再生。
+
+Clear cache
+Limpar cache
+Vaciar caché
+Vider le cache
+Tøm buffer
+Rensa cache
+Cache wissen
+Svuota cache
+Очистити кеш
+清除缓存
+캐시 삭제
+キャッシュ消去
+
+Not included in this desktop version: the lossless servers and Soulseek.
+Não incluído nesta versão: servidores sem perdas e Soulseek.
+No incluido en esta versión: servidores sin pérdida y Soulseek.
+Non inclus ici : serveurs sans perte et Soulseek.
+Ikke med i denne versjonen: tapsfrie servere og Soulseek.
+Ingår inte: förlustfria servrar och Soulseek.
+Niet in deze versie: lossless-servers en Soulseek.
+Non inclusi: server lossless e Soulseek.
+У цій версії немає lossless-серверів і Soulseek.
+本桌面版不含：无损服务器和 Soulseek。
+데스크톱판 미포함: 무손실 서버, Soulseek.
+デスクトップ版にはロスレスサーバーと Soulseek はありません。
+
+Sound output: {}
+Saída de som: {}
+Salida de sonido: {}
+Sortie audio : {}
+Lydutgang: {}
+Ljudutgång: {}
+Geluidsuitvoer: {}
+Uscita audio: {}
+Вихід звуку: {}
+声音输出：{}
+출력 장치: {}
+出力先: {}
+
+Shortcuts: Space play/pause • Ctrl+→ / Ctrl+← next / previous • Ctrl+F search • Alt+← / Alt+→ back / forward
+Atalhos: Espaço tocar/pausa • Ctrl+→/← seguinte/anterior • Ctrl+F pesquisa • Alt+←/→ voltar/avançar
+Atajos: Espacio play/pausa • Ctrl+→/← siguiente/anterior • Ctrl+F buscar • Alt+←/→ atrás/adelante
+Raccourcis : Espace lecture/pause • Ctrl+→/← suivant/précédent • Ctrl+F chercher • Alt+←/→ retour/avant
+Snarveier: Mellomrom spill/pause • Ctrl+→/← neste/forrige • Ctrl+F søk • Alt+←/→ tilbake/frem
+Genvägar: Blanksteg spela/paus • Ctrl+→/← nästa/förra • Ctrl+F sök • Alt+←/→ bakåt/framåt
+Sneltoetsen: Spatie afspelen/pauze • Ctrl+→/← volgende/vorige • Ctrl+F zoeken • Alt+←/→ terug/vooruit
+Scorciatoie: Spazio play/pausa • Ctrl+→/← succ./prec. • Ctrl+F cerca • Alt+←/→ indietro/avanti
+Клавіші: Пробіл грати/пауза • Ctrl+→/← наст./попер. • Ctrl+F пошук • Alt+←/→ назад/вперед
+快捷键：空格 播放/暂停 • Ctrl+→/← 下/上一首 • Ctrl+F 搜索 • Alt+←/→ 后退/前进
+단축키: Space 재생/정지 • Ctrl+→/← 다음/이전 • Ctrl+F 검색 • Alt+←/→ 뒤/앞
+ショートカット: Space 再生/停止 • Ctrl+→/← 次/前 • Ctrl+F 検索 • Alt+←/→ 戻る/進む
+
+What do you want to play?
+O que quer ouvir?
+¿Qué quieres escuchar?
+Qu'écouter ?
+Hva vil du høre?
+Vad vill du spela?
+Wat wil je horen?
+Cosa vuoi ascoltare?
+Що увімкнути?
+想听什么？
+무엇을 들을까요?
+何を再生しますか？
+
+Browse
+Explorar
+Explorar
+Parcourir
+Utforsk
+Bläddra
+Bladeren
+Sfoglia
+Огляд
+浏览
+둘러보기
+見つける
+
+Navigate
+Navegar
+Navegar
+Naviguer
+Naviger
+Navigera
+Navigeren
+Naviga
+Навігація
+导航
+이동
+移動
+
+Search
+Pesquisar
+Buscar
+Rechercher
+Søk
+Sök
+Zoeken
+Cerca
+Пошук
+搜索
+검색
+検索
+
+Enter
+Enter
+Intro
+Entrée
+Enter
+Enter
+Enter
+Invio
+Enter
+回车
+Enter
+Enter
+
+Recent searches
+Pesquisas recentes
+Búsquedas recientes
+Recherches récentes
+Nylige søk
+Senaste sökningar
+Recent gezocht
+Ricerche recenti
+Недавні пошуки
+最近搜索
+최근 검색
+最近の検索
+
+Music video • {}
+Videoclipe • {}
+Videoclip • {}
+Clip • {}
+Musikkvideo • {}
+Musikvideo • {}
+Videoclip • {}
+Video musicale • {}
+Кліп • {}
+MV • {}
+뮤직비디오 • {}
+MV • {}
+
+Video • 
+Vídeo • 
+Video • 
+Vidéo • 
+Video • 
+Video • 
+Video • 
+Video • 
+Відео • 
+视频 • 
+동영상 • 
+動画 • 
+
+Clear recent searches
+Limpar pesquisas
+Borrar búsquedas
+Effacer l'historique
+Tøm søk
+Rensa sökningar
+Zoekgeschiedenis wissen
+Cancella ricerche
+Очистити пошуки
+清除搜索记录
+검색 기록 삭제
+検索履歴を消去
+
+No podcasts yet
+Sem podcasts
+Aún no hay pódcast
+Pas encore de podcasts
+Ingen podkaster ennå
+Inga poddar än
+Nog geen podcasts
+Ancora nessun podcast
+Подкастів ще немає
+暂无播客
+팟캐스트 없음
+ポッドキャストはありません
+
+Musica plays music from YouTube Music, SoundCloud, Spotify and your own files.
+O Musica toca YouTube Music, SoundCloud, Spotify e os seus ficheiros.
+Musica reproduce YouTube Music, SoundCloud, Spotify y tus archivos.
+Musica lit YouTube Music, SoundCloud, Spotify et vos fichiers.
+Musica spiller fra YouTube Music, SoundCloud, Spotify og egne filer.
+Musica spelar YouTube Music, SoundCloud, Spotify och egna filer.
+Musica speelt YouTube Music, SoundCloud, Spotify en eigen bestanden.
+Musica riproduce YouTube Music, SoundCloud, Spotify e i tuoi file.
+Musica грає YouTube Music, SoundCloud, Spotify та ваші файли.
+Musica 支持 YouTube Music、SoundCloud、Spotify 和本地文件。
+YouTube Music, SoundCloud, Spotify, 내 파일을 재생합니다.
+YouTube Music、SoundCloud、Spotify、自分のファイルに対応。
+
+You
+Você
+Tú
+Vous
+Deg
+Du
+Jij
+Tu
+Ви
+你
+나
+あなた
+
+Loading your feed…
+A carregar o seu feed…
+Cargando tu inicio…
+Chargement du fil…
+Laster feeden…
+Laddar flödet…
+Feed laden…
+Carico il feed…
+Завантаження стрічки…
+正在加载推荐…
+피드 로딩 중…
+フィードを読込中…
+
+Couldn't load the home feed. {}
+Falha ao carregar o início. {}
+No se pudo cargar el inicio. {}
+Impossible de charger l'accueil. {}
+Kunne ikke laste startsiden. {}
+Kunde inte ladda startsidan. {}
+Startpagina laden mislukt. {}
+Impossibile caricare la home. {}
+Не вдалося завантажити головну. {}
+无法加载首页。{}
+홈을 불러올 수 없습니다. {}
+ホームを読み込めません。{}
+
+Made For
+Feito para
+Hecho para
+Conçu pour
+Laget for
+Skapat för
+Gemaakt voor
+Creato per
+Добірка для
+为你打造
+맞춤 믹스
+おすすめ
+
+Your top mixes
+As suas misturas
+Tus mejores mixes
+Vos meilleurs mix
+Dine toppmikser
+Dina toppmixar
+Jouw topmixen
+I tuoi mix top
+Ваші топ-мікси
+你的热门合辑
+인기 믹스
+トップミックス
+
+Recents
+Recentes
+Recientes
+Récents
+Nylige
+Senaste
+Recent
+Recenti
+Недавні
+最近
+최근
+最近
+
+Non-stop music based on your favorite songs and artists.
+Música sem parar com base nos seus favoritos.
+Música sin parar según tus favoritos.
+Musique en continu selon vos favoris.
+Musikk uten stopp basert på dine favoritter.
+Nonstopmusik utifrån dina favoriter.
+Non-stop muziek op basis van favorieten.
+Musica non-stop dai tuoi preferiti.
+Музика нон-стоп за вашими вподобаннями.
+根据你喜欢的歌曲和艺人不停播放。
+좋아하는 곡과 아티스트 기반 논스톱 음악.
+お気に入りに基づくノンストップ再生。
+
+Recommended Stations
+Rádios sugeridas
+Emisoras sugeridas
+Radios suggérées
+Anbefalte stasjoner
+Föreslagna stationer
+Aanbevolen zenders
+Radio consigliate
+Радіо для вас
+推荐电台
+추천 스테이션
+おすすめラジオ
+
+Searching…
+A pesquisar…
+Buscando…
+Recherche…
+Søker…
+Söker…
+Zoeken…
+Ricerca…
+Пошук…
+搜索中…
+검색 중…
+検索中…
+
+No results found for “{}”
+Sem resultados para “{}”
+Sin resultados para “{}”
+Aucun résultat pour « {} »
+Ingen treff for «{}»
+Inga träffar för ”{}”
+Niets gevonden voor “{}”
+Nessun risultato per “{}”
+Нічого не знайдено: «{}»
+未找到“{}”的结果
+“{}” 검색 결과 없음
+「{}」の結果はありません
+
+Top result
+Melhor resultado
+Mejor resultado
+Meilleur résultat
+Toppresultat
+Bästa träffen
+Topresultaat
+Miglior risultato
+Найкращий збіг
+最佳结果
+상위 결과
+トップの結果
+
+Clear
+Limpar
+Borrar
+Effacer
+Tøm
+Rensa
+Wissen
+Cancella
+Очистити
+清除
+지우기
+消去
+
+Browse all
+Explorar tudo
+Explorar todo
+Tout parcourir
+Utforsk alt
+Bläddra bland allt
+Alles bekijken
+Sfoglia tutto
+Усі жанри
+浏览全部
+모두 둘러보기
+すべて見る
+
+Couldn't load genres. {}
+Falha ao carregar géneros. {}
+No se pudieron cargar géneros. {}
+Impossible de charger les genres. {}
+Kunne ikke laste sjangere. {}
+Kunde inte ladda genrer. {}
+Genres laden mislukt. {}
+Impossibile caricare i generi. {}
+Не вдалося завантажити жанри. {}
+无法加载流派。{}
+장르를 불러올 수 없음. {}
+ジャンルを読み込めません。{}
+
+Rename
+Mudar nome
+Renombrar
+Renommer
+Gi nytt navn
+Byt namn
+Hernoemen
+Rinomina
+Перейменувати
+重命名
+이름 변경
+名前変更
+
+Delete playlist
+Eliminar playlist
+Eliminar lista
+Supprimer la playlist
+Slett spilleliste
+Radera spellista
+Playlist wissen
+Elimina playlist
+Видалити плейлист
+删除歌单
+재생목록 삭제
+プレイリスト削除
+
+Unfollow
+Deixar de seguir
+Dejar de seguir
+Ne plus suivre
+Slutt å følge
+Sluta följa
+Ontvolgen
+Non seguire più
+Не стежити
+取消关注
+팔로우 취소
+フォロー解除
+
+Remove from Library
+Remover da biblioteca
+Quitar de biblioteca
+Retirer de la bibli.
+Fjern fra biblioteket
+Ta bort från biblioteket
+Uit bibliotheek halen
+Rimuovi da libreria
+Прибрати з бібліотеки
+从音乐库移除
+라이브러리에서 삭제
+ライブラリから削除
+
+Show as list
+Ver em lista
+Ver como lista
+Afficher en liste
+Vis som liste
+Visa som lista
+Als lijst
+Mostra elenco
+Списком
+列表显示
+목록 보기
+リスト表示
+
+Show as grid
+Ver em grelha
+Ver en cuadrícula
+Afficher en grille
+Vis som rutenett
+Visa som rutnät
+Als raster
+Mostra griglia
+Сіткою
+网格显示
+격자 보기
+グリッド表示
+
++ New playlist
++ Nova playlist
++ Nueva lista
++ Nouvelle playlist
++ Ny spilleliste
++ Ny spellista
++ Nieuwe playlist
++ Nuova playlist
++ Новий плейлист
++ 新建歌单
++ 새 재생목록
++ 新規プレイリスト
+
+Search library
+Pesquisar biblioteca
+Buscar en biblioteca
+Chercher
+Søk i biblioteket
+Sök i biblioteket
+Zoek in bibliotheek
+Cerca in libreria
+Пошук
+搜索音乐库
+라이브러리 검색
+ライブラリ検索
+
+Music imported from this computer
+Música importada deste PC
+Música importada del equipo
+Musique importée du PC
+Musikk importert fra denne PC-en
+Musik importerad från datorn
+Muziek van deze pc
+Musica importata dal PC
+Музика з цього ПК
+从本机导入的音乐
+이 PC에서 가져온 음악
+このPCから取り込んだ音楽
+
+Library is Empty
+Biblioteca vazia
+Biblioteca vacía
+Bibliothèque vide
+Biblioteket er tomt
+Biblioteket är tomt
+Bibliotheek is leeg
+Libreria vuota
+Бібліотека порожня
+音乐库为空
+라이브러리가 비어 있음
+ライブラリは空です
+
+Save albums, follow artists and create playlists to see them here.
+Guarde álbuns, siga artistas e crie playlists para os ver aqui.
+Guarda álbumes, sigue artistas y crea listas para verlos aquí.
+Enregistrez des albums, suivez des artistes, créez des playlists.
+Lagre album, følg artister og lag lister for å se dem her.
+Spara album, följ artister och skapa listor så syns de här.
+Bewaar albums, volg artiesten en maak playlists.
+Salva album, segui artisti e crea playlist.
+Зберігайте альбоми, стежте за артистами, створюйте плейлисти.
+保存专辑、关注艺人、创建歌单后会显示在这里。
+앨범 저장, 아티스트 팔로우, 재생목록을 만들면 여기에 표시됩니다.
+アルバム保存やフォロー、プレイリスト作成でここに表示されます。
+
+Shuffle play
+Tocar aleatório
+Modo aleatorio
+Lecture aléatoire
+Spill tilfeldig
+Blanda och spela
+Shuffle afspelen
+Riproduzione casuale
+Грати впереміш
+随机播放
+셔플 재생
+シャッフル再生
+
+Downloading…
+A transferir…
+Descargando…
+Téléchargement…
+Laster ned…
+Laddar ner…
+Downloaden…
+Scaricamento…
+Завантаження…
+下载中…
+다운로드 중…
+ダウンロード中…
+
+Download
+Transferir
+Descargar
+Télécharger
+Last ned
+Ladda ner
+Downloaden
+Scarica
+Завантажити
+下载
+다운로드
+ダウンロード
+
+Save to Library
+Guardar na biblioteca
+Guardar en biblioteca
+Ajouter à la bibli.
+Lagre i biblioteket
+Spara i biblioteket
+In bibliotheek opslaan
+Salva in libreria
+Зберегти в бібліотеку
+保存到音乐库
+라이브러리에 저장
+ライブラリに保存
+
+Title
+Título
+Título
+Titre
+Tittel
+Titel
+Titel
+Titolo
+Назва
+标题
+제목
+タイトル
+
+Time
+Duração
+Duración
+Durée
+Tid
+Tid
+Duur
+Durata
+Час
+时长
+시간
+時間
+
+Couldn't load this album. {}
+Falha ao carregar o álbum. {}
+No se pudo cargar el álbum. {}
+Impossible de charger l'album. {}
+Kunne ikke laste albumet. {}
+Kunde inte ladda albumet. {}
+Album laden mislukt. {}
+Impossibile caricare l'album. {}
+Не вдалося завантажити альбом. {}
+无法加载专辑。{}
+앨범을 불러올 수 없음. {}
+アルバムを読み込めません。{}
+
+Go to artist
+Ir para o artista
+Ir al artista
+Voir l'artiste
+Gå til artist
+Gå till artisten
+Naar artiest
+Vai all'artista
+До артиста
+前往艺人
+아티스트로 이동
+アーティストへ
+
+Play this artist again
+Voltar a tocar o artista
+Volver a oír al artista
+Réécouter cet artiste
+Spill artisten igjen
+Spela artisten igen
+Artiest weer afspelen
+Riascolta l'artista
+Знову грати артиста
+恢复播放该艺人
+이 아티스트 다시 듣기
+再生を再開する
+
+Don't play this artist
+Não tocar este artista
+No poner este artista
+Ne plus lire l'artiste
+Ikke spill artisten
+Spela inte artisten
+Artiest niet afspelen
+Non riprodurre artista
+Не грати артиста
+不播放该艺人
+이 아티스트 듣지 않기
+このアーティストを除外
+
+Go to artist radio
+Rádio do artista
+Radio del artista
+Radio de l'artiste
+Artistradio
+Artistradio
+Naar artiestradio
+Radio dell'artista
+Радіо артиста
+艺人电台
+아티스트 라디오
+アーティストラジオ
+
+There's no song to start a radio from
+Sem música para iniciar a rádio
+No hay canción para iniciar la radio
+Aucun titre pour lancer la radio
+Ingen sang å starte radio fra
+Ingen låt att starta radio från
+Geen nummer om radio te starten
+Nessun brano per avviare la radio
+Немає пісні для радіо
+没有可用于开启电台的歌曲
+라디오를 시작할 곡이 없음
+ラジオを始める曲がありません
+
+Report
+Denunciar
+Denunciar
+Signaler
+Rapporter
+Anmäl
+Melden
+Segnala
+Поскаржитися
+举报
+신고
+報告
+
+Share
+Partilhar
+Compartir
+Partager
+Del
+Dela
+Delen
+Condividi
+Поділитися
+分享
+공유
+共有
+
+Copy link to artist
+Copiar link do artista
+Copiar enlace
+Copier le lien
+Kopier lenke
+Kopiera länk
+Link kopiëren
+Copia link
+Копіювати посилання
+复制艺人链接
+링크 복사
+リンクをコピー
+
+Link copied
+Link copiado
+Enlace copiado
+Lien copié
+Lenke kopiert
+Länk kopierad
+Link gekopieerd
+Link copiato
+Посилання скопійовано
+链接已复制
+링크 복사됨
+リンクをコピーしました
+
+Embed artist
+Incorporar artista
+Insertar artista
+Intégrer l'artiste
+Bygg inn artist
+Bädda in artist
+Artiest insluiten
+Incorpora artista
+Вбудувати артиста
+嵌入艺人
+아티스트 퍼가기
+埋め込み
+
+Embed code copied
+Código copiado
+Código copiado
+Code copié
+Koden er kopiert
+Koden kopierad
+Code gekopieerd
+Codice copiato
+Код скопійовано
+嵌入代码已复制
+코드 복사됨
+コードをコピーしました
+
+Nothing to embed for this artist
+Nada para incorporar
+Nada que insertar
+Rien à intégrer
+Ingenting å bygge inn
+Inget att bädda in
+Niets om in te sluiten
+Niente da incorporare
+Нічого вбудувати
+该艺人无可嵌入内容
+퍼갈 내용이 없음
+埋め込める内容がありません
+
+Couldn't load this artist. {}
+Falha ao carregar o artista. {}
+No se pudo cargar el artista. {}
+Impossible de charger l'artiste. {}
+Kunne ikke laste artisten. {}
+Kunde inte ladda artisten. {}
+Artiest laden mislukt. {}
+Impossibile caricare l'artista. {}
+Не вдалося завантажити артиста. {}
+无法加载艺人。{}
+아티스트를 불러올 수 없음. {}
+アーティストを読み込めません。{}
+
+Popular
+Populares
+Populares
+Populaires
+Populært
+Populärt
+Populair
+Popolari
+Популярне
+热门
+인기
+人気曲
+
+About
+Sobre
+Acerca de
+À propos
+Om
+Om
+Over
+Info
+Про артиста
+简介
+소개
+概要
+
+Couldn't load this playlist. {}
+Falha ao carregar a playlist. {}
+No se pudo cargar la lista. {}
+Impossible de charger la playlist. {}
+Kunne ikke laste spillelisten. {}
+Kunde inte ladda spellistan. {}
+Playlist laden mislukt. {}
+Impossibile caricare la playlist. {}
+Не вдалося завантажити плейлист. {}
+无法加载歌单。{}
+재생목록을 불러올 수 없음. {}
+プレイリストを読み込めません。{}
+
+Playlist • {}
+Playlist • {}
+Lista • {}
+Playlist • {}
+Spilleliste • {}
+Spellista • {}
+Playlist • {}
+Playlist • {}
+Плейлист • {}
+歌单 • {}
+재생목록 • {}
+プレイリスト • {}
+
+Loading more songs…
+A carregar mais…
+Cargando más…
+Chargement…
+Laster flere…
+Laddar fler…
+Meer laden…
+Carico altri…
+Ще пісні…
+加载更多…
+더 불러오는 중…
+さらに読込中…
+
+Custom order
+Ordem própria
+Orden propio
+Ordre perso
+Egen rekkefølge
+Egen ordning
+Eigen volgorde
+Ordine libero
+Власний порядок
+自定义顺序
+사용자 순서
+カスタム順
+
+Title A-Z
+Título A-Z
+Título A-Z
+Titre A-Z
+Tittel A-Å
+Titel A-Ö
+Titel A-Z
+Titolo A-Z
+Назва А-Я
+标题 A-Z
+제목 A-Z
+タイトル A-Z
+
+Title Z-A
+Título Z-A
+Título Z-A
+Titre Z-A
+Tittel Å-A
+Titel Ö-A
+Titel Z-A
+Titolo Z-A
+Назва Я-А
+标题 Z-A
+제목 Z-A
+タイトル Z-A
+
+This playlist was deleted.
+Esta playlist foi eliminada.
+Esta lista fue eliminada.
+Cette playlist a été supprimée.
+Spillelisten er slettet.
+Spellistan har raderats.
+Deze playlist is verwijderd.
+Questa playlist è stata eliminata.
+Плейлист видалено.
+此歌单已删除。
+삭제된 재생목록입니다.
+削除されたプレイリストです。
+
+Delete
+Eliminar
+Eliminar
+Supprimer
+Slett
+Radera
+Wissen
+Elimina
+Видалити
+删除
+삭제
+削除
+
+Let's find something for your playlist
+Vamos encher a sua playlist
+Busquemos algo para tu lista
+Ajoutons des titres à la playlist
+La oss fylle spillelisten
+Nu fyller vi spellistan
+Vul uw playlist
+Riempiamo la playlist
+Наповнімо ваш плейлист
+给歌单添加点音乐吧
+재생목록을 채워 보세요
+曲を追加しましょう
+
+Right-click any song and choose “Add to playlist”.
+Clique direito numa música: “Adicionar à playlist”.
+Clic derecho en una canción: “Añadir a lista”.
+Clic droit sur un titre : « Ajouter à la playlist ».
+Høyreklikk en sang: «Legg til i spilleliste».
+Högerklicka på en låt: ”Lägg till i spellista”.
+Rechtsklik: “Toevoegen aan playlist”.
+Clic destro: “Aggiungi a playlist”.
+Правий клік: «Додати в плейлист».
+右键歌曲选择“添加到歌单”。
+곡을 우클릭해 “재생목록에 추가”.
+曲を右クリックして「プレイリストに追加」。
+
+Songs you like will appear here
+As músicas de que gosta aparecem aqui
+Tus me gusta aparecerán aquí
+Vos titres likés apparaîtront ici
+Sanger du liker vises her
+Låtar du gillar visas här
+Favorieten verschijnen hier
+I brani preferiti appaiono qui
+Тут будуть уподобані пісні
+喜欢的歌曲会显示在这里
+좋아요한 곡이 여기에 표시됩니다
+お気に入りの曲がここに表示されます
+
+Save songs by clicking the heart icon.
+Guarde músicas no ícone de coração.
+Guarda canciones con el corazón.
+Enregistrez avec le cœur.
+Lagre sanger med hjertet.
+Spara låtar med hjärtat.
+Bewaar met het hartje.
+Salva con il cuore.
+Натисніть сердечко, щоб зберегти.
+点击心形图标收藏歌曲。
+하트를 눌러 저장하세요.
+ハートで曲を保存できます。
+
+Couldn't load {}. {}
+Falha ao carregar {}. {}
+No se pudo cargar {}. {}
+Impossible de charger {}. {}
+Kunne ikke laste {}. {}
+Kunde inte ladda {}. {}
+{} laden mislukt. {}
+Impossibile caricare {}. {}
+Не вдалося завантажити {}. {}
+无法加载 {}。{}
+{}을(를) 불러올 수 없음. {}
+{} を読み込めません。{}

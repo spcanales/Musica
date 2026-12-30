@@ -1,0 +1,1754 @@
+Add to playlist
+Adicionar à playlist
+Añadir a lista
+Ajouter à la playlist
+Legg til i spilleliste
+Lägg till i spellista
+Aan playlist toevoegen
+Aggiungi a playlist
+Додати в плейлист
+添加到歌单
+재생목록에 추가
+プレイリストに追加
+
++  New playlist
++  Nova playlist
++  Nueva lista
++  Nouvelle playlist
++  Ny spilleliste
++  Ny spellista
++  Nieuwe playlist
++  Nuova playlist
++  Новий плейлист
++  新建歌单
++  새 재생목록
++  新規プレイリスト
+
+No playlists yet
+Ainda sem playlists
+Aún no hay listas
+Aucune playlist
+Ingen lister ennå
+Inga spellistor än
+Nog geen playlists
+Nessuna playlist
+Немає плейлистів
+暂无歌单
+재생목록 없음
+プレイリストはありません
+
+Add to queue
+Adicionar à fila
+Añadir a la cola
+Ajouter à la file
+Legg i kø
+Lägg i kö
+In wachtrij zetten
+Aggiungi in coda
+У чергу
+加入队列
+대기열에 추가
+キューに追加
+
+Show in this playlist
+Mostrar na playlist
+Mostrar en la lista
+Afficher dans la liste
+Vis i listen
+Visa i listan
+In playlist tonen
+Mostra nella playlist
+Показати тут
+在此歌单中显示
+이 재생목록에 표시
+このリストで表示
+
+Hide in this playlist
+Ocultar na playlist
+Ocultar en la lista
+Masquer dans la liste
+Skjul i listen
+Dölj i listan
+In playlist verbergen
+Nascondi nella playlist
+Приховати тут
+在此歌单中隐藏
+이 재생목록에서 숨김
+このリストで非表示
+
+Play next
+Tocar a seguir
+Reproducir después
+Lire ensuite
+Spill neste
+Spela härnäst
+Hierna afspelen
+Riproduci dopo
+Грати наступною
+下一首播放
+다음에 재생
+次に再生
+
+Start radio
+Iniciar rádio
+Iniciar radio
+Lancer la radio
+Start radio
+Starta radio
+Radio starten
+Avvia radio
+Увімкнути радіо
+开启电台
+라디오 시작
+ラジオを開始
+
+Downloaded — remove
+Transferida — remover
+Descargada — quitar
+Téléchargé — retirer
+Lastet ned — fjern
+Nedladdad — ta bort
+Gedownload — wissen
+Scaricato — rimuovi
+Завантажено — видалити
+已下载 — 移除
+다운로드됨 — 삭제
+保存済 — 削除
+
+Go to album
+Ir para o álbum
+Ir al álbum
+Voir l'album
+Gå til album
+Gå till album
+Naar album
+Vai all'album
+До альбому
+前往专辑
+앨범으로 이동
+アルバムへ
+
+Share (copy link)
+Partilhar (copiar link)
+Compartir (copiar)
+Partager (copier)
+Del (kopier lenke)
+Dela (kopiera länk)
+Delen (link kopiëren)
+Condividi (copia link)
+Поділитися (копія)
+分享（复制链接）
+공유(링크 복사)
+共有（リンクコピー）
+
+Copy file location
+Copiar localização
+Copiar ubicación
+Copier l'emplacement
+Kopier filplassering
+Kopiera sökväg
+Bestandslocatie kopiëren
+Copia percorso
+Копіювати шлях
+复制文件位置
+파일 위치 복사
+場所をコピー
+
+Remove from this playlist
+Remover da playlist
+Quitar de la lista
+Retirer de la playlist
+Fjern fra listen
+Ta bort ur listan
+Uit playlist halen
+Rimuovi dalla playlist
+Прибрати з плейлиста
+从歌单移除
+재생목록에서 삭제
+このリストから削除
+
+Remove from queue
+Remover da fila
+Quitar de la cola
+Retirer de la file
+Fjern fra køen
+Ta bort ur kön
+Uit wachtrij halen
+Rimuovi dalla coda
+Прибрати з черги
+从队列移除
+대기열에서 삭제
+キューから削除
+
+Remove from Local files
+Remover dos ficheiros
+Quitar de archivos
+Retirer des fichiers
+Fjern fra lokale filer
+Ta bort ur lokala filer
+Uit lokale bestanden
+Rimuovi dai file locali
+Прибрати з локальних
+从本地文件移除
+로컬 파일에서 삭제
+ローカルから削除
+
+Current: YouTube video {}
+Atual: vídeo do YouTube {}
+Actual: video de YouTube {}
+Actuel : vidéo YouTube {}
+Nå: YouTube-video {}
+Nu: YouTube-video {}
+Huidig: YouTube-video {}
+Attuale: video YouTube {}
+Зараз: відео YouTube {}
+当前：YouTube 视频 {}
+현재: YouTube 동영상 {}
+現在: YouTube動画 {}
+
+Current: local file {}
+Atual: ficheiro {}
+Actual: archivo {}
+Actuel : fichier {}
+Nå: lokal fil {}
+Nu: lokal fil {}
+Huidig: bestand {}
+Attuale: file {}
+Зараз: файл {}
+当前：本地文件 {}
+현재: 로컬 파일 {}
+現在: ローカル {}
+
+No alternative stream set
+Sem fonte alternativa
+Sin fuente alternativa
+Aucune source alternative
+Ingen alternativ kilde
+Ingen alternativ källa
+Geen andere bron
+Nessuna fonte alternativa
+Іншого джерела немає
+未设置替代音源
+대체 음원 없음
+別の音源は未設定
+
+Use YouTube…
+Usar YouTube…
+Usar YouTube…
+Utiliser YouTube…
+Bruk YouTube…
+Använd YouTube…
+YouTube gebruiken…
+Usa YouTube…
+З YouTube…
+使用 YouTube…
+YouTube 사용…
+YouTube を使う…
+
+Use local audio file…
+Usar ficheiro local…
+Usar archivo local…
+Utiliser un fichier…
+Bruk lokal lydfil…
+Använd lokal ljudfil…
+Lokaal audiobestand…
+Usa file audio…
+Локальний файл…
+使用本地音频…
+로컬 파일 사용…
+ローカル音声を使う…
+
+Choose an audio file
+Escolha um ficheiro de áudio
+Elige un archivo de audio
+Choisir un fichier audio
+Velg en lydfil
+Välj en ljudfil
+Kies een audiobestand
+Scegli un file audio
+Виберіть аудіофайл
+选择音频文件
+오디오 파일 선택
+音声ファイルを選択
+
+Clear alternative stream
+Limpar fonte alternativa
+Quitar fuente alternativa
+Effacer la source
+Fjern alternativ kilde
+Ta bort alternativ källa
+Andere bron wissen
+Rimuovi fonte alternativa
+Скинути джерело
+清除替代音源
+대체 음원 해제
+別の音源を解除
+
+Downloaded · {}
+Transferida · {}
+Descargada · {}
+Téléchargé · {}
+Lastet ned · {}
+Nedladdad · {}
+Gedownload · {}
+Scaricato · {}
+Завантажено · {}
+已下载 · {}
+다운로드됨 · {}
+保存済 · {}
+
+Add to Library
+Adicionar à biblioteca
+Añadir a biblioteca
+Ajouter à la bibli.
+Legg til i biblioteket
+Lägg till i biblioteket
+Aan bibliotheek toevoegen
+Aggiungi a libreria
+Додати в бібліотеку
+添加到音乐库
+라이브러리에 추가
+ライブラリに追加
+
+{} Radio
+Rádio {}
+Radio de {}
+Radio {}
+{}-radio
+{}-radio
+{}-radio
+Radio {}
+Радіо {}
+{} 电台
+{} 라디오
+{} ラジオ
+
+With {} and more
+Com {} e mais
+Con {} y más
+Avec {} et plus
+Med {} med flere
+Med {} med flera
+Met {} en meer
+Con {} e altri
+З {} та іншими
+包括 {} 等
+{} 외
+{} ほか
+
+Try again
+Tentar novamente
+Reintentar
+Réessayer
+Prøv igjen
+Försök igen
+Opnieuw
+Riprova
+Ще раз
+重试
+다시 시도
+再試行
+
+Couldn't load the video
+Falha ao carregar o vídeo
+No se pudo cargar el video
+Vidéo indisponible
+Kunne ikke laste videoen
+Kunde inte ladda videon
+Video laden mislukt
+Impossibile caricare il video
+Не вдалося завантажити відео
+无法加载视频
+동영상을 불러올 수 없음
+動画を読み込めません
+
+Video quality • {}p → {}p…
+Qualidade • {}p → {}p…
+Calidad • {}p → {}p…
+Qualité • {}p → {}p…
+Videokvalitet • {}p → {}p…
+Videokvalitet • {}p → {}p…
+Videokwaliteit • {}p → {}p…
+Qualità • {}p → {}p…
+Якість • {}p → {}p…
+画质 • {}p → {}p…
+화질 • {}p → {}p…
+画質 • {}p → {}p…
+
+Video quality • {}p
+Qualidade • {}p
+Calidad • {}p
+Qualité • {}p
+Videokvalitet • {}p
+Videokvalitet • {}p
+Videokwaliteit • {}p
+Qualità • {}p
+Якість • {}p
+画质 • {}p
+화질 • {}p
+画質 • {}p
+
+Video quality
+Qualidade do vídeo
+Calidad de video
+Qualité vidéo
+Videokvalitet
+Videokvalitet
+Videokwaliteit
+Qualità video
+Якість відео
+视频画质
+동영상 화질
+画質
+
+Auto
+Auto
+Auto
+Auto
+Auto
+Auto
+Auto
+Auto
+Авто
+自动
+자동
+自動
+
+Video quality adjusts based on your connection
+A qualidade adapta-se à ligação
+La calidad se ajusta a tu conexión
+La qualité s'adapte à la connexion
+Kvaliteten tilpasses tilkoblingen
+Kvaliteten anpassas efter anslutningen
+Kwaliteit volgt uw verbinding
+La qualità segue la connessione
+Якість залежить від з’єднання
+画质根据网络自动调整
+연결 상태에 따라 화질 조절
+回線に合わせて画質を調整
+
+Expand Now Playing view
+Ampliar A tocar
+Ampliar reproducción
+Agrandir la lecture
+Utvid Spilles nå
+Expandera Spelas nu
+Nu speelt vergroten
+Espandi In riproduzione
+Розгорнути плеєр
+展开正在播放
+지금 재생 펼치기
+再生中を拡大
+
+Full screen
+Ecrã inteiro
+Pantalla completa
+Plein écran
+Fullskjerm
+Helskärm
+Volledig scherm
+Schermo intero
+На весь екран
+全屏
+전체 화면
+全画面
+
+Close mini player
+Fechar mini leitor
+Cerrar minirreproductor
+Fermer le mini lecteur
+Lukk minispiller
+Stäng minispelaren
+Minispeler sluiten
+Chiudi mini player
+Закрити міні-плеєр
+关闭迷你播放器
+미니 플레이어 닫기
+ミニプレーヤーを閉じる
+
+Mini player
+Mini leitor
+Minirreproductor
+Mini lecteur
+Minispiller
+Minispelare
+Minispeler
+Mini player
+Міні-плеєр
+迷你播放器
+미니 플레이어
+ミニプレーヤー
+
+Quality
+Qualidade
+Calidad
+Qualité
+Kvalitet
+Kvalitet
+Kwaliteit
+Qualità
+Якість
+画质
+화질
+画質
+
+Switch to audio
+Só áudio
+Solo audio
+Passer à l'audio
+Bytt til lyd
+Byt till ljud
+Alleen audio
+Passa all'audio
+До аудіо
+切换到音频
+오디오로 전환
+音声に切替
+
+Exit full screen (Esc)
+Sair do ecrã inteiro (Esc)
+Salir (Esc)
+Quitter (Échap)
+Avslutt fullskjerm (Esc)
+Lämna helskärm (Esc)
+Volledig scherm uit (Esc)
+Esci (Esc)
+Вийти (Esc)
+退出全屏 (Esc)
+전체 화면 종료(Esc)
+全画面を終了 (Esc)
+
+Collapse Now Playing view
+Reduzir A tocar
+Reducir reproducción
+Réduire la lecture
+Minimer Spilles nå
+Minimera Spelas nu
+Nu speelt inklappen
+Riduci In riproduzione
+Згорнути плеєр
+收起正在播放
+지금 재생 접기
+再生中を縮小
+
+Log in to Spotify
+Entrar no Spotify
+Entrar en Spotify
+Connexion à Spotify
+Logg inn på Spotify
+Logga in på Spotify
+Inloggen bij Spotify
+Accedi a Spotify
+Увійти в Spotify
+登录 Spotify
+Spotify 로그인
+Spotify にログイン
+
+Spotify user
+Utilizador Spotify
+Usuario de Spotify
+Utilisateur Spotify
+Spotify-bruker
+Spotify-användare
+Spotify-gebruiker
+Utente Spotify
+Користувач Spotify
+Spotify 用户
+Spotify 사용자
+Spotify ユーザー
+
+Connected as {}.
+Ligado como {}.
+Conectado como {}.
+Connecté : {}.
+Tilkoblet som {}.
+Ansluten som {}.
+Verbonden als {}.
+Collegato come {}.
+Під’єднано: {}.
+已连接：{}。
+{}(으)로 연결됨.
+{} で接続中。
+
+Open Liked Songs
+Abrir Gostei
+Abrir Tus me gusta
+Ouvrir Titres likés
+Åpne Likte sanger
+Öppna Gillade
+Favorieten openen
+Apri Preferiti
+Відкрити вподобані
+打开喜欢的歌曲
+좋아요한 곡 열기
+お気に入りを開く
+
+Refresh library
+Atualizar biblioteca
+Actualizar biblioteca
+Actualiser
+Oppdater biblioteket
+Uppdatera biblioteket
+Bibliotheek vernieuwen
+Aggiorna libreria
+Оновити бібліотеку
+刷新音乐库
+라이브러리 새로 고침
+ライブラリを更新
+
+Bring your Spotify library here: Liked Songs, playlists, saved albums and the artists you follow. Songs play from their match on YouTube Music.
+Traga a biblioteca Spotify: gostos, playlists, álbuns e artistas. Toca via YouTube Music.
+Trae tu biblioteca Spotify: me gusta, listas, álbumes y artistas. Suena vía YouTube Music.
+Importez votre bibliothèque Spotify : likes, playlists, albums, artistes. Lecture via YouTube Music.
+Hent Spotify-biblioteket: likte, lister, album og artister. Spilles via YouTube Music.
+Hämta ditt Spotify-bibliotek: gillade, listor, album och artister. Spelas via YouTube Music.
+Haal uw Spotify-bibliotheek op: favorieten, playlists, albums, artiesten. Speelt via YouTube Music.
+Porta qui la libreria Spotify: preferiti, playlist, album e artisti. Si ascolta via YouTube Music.
+Перенесіть бібліотеку Spotify: пісні, плейлисти, альбоми, артистів. Грає з YouTube Music.
+导入 Spotify 音乐库：喜欢的歌曲、歌单、专辑和关注艺人。播放使用 YouTube Music 匹配版本。
+Spotify 라이브러리를 가져오세요. YouTube Music의 일치 곡으로 재생됩니다.
+Spotify のライブラリを取り込み、YouTube Music の一致曲を再生します。
+
+One-time setup (about 2 minutes)
+Configuração única (2 min)
+Configuración única (2 min)
+Configuration unique (2 min)
+Engangsoppsett (ca. 2 min)
+Engångsinställning (ca 2 min)
+Eenmalig instellen (2 min)
+Configurazione unica (2 min)
+Разове налаштування (2 хв)
+一次性设置（约 2 分钟）
+최초 1회 설정(약 2분)
+初回設定（約2分）
+
+Spotify only lets apps sign in with their own key, so you make a free one for yourself:
+O Spotify exige chave própria, por isso crie a sua (grátis):
+Spotify pide clave propia; crea la tuya gratis:
+Spotify exige une clé propre, créez la vôtre gratuitement :
+Spotify krever egen nøkkel, så lag din egen gratis:
+Spotify kräver egen nyckel, så skapa en gratis:
+Spotify vraagt een eigen sleutel; maak er gratis een:
+Spotify richiede una chiave: creane una gratis:
+Spotify вимагає власний ключ, створіть свій безкоштовно:
+Spotify 要求应用使用自己的密钥，请免费创建：
+Spotify는 자체 키가 필요합니다. 무료로 만드세요:
+Spotify は専用キーが必要です。無料で作成:
+
+Open the Spotify developer dashboard and log in with your Spotify account.
+Abra o painel de programador do Spotify e inicie sessão.
+Abre el panel de desarrollador de Spotify e inicia sesión.
+Ouvrez le tableau de bord développeur Spotify et connectez-vous.
+Åpne Spotifys utviklerpanel og logg inn.
+Öppna Spotifys utvecklarpanel och logga in.
+Open het Spotify-ontwikkelaarsdashboard en log in.
+Apri la dashboard sviluppatori di Spotify e accedi.
+Відкрийте панель розробника Spotify й увійдіть.
+打开 Spotify 开发者控制台并登录。
+Spotify 개발자 대시보드에 로그인하세요.
+Spotify 開発者ダッシュボードにログイン。
+
+Open dashboard
+Abrir painel
+Abrir panel
+Ouvrir le tableau
+Åpne panelet
+Öppna panelen
+Dashboard openen
+Apri dashboard
+Відкрити панель
+打开控制台
+대시보드 열기
+開く
+
+Click “Create app”. Any name and description will do.
+Clique em “Create app”. Qualquer nome e descrição servem.
+Pulsa “Create app”. Vale cualquier nombre y descripción.
+Cliquez « Create app ». Nom et description au choix.
+Klikk «Create app». Hvilket som helst navn går.
+Klicka ”Create app”. Valfritt namn går bra.
+Klik “Create app”. Elke naam is goed.
+Clicca “Create app”. Nome e descrizione a piacere.
+Натисніть «Create app». Назва й опис довільні.
+点击“Create app”，名称和描述随意。
+“Create app”을 클릭. 이름과 설명은 자유.
+「Create app」を押します。名前と説明は自由。
+
+Under “Redirect URIs” add exactly:
+Em “Redirect URIs” adicione exatamente:
+En “Redirect URIs” añade exactamente:
+Dans « Redirect URIs », ajoutez exactement :
+Under «Redirect URIs» legg til nøyaktig:
+Under ”Redirect URIs” lägg till exakt:
+Voeg bij “Redirect URIs” exact toe:
+In “Redirect URIs” aggiungi esattamente:
+У «Redirect URIs» додайте точно:
+在“Redirect URIs”中准确添加：
+“Redirect URIs”에 정확히 추가:
+「Redirect URIs」に次を正確に追加:
+
+Copy
+Copiar
+Copiar
+Copier
+Kopier
+Kopiera
+Kopiëren
+Copia
+Копіювати
+复制
+복사
+コピー
+
+Tick “Web API”, save, then copy the “Client ID” from the app's settings and paste it below.
+Marque “Web API”, guarde, copie o “Client ID” e cole abaixo.
+Marca “Web API”, guarda, copia el “Client ID” y pégalo abajo.
+Cochez « Web API », enregistrez, copiez le « Client ID » et collez-le.
+Huk av «Web API», lagre, kopier «Client ID» og lim inn under.
+Kryssa i ”Web API”, spara, kopiera ”Client ID” och klistra in nedan.
+Vink “Web API” aan, sla op, kopieer de “Client ID” en plak hieronder.
+Spunta “Web API”, salva, copia il “Client ID” e incollalo sotto.
+Позначте «Web API», збережіть, скопіюйте «Client ID» і вставте нижче.
+勾选“Web API”并保存，复制“Client ID”粘贴到下方。
+“Web API” 체크 후 저장, “Client ID”를 복사해 아래에 붙여넣기.
+「Web API」にチェックし保存、「Client ID」を下に貼付。
+
+Client ID
+Client ID
+Client ID
+Client ID
+Client ID
+Client ID
+Client ID
+Client ID
+Client ID
+Client ID
+Client ID
+Client ID
+
+32 letters and numbers
+32 letras e números
+32 letras y números
+32 lettres et chiffres
+32 tegn og tall
+32 tecken
+32 letters en cijfers
+32 lettere e numeri
+32 літери й цифри
+32 位字母和数字
+영문·숫자 32자
+英数字32文字
+
+  Log in with Spotify  
+  Entrar com o Spotify  
+  Entrar con Spotify  
+  Se connecter  
+  Logg inn med Spotify  
+  Logga in med Spotify  
+  Inloggen met Spotify  
+  Accedi con Spotify  
+  Увійти через Spotify  
+  使用 Spotify 登录  
+  Spotify로 로그인  
+  Spotify でログイン  
+
+Approve the request in your browser…
+Aprove o pedido no navegador…
+Aprueba la solicitud en el navegador…
+Validez la demande dans le navigateur…
+Godkjenn i nettleseren…
+Godkänn i webbläsaren…
+Keur goed in uw browser…
+Approva nel browser…
+Підтвердьте в браузері…
+请在浏览器中批准请求…
+브라우저에서 승인하세요…
+ブラウザで承認してください…
+
+Your sign-in stays on this computer. Spotify Premium isn't needed.
+A sessão fica neste PC. Não precisa de Premium.
+La sesión queda en este equipo. No hace falta Premium.
+La connexion reste sur ce PC. Premium inutile.
+Innloggingen blir på PC-en. Premium trengs ikke.
+Inloggningen stannar på datorn. Premium behövs inte.
+Uw login blijft op deze pc. Geen Premium nodig.
+L'accesso resta sul PC. Premium non serve.
+Вхід лишається на ПК. Premium не потрібен.
+登录信息保存在本机，无需 Premium。
+로그인 정보는 이 PC에만. Premium 불필요.
+情報はこのPCのみ。Premium 不要。
+
+Spotify playlist
+Playlist do Spotify
+Lista de Spotify
+Playlist Spotify
+Spotify-spilleliste
+Spotify-spellista
+Spotify-playlist
+Playlist Spotify
+Плейлист Spotify
+Spotify 歌单
+Spotify 재생목록
+Spotify プレイリスト
+
+Loading your Spotify library…
+A carregar o Spotify…
+Cargando tu Spotify…
+Chargement de Spotify…
+Laster Spotify-biblioteket…
+Laddar Spotify-biblioteket…
+Spotify laden…
+Carico la libreria Spotify…
+Завантаження Spotify…
+正在加载 Spotify 音乐库…
+Spotify 라이브러리 로딩…
+Spotify を読込中…
+
+No liked songs on Spotify yet.
+Ainda sem gostos no Spotify.
+Aún no hay me gusta en Spotify.
+Aucun titre liké sur Spotify.
+Ingen likte sanger på Spotify.
+Inga gillade låtar på Spotify.
+Nog geen favorieten op Spotify.
+Nessun preferito su Spotify.
+У Spotify немає вподобаних.
+Spotify 上还没有喜欢的歌曲。
+Spotify에 좋아요한 곡 없음.
+Spotify のお気に入りはありません。
+
+Couldn't load this from Spotify. {}
+Falha ao carregar do Spotify. {}
+No se pudo cargar de Spotify. {}
+Échec du chargement Spotify. {}
+Kunne ikke laste fra Spotify. {}
+Kunde inte ladda från Spotify. {}
+Laden van Spotify mislukt. {}
+Impossibile caricare da Spotify. {}
+Не вдалося завантажити зі Spotify. {}
+无法从 Spotify 加载。{}
+Spotify에서 불러올 수 없음. {}
+Spotify から読み込めません。{}
+
+Loading from Spotify…
+A carregar do Spotify…
+Cargando desde Spotify…
+Chargement depuis Spotify…
+Laster fra Spotify…
+Laddar från Spotify…
+Laden van Spotify…
+Carico da Spotify…
+Завантаження зі Spotify…
+从 Spotify 加载中…
+Spotify에서 로딩 중…
+Spotify から読込中…
+
+More on YouTube Music
+Mais no YouTube Music
+Más en YouTube Music
+Plus sur YouTube Music
+Mer på YouTube Music
+Mer på YouTube Music
+Meer op YouTube Music
+Altro su YouTube Music
+Більше на YouTube Music
+YouTube Music 上的更多内容
+YouTube Music에서 더보기
+YouTube Music でもっと
+
+No songs here.
+Sem músicas aqui.
+No hay canciones.
+Aucun titre ici.
+Ingen sanger her.
+Inga låtar här.
+Hier geen nummers.
+Nessun brano qui.
+Тут немає пісень.
+这里没有歌曲。
+곡이 없습니다.
+曲がありません。
+
+Low
+Baixa
+Baja
+Basse
+Lav
+Låg
+Laag
+Bassa
+Низька
+低
+낮음
+低
+
+Normal
+Normal
+Normal
+Normale
+Normal
+Normal
+Normaal
+Normale
+Звичайна
+标准
+보통
+標準
+
+High
+Alta
+Alta
+Élevée
+Høy
+Hög
+Hoog
+Alta
+Висока
+高
+높음
+高
+
+Lossless
+Sem perdas
+Sin pérdida
+Sans perte
+Tapsfri
+Förlustfri
+Lossless
+Lossless
+Без втрат
+无损
+무손실
+ロスレス
+
+Data saver — smallest size
+Poupança — menor tamanho
+Ahorro — menor tamaño
+Éco — taille minimale
+Datasparing — minst
+Datasparläge — minst
+Databesparing — kleinst
+Risparmio — più leggero
+Економія — найменший
+省流量 — 体积最小
+데이터 절약 — 최소
+節約 — 最小
+
+Balanced for the network
+Equilibrado para a rede
+Equilibrado para la red
+Équilibré pour le réseau
+Balansert for nettet
+Balanserad för nätet
+Gebalanceerd
+Bilanciata per la rete
+Збалансовано
+兼顾网络
+네트워크 균형
+通信量と両立
+
+Best compressed quality
+Melhor comprimida
+Mejor comprimida
+Meilleure compressée
+Beste komprimerte
+Bästa komprimerade
+Beste gecomprimeerd
+Migliore compressa
+Найкраща стиснена
+最佳压缩音质
+최고 압축 음질
+圧縮で最高
+
+FLAC when available, else High
+FLAC se houver, senão Alta
+FLAC si hay; si no, Alta
+FLAC si possible, sinon Élevée
+FLAC hvis mulig, ellers Høy
+FLAC om möjligt, annars Hög
+FLAC indien mogelijk, anders Hoog
+FLAC se c'è, altrimenti Alta
+FLAC, якщо є, інакше Висока
+有 FLAC 用 FLAC，否则高
+FLAC 가능 시, 아니면 높음
+FLACがあれば使用、なければ高
+
+Logged out of Spotify
+Sessão do Spotify terminada
+Sesión de Spotify cerrada
+Déconnecté de Spotify
+Logget ut av Spotify
+Utloggad från Spotify
+Uitgelogd bij Spotify
+Disconnesso da Spotify
+Вихід зі Spotify
+已退出 Spotify
+Spotify 로그아웃됨
+Spotify からログアウト
+
+Signed out of the Google account
+Sessão Google terminada
+Sesión de Google cerrada
+Compte Google déconnecté
+Logget ut av Google
+Utloggad från Google
+Uitgelogd bij Google
+Disconnesso da Google
+Вихід з Google
+已退出 Google 账号
+Google 로그아웃됨
+Google からログアウト
+
+Connected to your server
+Ligado ao seu servidor
+Conectado a tu servidor
+Connecté à votre serveur
+Koblet til serveren
+Ansluten till servern
+Verbonden met server
+Collegato al server
+Під’єднано до сервера
+已连接到服务器
+서버에 연결됨
+サーバーに接続しました
+
+Couldn't find {}
+Não foi possível achar {}
+No se encontró {}
+Introuvable : {}
+Fant ikke {}
+Hittade inte {}
+{} niet gevonden
+{} non trovato
+Не знайдено: {}
+找不到 {}
+{}을(를) 찾을 수 없음
+{} が見つかりません
+
+Couldn't switch to audio. {}
+Falha ao mudar para áudio. {}
+No se pudo pasar a audio. {}
+Passage à l'audio impossible. {}
+Kunne ikke bytte til lyd. {}
+Kunde inte byta till ljud. {}
+Overschakelen mislukt. {}
+Impossibile passare all'audio. {}
+Не вдалося перейти на аудіо. {}
+无法切换到音频。{}
+오디오 전환 실패. {}
+音声に切替できません。{}
+
+Couldn't load similar songs: {}
+Falha ao carregar parecidas: {}
+No se cargaron similares: {}
+Titres similaires indisponibles : {}
+Kunne ikke laste lignende: {}
+Kunde inte ladda liknande: {}
+Soortgelijke niet geladen: {}
+Brani simili non caricati: {}
+Не вдалося завантажити схожі: {}
+无法加载相似歌曲：{}
+비슷한 곡 로드 실패: {}
+似た曲を読めません: {}
+
+Couldn't play “{}”. {}
+Falha ao tocar “{}”. {}
+No se pudo reproducir “{}”. {}
+Lecture impossible de « {} ». {}
+Kunne ikke spille «{}». {}
+Kunde inte spela ”{}”. {}
+“{}” niet afgespeeld. {}
+Impossibile riprodurre “{}”. {}
+Не вдалося відтворити «{}». {}
+无法播放“{}”。{}
+“{}” 재생 실패. {}
+「{}」を再生できません。{}
+
+Downloaded “{}”
+“{}” transferida
+“{}” descargada
+« {} » téléchargé
+«{}» lastet ned
+”{}” nedladdad
+“{}” gedownload
+“{}” scaricato
+«{}» завантажено
+已下载“{}”
+“{}” 다운로드 완료
+「{}」を保存しました
+
+Download failed: {}
+Falha na transferência: {}
+Falló la descarga: {}
+Échec du téléchargement : {}
+Nedlasting feilet: {}
+Nedladdning misslyckades: {}
+Download mislukt: {}
+Download fallito: {}
+Помилка завантаження: {}
+下载失败：{}
+다운로드 실패: {}
+ダウンロード失敗: {}
+
+Added {} songs to Local files
+{} músicas adicionadas
+{} canciones añadidas
+{} titres ajoutés
+{} sanger lagt til
+{} låtar tillagda
+{} nummers toegevoegd
+{} brani aggiunti
+Додано пісень: {}
+已添加 {} 首到本地文件
+로컬 파일에 {}곡 추가
+{}曲を追加しました
+
+Musica {} is available. Update it from Settings.
+Musica {} disponível. Atualize nas Definições.
+Musica {} disponible. Actualiza en Ajustes.
+Musica {} disponible. MAJ dans Réglages.
+Musica {} er ute. Oppdater i Innstillinger.
+Musica {} finns. Uppdatera i Inställningar.
+Musica {} beschikbaar. Werk bij in Instellingen.
+Musica {} disponibile. Aggiorna in Impostazioni.
+Є Musica {}. Оновіть у Налаштуваннях.
+Musica {} 可用，请在设置中更新。
+Musica {} 출시. 설정에서 업데이트.
+Musica {} があります。設定から更新。
+
+Musica is up to date
+Musica está atualizado
+Musica está actualizado
+Musica est à jour
+Musica er oppdatert
+Musica är uppdaterat
+Musica is actueel
+Musica è aggiornato
+Musica оновлений
+Musica 已是最新
+Musica은 최신입니다
+Musica は最新です
+
+Musica streaming engine is up to date ({})
+Motor de streaming atualizado ({})
+Motor de streaming actualizado ({})
+Moteur de streaming à jour ({})
+Strømmemotoren er oppdatert ({})
+Streamingmotorn är uppdaterad ({})
+Streaming-engine actueel ({})
+Motore streaming aggiornato ({})
+Рушій стримінгу оновлений ({})
+串流引擎已是最新（{}）
+스트리밍 엔진 최신({})
+配信エンジンは最新（{}）
+
+Signed in to Spotify as {}
+Sessão Spotify: {}
+Sesión de Spotify: {}
+Connecté à Spotify : {}
+Logget inn på Spotify som {}
+Inloggad på Spotify som {}
+Ingelogd bij Spotify als {}
+Accesso a Spotify: {}
+Вхід у Spotify: {}
+已登录 Spotify：{}
+Spotify 로그인: {}
+Spotify: {} でログイン
+
+Couldn't load your Spotify library: {}
+Falha na biblioteca Spotify: {}
+No se cargó Spotify: {}
+Bibliothèque Spotify indisponible : {}
+Kunne ikke laste Spotify: {}
+Kunde inte ladda Spotify: {}
+Spotify niet geladen: {}
+Libreria Spotify non caricata: {}
+Не вдалося завантажити Spotify: {}
+无法加载 Spotify 音乐库：{}
+Spotify 라이브러리 로드 실패: {}
+Spotify を読めません: {}
+
+Google account connected
+Conta Google ligada
+Cuenta Google conectada
+Compte Google connecté
+Google-konto tilkoblet
+Google-konto anslutet
+Google-account gekoppeld
+Account Google collegato
+Google під’єднано
+Google 账号已连接
+Google 계정 연결됨
+Google を接続しました
+
+Adding {} liked songs from this computer to your YouTube Music account
+A enviar {} gostos deste PC para o YouTube Music
+Subiendo {} me gusta a YouTube Music
+Envoi de {} likes vers YouTube Music
+Legger {} likte sanger til YouTube Music
+Lägger {} gillade i YouTube Music
+{} favorieten naar YouTube Music
+Invio {} preferiti a YouTube Music
+Додаю пісні ({}) в YouTube Music
+正在把本机 {} 首喜欢的歌曲添加到 YouTube Music
+이 PC의 좋아요 {}곡을 YouTube Music에 추가 중
+このPCのお気に入り{}曲を YouTube Music に追加中
+
+your browser
+o seu navegador
+tu navegador
+votre navigateur
+nettleseren din
+din webbläsare
+uw browser
+il tuo browser
+ваш браузер
+你的浏览器
+브라우저
+ブラウザ
+
+Your YouTube sign-in expired and {} couldn't renew it. In Settings → Accounts, pick the browser where you use YouTube Music and press Reconnect.
+A sessão expirou e {} não a renovou. Em Definições → Contas, escolha o navegador e prima Religar.
+La sesión caducó y {} no la renovó. En Ajustes → Cuentas, elige el navegador y pulsa Reconectar.
+Session expirée, {} n'a pas pu la renouveler. Réglages → Comptes : choisissez le navigateur, puis Reconnecter.
+Innloggingen utløp og {} kunne ikke fornye den. Innstillinger → Kontoer: velg nettleser og koble til igjen.
+Inloggningen gick ut och {} kunde inte förnya. Inställningar → Konton: välj webbläsare och återanslut.
+Sessie verlopen en {} kon niet vernieuwen. Instellingen → Accounts: kies browser en verbind opnieuw.
+Accesso scaduto e {} non l'ha rinnovato. Impostazioni → Account: scegli il browser e ricollega.
+Вхід застарів, {} не оновив. Налаштування → Акаунти: виберіть браузер і перепід’єднайте.
+登录已过期且 {} 无法续期。请在 设置 → 账号 中选择浏览器并点击重新连接。
+로그인이 만료되었고 {}에서 갱신 실패. 설정 → 계정에서 브라우저를 고르고 다시 연결하세요.
+ログインが期限切れで {} で更新できません。設定→アカウントでブラウザを選び再接続。
+
+Couldn't load your YouTube Music library: {}
+Falha na biblioteca YouTube Music: {}
+No se cargó YouTube Music: {}
+Bibliothèque YouTube Music indisponible : {}
+Kunne ikke laste YouTube Music: {}
+Kunde inte ladda YouTube Music: {}
+YouTube Music niet geladen: {}
+Libreria YouTube Music non caricata: {}
+Не вдалося завантажити YouTube Music: {}
+无法加载 YouTube Music 音乐库：{}
+YouTube Music 라이브러리 로드 실패: {}
+YouTube Music を読めません: {}
+
+Saved here. Sign in to YouTube Music again in Settings to sync it.
+Guardado aqui. Entre de novo nas Definições para sincronizar.
+Guardado aquí. Vuelve a iniciar sesión en Ajustes para sincronizar.
+Enregistré ici. Reconnectez-vous dans Réglages pour synchroniser.
+Lagret her. Logg inn igjen i Innstillinger for å synke.
+Sparat här. Logga in igen i Inställningar för att synka.
+Lokaal bewaard. Log opnieuw in via Instellingen om te synchroniseren.
+Salvato qui. Accedi di nuovo in Impostazioni per sincronizzare.
+Збережено тут. Увійдіть знову в Налаштуваннях для синхронізації.
+已保存在本地。请在设置中重新登录 YouTube Music 以同步。
+여기 저장됨. 설정에서 다시 로그인하면 동기화됩니다.
+ここに保存。設定で再ログインすると同期します。
+
+Saved here. It will be sent to YouTube Music later.
+Guardado aqui. Será enviado mais tarde.
+Guardado aquí. Se enviará más tarde.
+Enregistré ici, envoi plus tard.
+Lagret her. Sendes senere.
+Sparat här. Skickas senare.
+Lokaal bewaard, later verzonden.
+Salvato qui. Verrà inviato più tardi.
+Збережено тут. Надішлеться пізніше.
+已保存在本地，稍后同步到 YouTube Music。
+여기 저장됨. 나중에 전송됩니다.
+ここに保存。後で送信します。
+
+Nothing to play here
+Nada para tocar aqui
+Nada que reproducir
+Rien à lire ici
+Ingenting å spille her
+Inget att spela här
+Niets om af te spelen
+Niente da riprodurre
+Тут нічого грати
+此处没有可播放内容
+재생할 항목 없음
+再生できるものがありません
+
+Couldn't switch the video to {}p. Keeping the current quality.
+Não deu para mudar para {}p. Mantém-se a atual.
+No se pudo cambiar a {}p. Se mantiene la calidad.
+Impossible de passer en {}p. Qualité conservée.
+Kunne ikke bytte til {}p. Beholder kvaliteten.
+Kunde inte byta till {}p. Behåller kvaliteten.
+Overschakelen naar {}p mislukt. Kwaliteit blijft.
+Impossibile passare a {}p. Qualità invariata.
+Не вдалося на {}p. Якість не змінено.
+无法切换到 {}p，保持当前画质。
+{}p 전환 실패. 현재 화질 유지.
+{}p に切替できません。現状維持。
+
+Switching to audio…
+A mudar para áudio…
+Cambiando a audio…
+Passage à l'audio…
+Bytter til lyd…
+Byter till ljud…
+Overschakelen naar audio…
+Passo all'audio…
+Перехід на аудіо…
+正在切换到音频…
+오디오로 전환 중…
+音声に切替中…
+
+“{}” wasn't available from its source. Playing it from {}.
+“{}” indisponível na origem. A tocar de {}.
+“{}” no disponible en origen. Suena desde {}.
+« {} » indisponible. Lecture via {}.
+«{}» var utilgjengelig. Spilles fra {}.
+”{}” var inte tillgänglig. Spelas från {}.
+“{}” niet beschikbaar. Speelt via {}.
+“{}” non disponibile. Riproduco da {}.
+«{}» недоступна в джерелі. Граю з {}.
+“{}”原来源不可用，改从 {} 播放。
+“{}” 원본 사용 불가. {}에서 재생.
+「{}」は元で利用不可。{} から再生。
+
+“{}” wasn't available from its source. Playing it from YouTube Music.
+“{}” indisponível. A tocar do YouTube Music.
+“{}” no disponible. Suena desde YouTube Music.
+« {} » indisponible. Lecture via YouTube Music.
+«{}» var utilgjengelig. Spilles fra YouTube Music.
+”{}” var inte tillgänglig. Spelas från YouTube Music.
+“{}” niet beschikbaar. Speelt via YouTube Music.
+“{}” non disponibile. Riproduco da YouTube Music.
+«{}» недоступна. Граю з YouTube Music.
+“{}”原来源不可用，改用 YouTube Music 播放。
+“{}” 원본 사용 불가. YouTube Music에서 재생.
+「{}」は利用不可。YouTube Music から再生。
+
+couldn't find “{}” on YouTube Music
+“{}” não encontrada no YouTube Music
+no se encontró “{}” en YouTube Music
+« {} » introuvable sur YouTube Music
+fant ikke «{}» på YouTube Music
+hittade inte ”{}” på YouTube Music
+“{}” niet op YouTube Music
+“{}” non trovato su YouTube Music
+«{}» немає на YouTube Music
+在 YouTube Music 找不到“{}”
+YouTube Music에서 “{}” 없음
+YouTube Music に「{}」がありません
+
+“{}” wasn't available from its source. Playing it from SoundCloud.
+“{}” indisponível. A tocar do SoundCloud.
+“{}” no disponible. Suena desde SoundCloud.
+« {} » indisponible. Lecture via SoundCloud.
+«{}» var utilgjengelig. Spilles fra SoundCloud.
+”{}” var inte tillgänglig. Spelas från SoundCloud.
+“{}” niet beschikbaar. Speelt via SoundCloud.
+“{}” non disponibile. Riproduco da SoundCloud.
+«{}» недоступна. Граю з SoundCloud.
+“{}”原来源不可用，改从 SoundCloud 播放。
+“{}” 원본 사용 불가. SoundCloud에서 재생.
+「{}」は利用不可。SoundCloud から再生。
+
+Radio needs a streaming song
+A rádio precisa de uma música online
+La radio requiere una canción online
+La radio exige un titre en streaming
+Radio krever en strømmet sang
+Radio kräver en streamad låt
+Radio vraagt een streamingnummer
+La radio richiede un brano online
+Радіо потребує онлайн-пісню
+电台需要在线歌曲
+라디오는 스트리밍 곡이 필요
+ラジオは配信曲が必要です
+
+Starting radio from “{}”…
+A iniciar rádio de “{}”…
+Iniciando radio de “{}”…
+Radio à partir de « {} »…
+Starter radio fra «{}»…
+Startar radio från ”{}”…
+Radio starten van “{}”…
+Avvio radio da “{}”…
+Радіо за «{}»…
+正在从“{}”开启电台…
+“{}” 라디오 시작…
+「{}」のラジオを開始…
+
+couldn't load similar songs
+não foi possível carregar parecidas
+no se cargaron canciones similares
+titres similaires indisponibles
+kunne ikke laste lignende
+kunde inte ladda liknande
+soortgelijke niet geladen
+brani simili non caricati
+схожі не завантажились
+无法加载相似歌曲
+비슷한 곡 로드 실패
+似た曲を読めません
+
+This song is already on your computer
+Esta música já está no seu PC
+Esta canción ya está en tu equipo
+Ce titre est déjà sur votre PC
+Sangen ligger alt på PC-en
+Låten finns redan på datorn
+Dit nummer staat al op uw pc
+Questo brano è già sul PC
+Ця пісня вже на ПК
+此歌曲已在本机
+이미 PC에 있는 곡입니다
+この曲は既にPCにあります
+
+Already in your queue
+Já está na fila
+Ya está en la cola
+Déjà dans la file
+Allerede i køen
+Redan i kön
+Al in de wachtrij
+Già in coda
+Вже в черзі
+已在队列中
+이미 대기열에 있음
+キューに追加済み
+
+Added to queue
+Adicionada à fila
+Añadida a la cola
+Ajouté à la file
+Lagt i køen
+Tillagd i kön
+In wachtrij gezet
+Aggiunto in coda
+Додано в чергу
+已加入队列
+대기열에 추가됨
+キューに追加しました
+
+Playing next
+Toca a seguir
+Sonará a continuación
+Sera lu ensuite
+Spilles som neste
+Spelas härnäst
+Speelt hierna
+Suonerà dopo
+Грає наступною
+将在下一首播放
+다음에 재생됩니다
+次に再生します
+
+Added to Liked Songs
+Adicionada a Gostei
+Añadida a Tus me gusta
+Ajouté aux titres likés
+Lagt til i Likte sanger
+Tillagd i Gillade
+Aan Favorieten toegevoegd
+Aggiunto ai preferiti
+Додано до уподобаних
+已添加到喜欢
+좋아요 추가됨
+お気に入りに追加しました
+
+Removed from Liked Songs
+Removida de Gostei
+Quitada de Tus me gusta
+Retiré des titres likés
+Fjernet fra Likte sanger
+Borttagen från Gillade
+Uit Favorieten gehaald
+Rimosso dai preferiti
+Прибрано з уподобаних
+已从喜欢中移除
+좋아요 취소됨
+お気に入りから削除しました
+
+Shown again in {}
+Novamente visível em {}
+Visible otra vez en {}
+De nouveau visible dans {}
+Vises igjen i {}
+Visas igen i {}
+Weer zichtbaar in {}
+Di nuovo visibile in {}
+Знову видно в {}
+已在 {} 中重新显示
+{}에 다시 표시됨
+{} に再表示
+
+Unfollowed
+Deixou de seguir
+Dejaste de seguir
+Plus suivi
+Følger ikke lenger
+Följer inte längre
+Ontvolgd
+Non segui più
+Більше не стежите
+已取消关注
+팔로우 취소됨
+フォロー解除しました
+
+Added to Library
+Adicionado à biblioteca
+Añadido a biblioteca
+Ajouté à la bibliothèque
+Lagt til i biblioteket
+Tillagd i biblioteket
+Aan bibliotheek toegevoegd
+Aggiunto alla libreria
+Додано в бібліотеку
+已添加到音乐库
+라이브러리에 추가됨
+ライブラリに追加しました
+
+Removed from Library
+Removido da biblioteca
+Quitado de biblioteca
+Retiré de la bibliothèque
+Fjernet fra biblioteket
+Borttagen ur biblioteket
+Uit bibliotheek gehaald
+Rimosso dalla libreria
+Прибрано з бібліотеки
+已从音乐库移除
+라이브러리에서 삭제됨
+ライブラリから削除しました
+
+No album for this song
+Esta música não tem álbum
+Esta canción no tiene álbum
+Aucun album pour ce titre
+Sangen har ikke album
+Låten saknar album
+Geen album bij dit nummer
+Nessun album per il brano
+Немає альбому
+此歌曲没有专辑
+앨범 정보 없음
+アルバムがありません
+
+{} can be played again
+{} volta a poder tocar
+{} puede sonar de nuevo
+{} peut de nouveau être lu
+{} kan spilles igjen
+{} kan spelas igen
+{} mag weer spelen
+{} può suonare di nuovo
+{} знову гратиме
+{} 可再次播放
+{} 다시 재생 가능
+{} を再び再生できます
+
+You won't hear {}
+Não voltará a ouvir {}
+No volverás a oír a {}
+Vous n'entendrez plus {}
+Du hører ikke {} mer
+Du hör inte {} mer
+U hoort {} niet meer
+Non sentirai più {}
+Ви не почуєте {}
+将不再播放 {}
+{} 곡은 재생 안 됨
+{} は再生しません
+
+Downloading {} tracks…
+A transferir {} músicas…
+Descargando {} canciones…
+Téléchargement de {} titres…
+Laster ned {} spor…
+Laddar ner {} spår…
+{} nummers downloaden…
+Scarico {} brani…
+Завантажую пісні: {}…
+正在下载 {} 首…
+{}곡 다운로드 중…
+{}曲をダウンロード中…
+
+Removed “{}”
+“{}” removida
+“{}” quitada
+« {} » retiré
+«{}» fjernet
+”{}” borttagen
+“{}” verwijderd
+“{}” rimosso
+«{}» прибрано
+已移除“{}”
+“{}” 삭제됨
+「{}」を削除しました
+
+Playlist created
+Playlist criada
+Lista creada
+Playlist créée
+Spilleliste laget
+Spellista skapad
+Playlist gemaakt
+Playlist creata
+Плейлист створено
+歌单已创建
+재생목록 생성됨
+プレイリストを作成しました
+
+Added to {}
+Adicionada a {}
+Añadida a {}
+Ajouté à {}
+Lagt til i {}
+Tillagd i {}
+Toegevoegd aan {}
+Aggiunto a {}
+Додано до {}
+已添加到 {}
+{}에 추가됨
+{} に追加しました
+
+Already in {}
+Já está em {}
+Ya está en {}
+Déjà dans {}
+Finnes alt i {}
+Finns redan i {}
+Staat al in {}
+Già in {}
+Вже в {}
+已在 {} 中
+이미 {}에 있음
+{} に追加済み
+
+Alternative stream set to YouTube
+Fonte alternativa: YouTube
+Fuente alternativa: YouTube
+Source alternative : YouTube
+Alternativ kilde: YouTube
+Alternativ källa: YouTube
+Andere bron: YouTube
+Fonte alternativa: YouTube
+Джерело: YouTube
+替代音源设为 YouTube
+대체 음원: YouTube
+別の音源: YouTube
+
+Alternative stream set to local file
+Fonte alternativa: ficheiro
+Fuente alternativa: archivo
+Source alternative : fichier
+Alternativ kilde: fil
+Alternativ källa: fil
+Andere bron: bestand
+Fonte alternativa: file
+Джерело: файл
+替代音源设为本地文件
+대체 음원: 로컬 파일
+別の音源: ローカル
+
+Alternative stream cleared
+Fonte alternativa removida
+Fuente alternativa quitada
+Source alternative effacée
+Alternativ kilde fjernet
+Alternativ källa borttagen
+Andere bron gewist
+Fonte alternativa rimossa
+Джерело скинуто
+已清除替代音源
+대체 음원 해제됨
+別の音源を解除しました
+
+Disconnected from the server
+Desligado do servidor
+Desconectado del servidor
+Déconnecté du serveur
+Koblet fra serveren
+Frånkopplad från servern
+Verbinding verbroken
+Scollegato dal server
+Від’єднано від сервера
+已与服务器断开
+서버 연결 해제됨
+サーバーから切断しました
+
+That folder doesn't exist
+Essa pasta não existe
+Esa carpeta no existe
+Ce dossier n'existe pas
+Mappen finnes ikke
+Mappen finns inte
+Die map bestaat niet
+La cartella non esiste
+Такої теки немає
+该文件夹不存在
+폴더가 없습니다
+フォルダがありません
+
+Removed from library
+Removido da biblioteca
+Quitado de biblioteca
+Retiré de la bibliothèque
+Fjernet fra biblioteket
+Borttagen ur biblioteket
+Uit bibliotheek gehaald
+Rimosso dalla libreria
+Прибрано з бібліотеки
+已从音乐库移除
+라이브러리에서 삭제됨
+ライブラリから削除しました
+
+Couldn't use that picture ({})
+Não deu para usar a imagem ({})
+No se pudo usar la imagen ({})
+Image inutilisable ({})
+Kunne ikke bruke bildet ({})
+Kunde inte använda bilden ({})
+Afbeelding niet bruikbaar ({})
+Immagine non utilizzabile ({})
+Не вдалося взяти фото ({})
+无法使用该图片（{}）
+그림을 사용할 수 없음 ({})
+画像を使えません（{}）
+
+Playlist updated
+Playlist atualizada
+Lista actualizada
+Playlist mise à jour
+Spilleliste oppdatert
+Spellista uppdaterad
+Playlist bijgewerkt
+Playlist aggiornata
+Плейлист оновлено
+歌单已更新
+재생목록 업데이트됨
+プレイリストを更新しました
+
+Cache cleared
+Cache limpa
+Caché vaciada
+Cache vidé
+Buffer tømt
+Cache rensad
+Cache gewist
+Cache svuotata
+Кеш очищено
+缓存已清除
+캐시 삭제됨
+キャッシュを消去しました
+
+Loading “{}”…
+A carregar “{}”…
+Cargando “{}”…
+Chargement de « {} »…
+Laster «{}»…
+Laddar ”{}”…
+“{}” laden…
+Carico “{}”…
+Завантаження «{}»…
+正在加载“{}”…
+“{}” 로딩 중…
+「{}」を読込中…

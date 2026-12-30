@@ -1,0 +1,376 @@
+{} songs
+{} músicas
+{} canciones
+{} titres
+{} sanger
+{} låtar
+{} nummers
+{} brani
+Пісень: {}
+{} 首
+{}곡
+{}曲
+
+{} • {} songs
+{} • {} músicas
+{} • {} canciones
+{} • {} titres
+{} • {} sanger
+{} • {} låtar
+{} • {} nummers
+{} • {} brani
+{} • пісень: {}
+{} • {} 首
+{} • {}곡
+{} • {}曲
+
+{} songs, {}
+{} músicas, {}
+{} canciones, {}
+{} titres, {}
+{} sanger, {}
+{} låtar, {}
+{} nummers, {}
+{} brani, {}
+Пісень: {}, {}
+{} 首，{}
+{}곡, {}
+{}曲、{}
+
+{}{} songs, {}
+{}{} músicas, {}
+{}{} canciones, {}
+{}{} titres, {}
+{}{} sanger, {}
+{}{} låtar, {}
+{}{} nummers, {}
+{}{} brani, {}
+{}пісень: {}, {}
+{}{} 首，{}
+{}{}곡, {}
+{}{}曲、{}
+
+{} downloaded
+{} transferidas
+{} descargadas
+{} téléchargés
+{} nedlastet
+{} nedladdade
+{} gedownload
+{} scaricati
+Завантажено: {}
+已下载 {} 首
+{}곡 다운로드됨
+{}曲ダウンロード済
+
+{} plays
+{} vezes
+{} veces
+{} écoutes
+{} avspillinger
+{} spelningar
+{} plays
+{} ascolti
+{} разів
+{} 次
+{}회
+{}回
+
+— {} plays
+— {} vezes
+— {} veces
+— {} écoutes
+— {} avspillinger
+— {} spelningar
+— {} plays
+— {} ascolti
+— {} разів
+— {} 次
+— {}회
+— {}回
+
+Now Playing
+A tocar
+Reproduciendo
+Lecture en cours
+Spilles nå
+Spelas nu
+Nu speelt
+In riproduzione
+Зараз грає
+正在播放
+지금 재생 중
+再生中
+
+PLAYING FROM  {}
+A TOCAR DE  {}
+SONANDO DESDE  {}
+LECTURE DE  {}
+SPILLES FRA  {}
+SPELAS FRÅN  {}
+SPEELT UIT  {}
+IN ASCOLTO DA  {}
+ГРАЄ З  {}
+播放来源  {}
+재생 위치  {}
+再生元  {}
+
+0 to 12 seconds
+0 a 12 segundos
+De 0 a 12 segundos
+0 à 12 secondes
+0 til 12 sekunder
+0 till 12 sekunder
+0 tot 12 seconden
+Da 0 a 12 secondi
+Від 0 до 12 секунд
+0 到 12 秒
+0~12초
+0～12秒
+
+DJ mode
+Modo DJ
+Modo DJ
+Mode DJ
+DJ-modus
+DJ-läge
+DJ-modus
+Modalità DJ
+Режим DJ
+DJ 模式
+DJ 모드
+DJモード
+
+{} playlist
+Playlist {}
+Lista {}
+Playlist {}
+{}-spilleliste
+{}-spellista
+{}-playlist
+Playlist {}
+Плейлист {}
+{} 歌单
+{} 재생목록
+{} プレイリスト
+
+{} (default)
+{} (padrão)
+{} (predet.)
+{} (par défaut)
+{} (standard)
+{} (standard)
+{} (standaard)
+{} (predefinito)
+{} (типовий)
+{}（默认）
+{} (기본)
+{}（既定）
+
+English
+Inglês
+Inglés
+Anglais
+Engelsk
+Engelska
+Engels
+Inglese
+Англійська
+英语
+영어
+英語
+
+Spanish
+Espanhol
+Español
+Espagnol
+Spansk
+Spanska
+Spaans
+Spagnolo
+Іспанська
+西班牙语
+스페인어
+スペイン語
+
+Portuguese
+Português
+Portugués
+Portugais
+Portugisisk
+Portugisiska
+Portugees
+Portoghese
+Португальська
+葡萄牙语
+포르투갈어
+ポルトガル語
+
+French
+Francês
+Francés
+Français
+Fransk
+Franska
+Frans
+Francese
+Французька
+法语
+프랑스어
+フランス語
+
+German
+Alemão
+Alemán
+Allemand
+Tysk
+Tyska
+Duits
+Tedesco
+Німецька
+德语
+독일어
+ドイツ語
+
+Italian
+Italiano
+Italiano
+Italien
+Italiensk
+Italienska
+Italiaans
+Italiano
+Італійська
+意大利语
+이탈리아어
+イタリア語
+
+Dutch
+Neerlandês
+Neerlandés
+Néerlandais
+Nederlandsk
+Nederländska
+Nederlands
+Olandese
+Нідерландська
+荷兰语
+네덜란드어
+オランダ語
+
+Polish
+Polaco
+Polaco
+Polonais
+Polsk
+Polska
+Pools
+Polacco
+Польська
+波兰语
+폴란드어
+ポーランド語
+
+Turkish
+Turco
+Turco
+Turc
+Tyrkisk
+Turkiska
+Turks
+Turco
+Турецька
+土耳其语
+튀르키예어
+トルコ語
+
+Russian
+Russo
+Ruso
+Russe
+Russisk
+Ryska
+Russisch
+Russo
+Російська
+俄语
+러시아어
+ロシア語
+
+Ukrainian
+Ucraniano
+Ucraniano
+Ukrainien
+Ukrainsk
+Ukrainska
+Oekraïens
+Ucraino
+Українська
+乌克兰语
+우크라이나어
+ウクライナ語
+
+Arabic
+Árabe
+Árabe
+Arabe
+Arabisk
+Arabiska
+Arabisch
+Arabo
+Арабська
+阿拉伯语
+아랍어
+アラビア語
+
+Hindi
+Hindi
+Hindi
+Hindi
+Hindi
+Hindi
+Hindi
+Hindi
+Гінді
+印地语
+힌디어
+ヒンディー語
+
+Japanese
+Japonês
+Japonés
+Japonais
+Japansk
+Japanska
+Japans
+Giapponese
+Японська
+日语
+일본어
+日本語
+
+Korean
+Coreano
+Coreano
+Coréen
+Koreansk
+Koreanska
+Koreaans
+Coreano
+Корейська
+韩语
+한국어
+韓国語
+
+Chinese
+Chinês
+Chino
+Chinois
+Kinesisk
+Kinesiska
+Chinees
+Cinese
+Китайська
+中文
+중국어
+中国語

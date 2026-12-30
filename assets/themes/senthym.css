@@ -1,0 +1,831 @@
+/*
+ * @name Arcade
+ * @author Senthym
+ * @about Neon frames on a dark cabinet.
+ */
+
+:root {
+  --bg-top: #08030f;
+  --panel: #12081f;
+  --panel-border: #ff3fa4;
+  --raised: #1f1033;
+  --hover: #2f1a4b;
+  --popup: #1f1033;
+  --text: #f7efff;
+  --muted: #bda8dc;
+  --accent: #35e6ff;
+  --play-bg: #ff5db4;
+  --play-color: #08030f;
+
+  --panel-radius: 6px;
+  --card-radius: 4px;
+  --button-radius: 6px;
+  --cover-radius: 4px;
+  --gap: 8px;
+  --row-height: 46px;
+  --cover-size: 160px;
+
+  --title-case: upper;
+  --page-tint: 35%;
+}
+
+/* ---- */
+/*
+ * @name Aurora
+ * @author Senthym
+ * @about Northern lights behind clear glass.
+ */
+
+:root {
+  --bg-top: #0f3d4a;
+  --panel: #0d1f2b;
+  --raised: #15303f;
+  --hover: #1f4354;
+  --popup: #15303f;
+  --text: #effffb;
+  --muted: #a9cfce;
+  --accent: #5cf2c0;
+
+  --panel-radius: 30px;
+  --card-radius: 18px;
+  --button-radius: 20px;
+  --cover-radius: 16px;
+  --gap: 14px;
+  --row-height: 52px;
+  --cover-size: 176px;
+}
+
+/* ---- */
+/*
+ * @name Blueprint
+ * @author Senthym
+ * @about White lines on drafting paper.
+ */
+
+:root {
+  --bg-top: #0a2242;
+  --panel: #0d2b52;
+  --panel-border: #5f93cc;
+  --raised: #143866;
+  --hover: #1c487f;
+  --popup: #143866;
+  --text: #f2f8ff;
+  --muted: #a9c6e6;
+  --accent: #ffd166;
+
+  --panel-radius: 0px;
+  --card-radius: 2px;
+  --button-radius: 2px;
+  --cover-radius: 0px;
+  --gap: 10px;
+  --row-height: 46px;
+  --cover-size: 164px;
+
+  --player: top;
+  --lists: lines;
+  --title-case: upper;
+  --page-tint: 0%;
+}
+
+/* ---- */
+/*
+ * @name Bubblegum
+ * @author Senthym
+ * @about Pink, round and roomy.
+ */
+
+:root {
+  --bg-top: #8c3a72;
+  --panel: #35183f;
+  --raised: #4a2355;
+  --hover: #61306d;
+  --popup: #4a2355;
+  --text: #fff4fb;
+  --muted: #e6bfdc;
+  --accent: #ff9ad1;
+
+  --panel-radius: 40px;
+  --card-radius: 26px;
+  --button-radius: 20px;
+  --cover-radius: 28px;
+  --gap: 20px;
+  --row-height: 56px;
+  --cover-size: 188px;
+
+  --title-case: lower;
+}
+
+/* ---- */
+/*
+ * @name Chameleon
+ * @author Senthym
+ * @about Every panel takes on the color of the cover.
+ */
+
+:root {
+  --bg-top: #101418;
+  --panel: #1a2128;
+  --raised: #27313b;
+  --hover: #34414e;
+  --popup: #27313b;
+  --text: #f1f5f9;
+  --muted: #b4c0cc;
+  --accent: #8fc7ff;
+
+  --panel-radius: 20px;
+  --card-radius: 14px;
+  --cover-radius: 24px;
+  --gap: 12px;
+  --page-tint: 0%;
+}
+
+/* ---- */
+/*
+ * @name Compact
+ * @author Senthym
+ * @about Small rows and covers for big libraries.
+ */
+
+:root {
+  --bg-top: #0b0d10;
+  --panel: #13161b;
+  --raised: #1c2027;
+  --hover: #282e37;
+  --popup: #1c2027;
+  --text: #eef1f5;
+  --muted: #9fa8b5;
+  --accent: #8ab4ff;
+
+  --panel-radius: 4px;
+  --card-radius: 4px;
+  --button-radius: 6px;
+  --cover-radius: 3px;
+  --gap: 4px;
+  --row-height: 38px;
+  --cover-size: 120px;
+
+  --lists: stripes;
+  --page-tint: 0%;
+}
+
+/* ---- */
+/*
+ * @name Daylight
+ * @author Senthym
+ * @about A sky that follows the clock, from sunrise to night.
+ */
+
+:root {
+  --bg-top: #1b2f5c;
+  --panel: #232d4d;
+  --raised: #303b5e;
+  --hover: #3d496f;
+  --text: #f6f4ff;
+  --muted: #c3c8e0;
+  --accent: #ffc27a;
+
+  --panel-radius: 24px;
+  --cover-radius: 14px;
+}
+
+/* ---- */
+/*
+ * @name Dusk
+ * @author Senthym
+ * @about A warm evening sky.
+ */
+
+:root {
+  --bg-top: #6b3550;
+  --panel: #241a33;
+  --raised: #352645;
+  --hover: #483457;
+  --popup: #352645;
+  --text: #fff3ea;
+  --muted: #dcbfc4;
+  --accent: #ffb27a;
+
+  --panel-radius: 18px;
+  --card-radius: 12px;
+  --button-radius: 12px;
+  --cover-radius: 8px;
+  --gap: 10px;
+  --row-height: 48px;
+  --cover-size: 168px;
+}
+
+/* ---- */
+/*
+ * @name Dynamic
+ * @author Senthym
+ * @about The cover of the song behind the app, and its color on the buttons.
+ */
+
+:root {
+  --bg-top: #0a0a0a;
+  --panel: #121212;
+  --raised: #242424;
+  --hover: #333333;
+  --popup: #242424;
+  --text: #ffffff;
+  --muted: #c2c2c2;
+  --accent: #1ed760;
+
+  --panel-radius: 12px;
+  --gap: 10px;
+  --page-tint: 0%;
+}
+
+/* ---- */
+/*
+ * @name Spectrum
+ * @author Senthym
+ * @about Black panels in a light that runs through the rainbow once per song.
+ */
+
+:root {
+  --bg-top: #000000;
+  --panel: #08080a;
+  --panel-border: #3a3a44;
+  --raised: #16161a;
+  --hover: #24242a;
+  --popup: #16161a;
+  --text: #ffffff;
+  --muted: #b0b0ba;
+  --accent: #ff7a7a;
+
+  --panel-radius: 14px;
+  --button-radius: 10px;
+  --gap: 10px;
+  --library: right;
+  --title-case: upper;
+  --page-tint: 0%;
+}
+
+/* ---- */
+/*
+ * @name Terminal
+ * @author Senthym
+ * @about Green on black, with square corners and one letter width.
+ */
+
+:root {
+  --bg-top: #000000;
+  --panel: #050805;
+  --panel-border: #1f5c2e;
+  --raised: #0d160e;
+  --hover: #16281a;
+  --popup: #0d160e;
+  --text: #c8ffd2;
+  --muted: #7fbf8c;
+  --accent: #39ff6a;
+
+  --panel-radius: 0px;
+  --card-radius: 0px;
+  --button-radius: 0px;
+  --cover-radius: 0px;
+  --gap: 8px;
+  --row-height: 38px;
+  --cover-size: 140px;
+
+  --player: top;
+  --lists: lines;
+  --title-case: lower;
+  --page-tint: 0%;
+}
+
+/* ---- */
+/*
+ * @name Vinyl
+ * @author Senthym
+ * @about Wood, paper sleeves and big covers.
+ */
+
+:root {
+  --bg-top: #1a100b;
+  --panel: #271a13;
+  --raised: #36261c;
+  --hover: #483427;
+  --popup: #36261c;
+  --text: #fbeedd;
+  --muted: #cfb59c;
+  --accent: #f0a350;
+
+  --panel-radius: 16px;
+  --card-radius: 14px;
+  --button-radius: 18px;
+  --cover-radius: 40px;
+  --gap: 12px;
+  --row-height: 56px;
+  --cover-size: 210px;
+
+  --page-tint: 45%;
+}
+
+/* ---- */
+/*
+ * @name Senthym Glass
+ * @author Senthym
+ * @about Floating glass over a glow from the cover.
+ */
+
+:root {
+  --bg: #0b1020;
+  --panel: #1d2033;
+  --card: #262a40;
+  --raised: #2f3248;
+  --hover: #3b3e58;
+  --popup: #242739;
+  --text: #f5f4fb;
+  --muted: #b3b1c6;
+  --accent: #c6adff;
+  --play-bg: #e9e0ff;
+  --play-color: #171031;
+  --panel-radius: 28px;
+  --card-radius: 14px;
+  --button-radius: 18px;
+  --cover-radius: 10px;
+  --gap: 14px;
+  --row-height: 58px;
+  --cover-size: 208px;
+  --page-tint: 0%;
+  --glass: on;
+  --glow: #5b3550;
+  --player: floating;
+  --nav: sidebar;
+}
+
+/* ---- */
+/*
+ * @name Aurora Glass
+ * @author Senthym
+ * @about Northern lights behind the panels
+ */
+
+:root {
+  --bg: #05131a;
+  --panel: #10242b;
+  --text: #effffb;
+  --muted: #9fc4c2;
+  --accent: #5cf2c0;
+  --play-bg: #c4ffe9;
+  --play-color: #04231a;
+  --panel-radius: 30px;
+  --card-radius: 16px;
+  --button-radius: 20px;
+  --cover-radius: 12px;
+  --gap: 14px;
+  --cover-size: 208px;
+  --player: floating;
+  --nav: sidebar;
+  --glass: on;
+  --glow: #127a63;
+  --page-tint: 0%;
+}
+
+/* ---- */
+/*
+ * @name Sunset Glass
+ * @author Senthym
+ * @about Peach and magenta evening sky
+ */
+
+:root {
+  --bg: #1c0c1f;
+  --panel: #2e1832;
+  --text: #fff3ec;
+  --muted: #d6b4bd;
+  --accent: #ff9d76;
+  --play-bg: #ffd9c4;
+  --play-color: #3a120a;
+  --panel-radius: 26px;
+  --card-radius: 18px;
+  --button-radius: 22px;
+  --cover-radius: 14px;
+  --gap: 14px;
+  --cover-size: 200px;
+  --player: floating;
+  --nav: sidebar;
+  --glass: on;
+  --glow: #b4466a;
+  --page-tint: 0%;
+}
+
+/* ---- */
+/*
+ * @name Ocean Glass
+ * @author Senthym
+ * @about Deep water and clear cyan
+ */
+
+:root {
+  --bg: #03101f;
+  --panel: #0c2036;
+  --text: #eef7ff;
+  --muted: #9db8d4;
+  --accent: #45d4ff;
+  --play-bg: #c9f1ff;
+  --play-color: #062236;
+  --panel-radius: 34px;
+  --card-radius: 20px;
+  --button-radius: 24px;
+  --cover-radius: 18px;
+  --gap: 16px;
+  --cover-size: 216px;
+  --player: floating;
+  --nav: sidebar;
+  --glass: on;
+  --glow: #0d5f96;
+  --page-tint: 0%;
+}
+
+/* ---- */
+/*
+ * @name Sakura Glass
+ * @author Senthym
+ * @about A light theme in blossom pink
+ */
+
+:root {
+  --bg: #fff3f6;
+  --panel: #ffffff;
+  --text: #3b1d2a;
+  --muted: #80566a;
+  --accent: #d63d74;
+  --play-bg: #d63d74;
+  --play-color: #ffffff;
+  --panel-radius: 28px;
+  --card-radius: 18px;
+  --button-radius: 24px;
+  --cover-radius: 16px;
+  --gap: 14px;
+  --cover-size: 204px;
+  --player: floating;
+  --nav: sidebar;
+  --glass: on;
+  --glow: #ffb3cd;
+  --page-tint: 0%;
+}
+
+/* ---- */
+/*
+ * @name Frost Glass
+ * @author Senthym
+ * @about Bright, cool and quiet
+ */
+
+:root {
+  --bg: #eef3fb;
+  --panel: #ffffff;
+  --text: #121a2b;
+  --muted: #4d5a75;
+  --accent: #2f62e8;
+  --play-bg: #121a2b;
+  --play-color: #ffffff;
+  --panel-radius: 22px;
+  --card-radius: 12px;
+  --button-radius: 18px;
+  --cover-radius: 10px;
+  --gap: 12px;
+  --cover-size: 196px;
+  --player: floating;
+  --nav: sidebar;
+  --glass: on;
+  --glow: #a9c4ff;
+  --page-tint: 0%;
+}
+
+/* ---- */
+/*
+ * @name Emerald Noir
+ * @author Senthym
+ * @about Black glass with an emerald glow
+ */
+
+:root {
+  --bg: #020806;
+  --panel: #0c1712;
+  --text: #f0fff6;
+  --muted: #97b5a5;
+  --accent: #2fe38a;
+  --play-bg: #2fe38a;
+  --play-color: #032012;
+  --panel-radius: 18px;
+  --card-radius: 10px;
+  --button-radius: 10px;
+  --cover-radius: 8px;
+  --gap: 10px;
+  --cover-size: 188px;
+  --player: floating;
+  --nav: sidebar;
+  --glass: on;
+  --glow: #0b5c38;
+  --page-tint: 0%;
+}
+
+/* ---- */
+/*
+ * @name Ember
+ * @author Senthym
+ * @about Charcoal and firelight
+ */
+
+:root {
+  --bg: #0e0907;
+  --panel: #1e1512;
+  --text: #fff4ea;
+  --muted: #c4ab9b;
+  --accent: #ff7a2f;
+  --play-bg: #ff7a2f;
+  --play-color: #220b00;
+  --panel-radius: 14px;
+  --card-radius: 8px;
+  --button-radius: 8px;
+  --cover-radius: 6px;
+  --gap: 10px;
+  --cover-size: 184px;
+  --player: bottom;
+  --nav: sidebar;
+  --glass: on;
+  --glow: #8a2c0c;
+  --page-tint: 0%;
+}
+
+/* ---- */
+/*
+ * @name Royal Velvet
+ * @author Senthym
+ * @about Plum panels with gold
+ */
+
+:root {
+  --bg: #130a24;
+  --panel: #231341;
+  --text: #fbf5ff;
+  --muted: #bfaad8;
+  --accent: #ffce5c;
+  --play-bg: #ffce5c;
+  --play-color: #2a1a00;
+  --panel-radius: 32px;
+  --card-radius: 22px;
+  --button-radius: 26px;
+  --cover-radius: 22px;
+  --gap: 18px;
+  --cover-size: 212px;
+  --player: floating;
+  --nav: sidebar;
+  --glass: on;
+  --glow: #5b2a9a;
+  --page-tint: 0%;
+}
+
+/* ---- */
+/*
+ * @name Vapor
+ * @author Senthym
+ * @about Pink and blue neon, on the right
+ */
+
+:root {
+  --bg: #120b2e;
+  --panel: #1f1648;
+  --text: #fdf0ff;
+  --muted: #b9a8e0;
+  --accent: #ff6ad5;
+  --play-bg: #62f4ff;
+  --play-color: #10083a;
+  --panel-radius: 20px;
+  --card-radius: 4px;
+  --button-radius: 4px;
+  --cover-radius: 4px;
+  --gap: 12px;
+  --cover-size: 196px;
+  --player: floating;
+  --nav: sidebar;
+  --glass: on;
+  --glow: #6a2fc0;
+  --page-tint: 0%;
+  --library: right;
+  --title-case: upper;
+}
+
+/* ---- */
+/*
+ * @name Paper
+ * @author Senthym
+ * @about Warm paper, ink and thin rules
+ */
+
+:root {
+  --bg: #ece5d8;
+  --panel: #f8f4ea;
+  --text: #211d17;
+  --muted: #655c4d;
+  --accent: #a3391f;
+  --play-bg: #211d17;
+  --play-color: #f8f4ea;
+  --panel-radius: 4px;
+  --card-radius: 2px;
+  --button-radius: 2px;
+  --cover-radius: 2px;
+  --gap: 8px;
+  --cover-size: 180px;
+  --player: bottom;
+  --nav: top;
+  --page-tint: 25%;
+  --lists: lines;
+  --panel-border: #c9bda5;
+}
+
+/* ---- */
+/*
+ * @name Terminal Glow
+ * @author Senthym
+ * @about Square, green and lowercase
+ */
+
+:root {
+  --bg: #000000;
+  --panel: #06100a;
+  --text: #c9ffd6;
+  --muted: #79b88a;
+  --accent: #3dff72;
+  --play-bg: #3dff72;
+  --play-color: #001c08;
+  --panel-radius: 0px;
+  --card-radius: 0px;
+  --button-radius: 0px;
+  --cover-radius: 0px;
+  --gap: 8px;
+  --cover-size: 168px;
+  --player: top;
+  --nav: top;
+  --page-tint: 25%;
+  --lists: lines;
+  --title-case: lower;
+  --panel-border: #1d5a2e;
+}
+
+/* ---- */
+/*
+ * @name Brutal
+ * @author Senthym
+ * @about Hard edges, loud yellow
+ */
+
+:root {
+  --bg: #f4f000;
+  --panel: #ffffff;
+  --text: #000000;
+  --muted: #2b2b2b;
+  --accent: #000000;
+  --play-bg: #000000;
+  --play-color: #f4f000;
+  --panel-radius: 0px;
+  --card-radius: 0px;
+  --button-radius: 0px;
+  --cover-radius: 0px;
+  --gap: 12px;
+  --cover-size: 200px;
+  --player: bottom;
+  --nav: sidebar;
+  --page-tint: 25%;
+  --panel-border: #000000;
+  --title-case: upper;
+  --lists: lines;
+}
+
+/* ---- */
+/*
+ * @name Candy Pop
+ * @author Senthym
+ * @about Round, soft and playful
+ */
+
+:root {
+  --bg: #ffd9ec;
+  --panel: #fff8fc;
+  --text: #3a1650;
+  --muted: #765a8c;
+  --accent: #8a2be2;
+  --play-bg: #ff4f9a;
+  --play-color: #ffffff;
+  --panel-radius: 40px;
+  --card-radius: 26px;
+  --button-radius: 30px;
+  --cover-radius: 30px;
+  --gap: 20px;
+  --cover-size: 212px;
+  --player: floating;
+  --nav: sidebar;
+  --page-tint: 25%;
+  --row-height: 64px;
+}
+
+/* ---- */
+/*
+ * @name Midnight Vinyl
+ * @author Senthym
+ * @about Walnut, cream and round sleeves
+ */
+
+:root {
+  --bg: #140d09;
+  --panel: #241811;
+  --text: #fbeedd;
+  --muted: #c5ab90;
+  --accent: #e9a14e;
+  --play-bg: #fbeedd;
+  --play-color: #241811;
+  --panel-radius: 18px;
+  --card-radius: 14px;
+  --button-radius: 20px;
+  --cover-radius: 40px;
+  --gap: 14px;
+  --cover-size: 224px;
+  --player: bottom;
+  --nav: top;
+  --page-tint: 25%;
+}
+
+/* ---- */
+/*
+ * @name Mono Studio
+ * @author Senthym
+ * @about Black, white and nothing else
+ */
+
+:root {
+  --bg: #000000;
+  --panel: #0d0d0d;
+  --text: #ffffff;
+  --muted: #a6a6a6;
+  --accent: #ffffff;
+  --play-bg: #ffffff;
+  --play-color: #000000;
+  --panel-radius: 10px;
+  --card-radius: 6px;
+  --button-radius: 6px;
+  --cover-radius: 4px;
+  --gap: 8px;
+  --cover-size: 180px;
+  --player: floating;
+  --nav: top;
+  --page-tint: 25%;
+  --lists: stripes;
+}
+
+/* ---- */
+/*
+ * @name Compact Slate
+ * @author Senthym
+ * @about Small and dense for big libraries
+ */
+
+:root {
+  --bg: #0b0e13;
+  --panel: #141922;
+  --text: #e9eef7;
+  --muted: #93a0b5;
+  --accent: #7aa8ff;
+  --play-bg: #7aa8ff;
+  --play-color: #07122b;
+  --panel-radius: 6px;
+  --card-radius: 4px;
+  --button-radius: 6px;
+  --cover-radius: 3px;
+  --gap: 6px;
+  --cover-size: 140px;
+  --player: bottom;
+  --nav: top;
+  --page-tint: 25%;
+  --row-height: 46px;
+  --lists: stripes;
+}
+
+/* ---- */
+/*
+ * @name Musica
+ * @author Musica
+ * @about Coral, orchid and midnight plum.
+ */
+:root {
+  --bg-top: #0c0911;
+  --panel: #18131e;
+  --raised: #292031;
+  --hover: #382a41;
+  --popup: #241c2c;
+  --text: #fff7fa;
+  --muted: #bfadca;
+  --accent: #ff8969;
+  --play-bg: #ff8969;
+  --play-color: #240e20;
+  --panel-radius: 16px;
+  --card-radius: 12px;
+  --button-radius: 18px;
+  --cover-radius: 8px;
+  --gap: 10px;
+  --row-height: 58px;
+  --cover-size: 154px;
+  --page-tint: 20%;
+}

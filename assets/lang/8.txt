@@ -1,0 +1,597 @@
+Arrange
+Organizar
+Organizar
+Disposer
+Ordne
+Ordna
+Schikken
+Disponi
+Розташування
+排列
+배치
+並べ替え
+
+Rearrange Musica
+Reorganizar o Musica
+Reorganizar Musica
+Réorganiser Musica
+Ommøbler Musica
+Möblera om Musica
+Musica herschikken
+Riorganizza Musica
+Змінити Musica
+重新排列 Musica
+Musica 재배치
+Musica を並べ替え
+
+Drag ≡ or use the arrows. Untick to hide. Drag a panel's edge to resize it.
+Arraste ≡ ou use as setas. Desmarque para ocultar. Arraste a borda para redimensionar.
+Arrastra ≡ o usa las flechas. Desmarca para ocultar. Arrastra el borde para ajustar.
+Glissez ≡ ou utilisez les flèches. Décochez pour masquer. Glissez un bord pour élargir.
+Dra ≡ eller bruk pilene. Fjern haken for å skjule. Dra en kant for å endre bredden.
+Dra ≡ eller använd pilarna. Avmarkera för att dölja. Dra en kant för att ändra bredd.
+Sleep ≡ of gebruik de pijlen. Vink uit om te verbergen. Sleep een rand voor de breedte.
+Trascina ≡ o usa le frecce. Deseleziona per nascondere. Trascina un bordo per allargare.
+Тягніть ≡ або стрілки. Зніміть позначку, щоб сховати. Край панелі змінює ширину.
+拖动 ≡ 或使用箭头。取消勾选可隐藏。拖动面板边缘调整宽度。
+≡를 끌거나 화살표를 쓰세요. 체크 해제하면 숨김. 패널 가장자리를 끌어 크기 조절.
+≡ をドラッグか矢印で移動。チェックを外すと非表示。端をドラッグで幅を調整。
+
+Player position
+Posição do leitor
+Posición del reproductor
+Position du lecteur
+Spillerens plass
+Spelarens plats
+Plek van speler
+Posizione player
+Місце плеєра
+播放器位置
+플레이어 위치
+プレーヤーの位置
+
+Library side
+Lado da biblioteca
+Lado de biblioteca
+Côté bibliothèque
+Bibliotekets side
+Bibliotekets sida
+Kant bibliotheek
+Lato libreria
+Бік бібліотеки
+音乐库位置
+라이브러리 위치
+ライブラリの位置
+
+Now playing panel side
+Lado do painel A tocar
+Lado del panel actual
+Côté panneau Lecture
+Side for Spilles nå
+Sida för Spelas nu
+Kant Nu speelt
+Lato In riproduzione
+Бік «Зараз грає»
+正在播放面板位置
+지금 재생 패널 위치
+再生中パネルの位置
+
+Theme default
+Do tema
+Según el tema
+Selon le thème
+Fra temaet
+Enligt temat
+Van thema
+Dal tema
+Як у темі
+主题默认
+테마 기본값
+テーマに従う
+
+Bottom
+Em baixo
+Abajo
+En bas
+Nederst
+Nederst
+Onder
+In basso
+Унизу
+底部
+아래
+下
+
+Top
+Em cima
+Arriba
+En haut
+Øverst
+Överst
+Boven
+In alto
+Угорі
+顶部
+위
+上
+
+Left
+Esquerda
+Izquierda
+Gauche
+Venstre
+Vänster
+Links
+Sinistra
+Ліворуч
+左侧
+왼쪽
+左
+
+Right
+Direita
+Derecha
+Droite
+Høyre
+Höger
+Rechts
+Destra
+Праворуч
+右侧
+오른쪽
+右
+
+Home page
+Página inicial
+Página de inicio
+Page d'accueil
+Hjemmesiden
+Startsidan
+Startpagina
+Pagina iniziale
+Головна сторінка
+首页内容
+홈 화면
+ホーム画面
+
+Now playing panel
+Painel A tocar
+Panel de reproducción
+Panneau Lecture
+Spilles nå-panelet
+Spelas nu-panelen
+Paneel Nu speelt
+Pannello In riproduzione
+Панель «Зараз грає»
+正在播放面板
+지금 재생 패널
+再生中パネル
+
+Library shortcuts
+Atalhos da biblioteca
+Accesos de biblioteca
+Raccourcis bibliothèque
+Snarveier i biblioteket
+Genvägar i biblioteket
+Snelkoppelingen
+Scorciatoie libreria
+Ярлики бібліотеки
+音乐库快捷项
+라이브러리 바로가기
+ライブラリの固定項目
+
+Player bar
+Barra do leitor
+Barra del reproductor
+Barre de lecture
+Spillerlinjen
+Spelarfältet
+Spelerbalk
+Barra del player
+Панель плеєра
+播放栏
+재생 바
+再生バー
+
+Buttons shown
+Botões visíveis
+Botones visibles
+Boutons affichés
+Knapper som vises
+Knappar som visas
+Getoonde knoppen
+Pulsanti visibili
+Видимі кнопки
+显示的按钮
+표시할 버튼
+表示するボタン
+
+Reset layout
+Repor disposição
+Restablecer diseño
+Réinitialiser
+Tilbakestill oppsett
+Återställ layouten
+Indeling herstellen
+Ripristina disposizione
+Скинути вигляд
+重置布局
+배치 초기화
+配置をリセット
+
+Filter buttons
+Botões de filtro
+Botones de filtro
+Boutons de filtre
+Filterknapper
+Filterknappar
+Filterknoppen
+Pulsanti filtro
+Кнопки фільтрів
+筛选按钮
+필터 버튼
+絞り込みボタン
+
+Quick picks
+Acesso rápido
+Acceso rápido
+Accès rapide
+Hurtigvalg
+Snabbval
+Snelkeuzes
+Scelte rapide
+Швидкий доступ
+快捷入口
+빠른 선택
+クイックアクセス
+
+Cover
+Capa
+Carátula
+Pochette
+Omslag
+Omslag
+Hoes
+Copertina
+Обкладинка
+封面
+커버
+ジャケット
+
+Current song
+Música atual
+Canción actual
+Titre en cours
+Sangen nå
+Aktuell låt
+Huidig nummer
+Brano attuale
+Поточна пісня
+当前歌曲
+현재 곡
+再生中の曲
+
+Controls
+Controlos
+Controles
+Commandes
+Kontroller
+Kontroller
+Bediening
+Comandi
+Керування
+播放控制
+재생 컨트롤
+操作ボタン
+
+Extras
+Extras
+Extras
+Extras
+Ekstra
+Extra
+Extra's
+Extra
+Додаткове
+其他
+기타
+その他の操作
+
+Repeat
+Repetir
+Repetir
+Répéter
+Gjenta
+Upprepa
+Herhalen
+Ripeti
+Повтор
+循环
+반복
+リピート
+
+Volume
+Volume
+Volumen
+Volume
+Volum
+Volym
+Volume
+Volume
+Гучність
+音量
+음량
+音量
+
+Back and forward
+Voltar e avançar
+Atrás y adelante
+Précédent et suivant
+Tilbake og frem
+Bakåt och framåt
+Terug en vooruit
+Indietro e avanti
+Назад і вперед
+后退和前进
+뒤로/앞으로
+戻る・進む
+
+Glass panels
+Painéis de vidro
+Paneles de cristal
+Panneaux en verre
+Glasspaneler
+Glaspaneler
+Glazen panelen
+Pannelli in vetro
+Скляні панелі
+玻璃面板
+유리 패널
+ガラスパネル
+
+Background glow
+Brilho do fundo
+Brillo del fondo
+Lueur du fond
+Bakgrunnsglød
+Bakgrundsglöd
+Achtergrondgloed
+Bagliore sfondo
+Сяйво тла
+背景光晕
+배경 빛
+背景の光
+
+Floating player
+Leitor flutuante
+Reproductor flotante
+Lecteur flottant
+Flytende spiller
+Flytande spelare
+Zwevende speler
+Player flottante
+Плаваючий плеєр
+悬浮播放栏
+떠 있는 플레이어
+フローティング再生バー
+
+Navigation in library
+Navegação na biblioteca
+Navegación en biblioteca
+Navigation latérale
+Navigasjon i biblioteket
+Navigering i biblioteket
+Navigatie in bibliotheek
+Navigazione in libreria
+Навігація в бібліотеці
+导航置于音乐库
+라이브러리에 탐색
+ライブラリにナビ
+
+Drag panels on screen (Ctrl+E)
+Arrastar painéis no ecrã (Ctrl+E)
+Arrastrar paneles (Ctrl+E)
+Glisser les panneaux (Ctrl+E)
+Dra paneler på skjermen (Ctrl+E)
+Dra paneler på skärmen (Ctrl+E)
+Panelen slepen (Ctrl+E)
+Trascina i pannelli (Ctrl+E)
+Тягати панелі (Ctrl+E)
+在屏幕上拖动面板 (Ctrl+E)
+화면에서 패널 끌기 (Ctrl+E)
+画面でパネルを移動 (Ctrl+E)
+
+Sections and buttons
+Secções e botões
+Secciones y botones
+Sections et boutons
+Seksjoner og knapper
+Sektioner och knappar
+Secties en knoppen
+Sezioni e pulsanti
+Розділи та кнопки
+版块和按钮
+섹션과 버튼
+セクションとボタン
+
+Drag ≡ or use the arrows. Untick to hide.
+Arraste ≡ ou use as setas. Desmarque para ocultar.
+Arrastra ≡ o usa las flechas. Desmarca para ocultar.
+Glissez ≡ ou utilisez les flèches. Décochez pour masquer.
+Dra ≡ eller bruk pilene. Fjern haken for å skjule.
+Dra ≡ eller använd pilarna. Avmarkera för att dölja.
+Sleep ≡ of gebruik de pijlen. Vink uit om te verbergen.
+Trascina ≡ o usa le frecce. Deseleziona per nascondere.
+Тягніть ≡ або стрілки. Зніміть позначку, щоб сховати.
+拖动 ≡ 或使用箭头。取消勾选可隐藏。
+≡를 끌거나 화살표를 쓰세요. 체크 해제하면 숨김.
+≡ をドラッグか矢印で移動。チェックを外すと非表示。
+
+Search bar
+Barra de pesquisa
+Barra de búsqueda
+Barre de recherche
+Søkefelt
+Sökfält
+Zoekbalk
+Barra di ricerca
+Рядок пошуку
+搜索栏
+검색 바
+検索バー
+
+Drag a panel anywhere to let it float, or right to an edge to dock it. Drag home sections by their names.
+Arraste um painel para qualquer sítio para flutuar, ou até à borda para o encaixar. Arraste as secções pelo nome.
+Arrastra un panel a cualquier sitio para que flote, o hasta el borde para acoplarlo. Arrastra las secciones por su nombre.
+Glissez un panneau n'importe où pour le faire flotter, ou contre un bord pour l'ancrer. Glissez les sections par leur nom.
+Dra et panel hvor som helst for å la det flyte, eller helt til en kant for å feste det. Dra seksjoner i navnet.
+Dra en panel var som helst så flyter den, eller ända till en kant för att fästa. Dra sektioner i namnet.
+Sleep een paneel waarheen u wilt om te zweven, of tot de rand om vast te zetten. Sleep secties aan hun naam.
+Trascina un pannello ovunque per farlo fluttuare, o fino al bordo per agganciarlo. Trascina le sezioni dal nome.
+Перетягніть панель будь-куди, щоб вона плавала, або до самого краю, щоб закріпити. Розділи тягніть за назву.
+将面板拖到任意位置使其悬浮，拖到边缘则停靠。按名称拖动首页版块。
+패널을 아무 곳에나 끌면 떠 있고, 가장자리 끝까지 끌면 붙습니다. 홈 섹션은 이름을 끄세요.
+パネルはどこでも浮かせて置けます。端まで運ぶと固定。ホームは名前をドラッグ。
+
+Done
+Concluir
+Listo
+Terminé
+Ferdig
+Klar
+Klaar
+Fine
+Готово
+完成
+완료
+完了
+
+Reset theme
+Repor tema
+Restablecer tema
+Réinitialiser le thème
+Tilbakestill tema
+Återställ temat
+Thema herstellen
+Ripristina tema
+Скинути тему
+重置主题
+테마 초기화
+テーマをリセット
+
+Background image
+Imagem de fundo
+Imagen de fondo
+Image de fond
+Bakgrunnsbilde
+Bakgrundsbild
+Achtergrondafbeelding
+Immagine di sfondo
+Фонове зображення
+背景图片
+배경 이미지
+背景画像
+
+Cache folder
+Pasta do cache
+Carpeta de caché
+Dossier du cache
+Mappe for hurtiglager
+Cachemapp
+Cachemap
+Cartella della cache
+Тека кешу
+缓存文件夹
+캐시 폴더
+キャッシュの場所
+
+Use default
+Usar padrão
+Usar predeterminada
+Par défaut
+Bruk standard
+Använd standard
+Standaard
+Predefinita
+Типова
+使用默认
+기본값 사용
+既定に戻す
+
+Moving songs…
+A mover músicas…
+Moviendo canciones…
+Déplacement…
+Flytter sanger…
+Flyttar låtar…
+Nummers verplaatsen…
+Spostamento brani…
+Переміщення пісень…
+正在移动歌曲…
+곡 옮기는 중…
+曲を移動中…
+
+Choose where to keep the song cache
+Escolha onde guardar o cache de músicas
+Elige dónde guardar la caché de canciones
+Choisissez où garder le cache des titres
+Velg hvor sanger skal mellomlagres
+Välj var låtcachen ska sparas
+Kies waar de nummercache komt
+Scegli dove tenere la cache dei brani
+Виберіть, де зберігати кеш пісень
+选择歌曲缓存的位置
+곡 캐시를 저장할 위치 선택
+曲のキャッシュの保存先を選択
+
+Your chosen folder is not available, so the default one is used.
+A pasta escolhida não está disponível; a padrão está a ser usada.
+La carpeta elegida no está disponible; se usa la predeterminada.
+Le dossier choisi est indisponible ; celui par défaut est utilisé.
+Valgt mappe er ikke tilgjengelig, så standardmappen brukes.
+Vald mapp är inte tillgänglig, så standardmappen används.
+De gekozen map is niet beschikbaar; de standaardmap wordt gebruikt.
+La cartella scelta non è disponibile: si usa quella predefinita.
+Вибрана тека недоступна, тому використовується типова.
+所选文件夹不可用，已改用默认文件夹。
+선택한 폴더를 사용할 수 없어 기본 폴더를 사용합니다.
+選んだフォルダーが使えないため、既定の場所を使います。
+
+Cache folder changed
+Pasta do cache alterada
+Carpeta de caché cambiada
+Dossier du cache modifié
+Mappen er byttet
+Cachemappen har ändrats
+Cachemap gewijzigd
+Cartella della cache cambiata
+Теку кешу змінено
+缓存文件夹已更改
+캐시 폴더를 변경했습니다
+キャッシュの場所を変更しました
+
+{} songs could not be moved
+{} músicas não puderam ser movidas
+No se pudieron mover {} canciones
+{} titres n'ont pas pu être déplacés
+{} sanger kunne ikke flyttes
+{} låtar kunde inte flyttas
+{} nummers niet verplaatst
+{} brani non spostati
+Не вдалося перемістити пісні: {}
+{} 首歌曲无法移动
+{}곡을 옮기지 못했습니다
+{}曲を移動できませんでした
+
+Can't use that folder ({})
+Não é possível usar essa pasta ({})
+No se puede usar esa carpeta ({})
+Impossible d'utiliser ce dossier ({})
+Kan ikke bruke den mappen ({})
+Kan inte använda mappen ({})
+Kan die map niet gebruiken ({})
+Impossibile usare la cartella ({})
+Не вдається використати теку ({})
+无法使用该文件夹（{}）
+해당 폴더를 사용할 수 없습니다 ({})
+そのフォルダーは使えません（{}）
