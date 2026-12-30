@@ -690,7 +690,7 @@ pub fn settings(ui: &mut Ui, app: &mut App) {
 
     if cfg!(target_os = "macos") {
         section_title(ui, "Musica");
-        ui.label("Apple Silicon  ·  Musica 1.3.0  ·  GPL-3.0");
+        ui.label(concat!("Apple Silicon  ·  Musica ", env!("CARGO_PKG_VERSION"), "  ·  GPL-3.0"));
     } else {
         section_title(ui, crate::i18n::tr("Updates"));
         use crate::app::UpdateState;
