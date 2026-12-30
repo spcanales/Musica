@@ -1,0 +1,121 @@
+name: Musica para Mac
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-*'
+      - '[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+-*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: musica-mac-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Compilar y verificar en Apple Silicon
+    if: github.event_name == 'workflow_dispatch' || github.event.created == true
+    runs-on: macos-15
+    timeout-minutes: 40
+    env:
+      CLANG_MODULE_CACHE_PATH: ${{ github.workspace }}/target/module-cache
+      MUSICA_HOME: ${{ github.workspace }}/target/test-data
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Aplicar la versión del tag en la copia de trabajo
+        id: version
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          version=$(python3 macos/release_version.py "$TAG" "$((GITHUB_RUN_NUMBER + 2))")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Musica $version"
+          rustup default stable
+          rustc --version
+
+      - name: Ejecutar las pruebas de Rust
+        run: cargo test --locked --release -j 3
+
+      - name: Verificar el motor de streaming de la distribución
+        run: |
+          set -euo pipefail
+          mkdir -p target/stream/data/bin
+          cd target/stream/data/bin
+          curl -fsSL --retry 3 --max-time 180 -o yt-dlp https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_macos
+          echo '1f5896e8d8f6a29c97ce1b9831923284cbe852d086a52b9d7286065e5bbed619  yt-dlp' | shasum -a 256 -c -
+          chmod 755 yt-dlp
+          codesign --verify --strict yt-dlp
+
+      - name: Compilar, firmar y comprobar el ZIP
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          bash macos/build.sh
+          cd dist
+          ditto -x -k Musica-arm64.zip "$RUNNER_TEMP/verify"
+          app="$RUNNER_TEMP/verify/Musica.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          test "$(lipo -archs "$app/Contents/MacOS/Musica")" = arm64
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "${VERSION%%-*}"
+          test -x "$app/Contents/Helpers/yt-dlp"
+          test -s "$app/Contents/Resources/stream_worker.py"
+          shasum -a 256 Musica-arm64.zip > Musica-arm64.zip.sha256
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: musica-mac
+          path: |
+            dist/Musica-arm64.zip
+            dist/Musica-arm64.zip.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publicar en GitHub Releases
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: musica-mac
+
+      - name: Publicar la descarga para Mac
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          sha256sum --check Musica-arm64.zip.sha256
+          test "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          files=(Musica-arm64.zip Musica-arm64.zip.sha256)
+          if gh release view "$TAG" --json assets --jq '.assets[].name' > existing.txt; then
+            if grep -Fxq Musica-arm64.zip existing.txt; then
+              echo "La descarga de $TAG ya existe. Se conserva el binario publicado."
+            else
+              gh release upload "$TAG" "${files[@]}"
+            fi
+            exit 0
+          fi
+          flags=(--latest)
+          if [[ "$TAG" == *-* ]]; then
+            flags=(--prerelease --latest=false)
+          fi
+          gh release create "$TAG" "${files[@]}" --verify-tag "${flags[@]}" \
+            --title "Musica ${TAG#v} para macOS" --generate-notes \
+            --notes 'Descarga **Musica-arm64.zip** para Mac con Apple Silicon. Descomprime el ZIP y arrastra Musica.app a Aplicaciones. Firma local ad hoc, sin notarización de Apple. Consulta el README para configurar el streaming. Basado en [Senthym](https://github.com/fabox-os/Senthym) de fabox-os.'
