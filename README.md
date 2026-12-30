@@ -3,9 +3,9 @@
   <h1>Musica para macOS</h1>
   <p>Tu biblioteca local, YouTube Music y SoundCloud en un reproductor para Mac con Apple Silicon.</p>
   <p>
-    <a href="https://github.com/spcanales/Musica/releases/download/v1.3.0/Musica-1.3.0-macOS-arm64.zip"><img src="assets/descargar-mac.svg" width="264" alt="Descargar Musica para Mac con Apple Silicon"></a>
+    <a href="https://github.com/spcanales/Musica/releases/latest/download/Musica-arm64.zip"><img src="assets/descargar-mac.svg" width="264" alt="Descargar Musica para Mac con Apple Silicon"></a>
   </p>
-  <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y novedades</a> · v1.3.0 · ZIP de 48,7 MiB · arm64</p>
+  <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y novedades</a> · macOS · Apple Silicon (arm64)</p>
 </div>
 
 <a href="assets/biblioteca.png"><img src="assets/biblioteca.png" width="100%" alt="Biblioteca de Musica con búsqueda local, canciones, álbumes, artistas y controles de reproducción"></a>
@@ -45,7 +45,7 @@ La app incluye el motor yt-dlp. Para el audio directo utiliza FFmpeg y para YouT
 
 **Ajustes → Reproducción → Inicio rápido** viene activado. La app prepara en memoria hasta tres pistas durante la navegación, incluido el siguiente audio de la cola. Puede usar datos antes de pulsar Play. Las pistas preparadas caducan a los 75 segundos. Si pulsas Play mientras se prepara una pista, la app aprovecha esa misma petición.
 
-La versión 1.3 incluye en `macos/runtime` las dependencias del proceso auxiliar, que se comunica con Rust mediante tuberías privadas. Utiliza Python 3 de Homebrew. Si falta, se usa el ejecutable independiente de yt-dlp, que puede tardar más en arrancar.
+Musica incluye en `macos/runtime` las dependencias del proceso auxiliar, que se comunica con Rust mediante tuberías privadas. Utiliza Python 3 de Homebrew. Si falta, se usa el ejecutable independiente de yt-dlp, que puede tardar más en arrancar.
 
 El catálogo y la disponibilidad dependen de los servicios externos, la región y la cuenta. Las letras en línea pueden enviar título, artista y álbum al proveedor. Usa solo contenido al que tengas derecho de acceso.
 
@@ -74,6 +74,8 @@ MUSICA_HOME="$PWD/target/test-data" cargo test --release --locked
 ```
 
 Si hace falta, el script obtiene yt-dlp de su repositorio oficial y verifica la suma SHA-256. Se generan `dist/Musica.app` y `dist/Musica-arm64.zip`. Para reemplazar una instalación previa cierra primero la aplicación y copia el paquete nuevo desde Finder.
+
+Para publicar una versión, adjunta `dist/Musica-arm64.zip` a la release de GitHub sin cambiar el nombre. El botón de descarga apunta siempre a ese archivo de la [última versión estable](https://github.com/spcanales/Musica/releases/latest).
 
 Prueba opcional de la app compilada con biblioteca temporal, audio silencioso y tres aperturas de la ventana
 
