@@ -75,7 +75,20 @@ MUSICA_HOME="$PWD/target/test-data" cargo test --release --locked
 
 Si hace falta, el script obtiene yt-dlp de su repositorio oficial y verifica la suma SHA-256. Se generan `dist/Musica.app` y `dist/Musica-arm64.zip`. Para reemplazar una instalación previa cierra primero la aplicación y copia el paquete nuevo desde Finder.
 
-Para publicar una versión, adjunta `dist/Musica-arm64.zip` a la release de GitHub sin cambiar el nombre. El botón de descarga apunta siempre a ese archivo de la [última versión estable](https://github.com/spcanales/Musica/releases/latest).
+## Publicación con GitHub Actions
+
+Al enviar un tag de versión al repositorio, [Musica para Mac](https://github.com/spcanales/Musica/actions/workflows/macos.yml) ejecuta las pruebas, compila en Apple Silicon, verifica la firma local y publica `Musica-arm64.zip` y su suma SHA-256. El tag determina la versión de la app. El [botón de descarga](https://github.com/spcanales/Musica/releases/latest/download/Musica-arm64.zip) sigue la última versión estable.
+
+Para publicar desde el commit actual, sustituye el número de ejemplo por la versión nueva y envía el tag.
+
+```sh
+git tag v1.4.0
+git push origin v1.4.0
+```
+
+También se admiten tags sin la `v`. Los sufijos como `-beta.1` y `-rc.1` crean versiones preliminares. Para probar la compilación sin publicar, selecciona **Actions → Musica para Mac → Run workflow**. El ZIP queda disponible como artefacto durante siete días.
+
+## Pruebas locales
 
 Prueba opcional de la app compilada con biblioteca temporal, audio silencioso y tres aperturas de la ventana
 
