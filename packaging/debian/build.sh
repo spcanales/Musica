@@ -7,7 +7,9 @@ umask 022
 host=$(dpkg --print-architecture)
 if (( $# == 0 )); then set -- "$host"; fi
 version=$(sed -n 's/^version = "\([^"]*\)"/\1/p' Cargo.toml | head -1)
-dpkg --validate-version "$version"
+# Debian orders previews before the stable release. Escape ~ so Bash keeps it literal.
+deb_version=${version/-/\~}
+dpkg --validate-version "$deb_version"
 id=local.musica.player
 desktop="packaging/debian/$id.desktop"
 desktop-file-validate "$desktop"
@@ -53,15 +55,15 @@ for arch in "$@"; do
     mkdir -p "$root/DEBIAN"
     cat > "$root/DEBIAN/control" <<CONTROL
 Package: musica
-Version: ${version/-/~}
+Version: $deb_version
 Architecture: $arch
 Section: sound
 Priority: optional
 Maintainer: spcanales <40069448+spcanales@users.noreply.github.com>
 Homepage: https://github.com/spcanales/Musica
 Installed-Size: $size
-Depends: libc6 (>= $glibc), libgcc-s1, libasound2t64 | libasound2, libgl1, libegl1, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libxrandr2, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libwayland-cursor0, libwayland-egl1, python3 (>= 3.11), ca-certificates, ffmpeg, xdg-utils
-Recommends: xdg-desktop-portal, xdg-desktop-portal-gtk, nodejs, pkexec
+Depends: libc6 (>= $glibc), libgcc-s1, libasound2t64 | libasound2, libgl1, libegl1, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libxrandr2, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libwayland-cursor0, libwayland-egl1, python3 (>= 3.11), ca-certificates, ffmpeg, xdg-utils, pkexec
+Recommends: xdg-desktop-portal, xdg-desktop-portal-gtk, nodejs, polkit-1-auth-agent | lxpolkit
 Description: Musica desktop audio player with DJ mode
  Rust music player based on Senthym with a local library, streaming,
  BPM-aware crossfades and MPRIS media controls for Linux desktops.

@@ -21,6 +21,10 @@ APT instala FFmpeg y las bibliotecas necesarias. Usa el portal de archivos y el 
 
 Desde la versión 1.5.2, Musica busca la última versión estable en GitHub al abrirse. También puedes consultarla en **Ajustes → Acerca de Musica → Buscar actualizaciones**. Pulsa **Actualizar y reiniciar** para descargar el paquete de tu arquitectura. Musica verifica su suma SHA-256, el nombre, la versión y la arquitectura antes de solicitar autorización mediante `pkexec` para instalarlo con APT.
 
+A partir de la versión 1.5.3, el paquete requiere `pkexec` y el actualizador usa el agente de Polkit del escritorio. Si cancelas la autorización, conservas la versión instalada. Si el diálogo no aparece, comprueba que el agente esté activo en tu sesión. En un escritorio mínimo sin agente puedes instalar `pkexec` y `lxpolkit` con `sudo apt install pkexec lxpolkit`, iniciar `lxpolkit` con tu usuario y volver a pulsar **Buscar actualizaciones**.
+
+Antes de instalar, Musica guarda la cola y crea `library.json.before-update` junto a la biblioteca. Después de reiniciarse, **Acerca de Musica** muestra la nueva versión.
+
 Si prefieres instalar manualmente o usas una versión anterior a la 1.5.2, descarga el nuevo paquete y repite el comando de instalación de tu arquitectura.
 
 Los datos y la caché se guardan de forma predeterminada en `~/.local/share/Musica` y `~/.cache/Musica`. Para desinstalar sin borrar tus datos, ejecuta `sudo apt remove musica`.

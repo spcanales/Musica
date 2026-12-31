@@ -369,8 +369,18 @@ pub fn apply(kind: &Kind, rel: &Release, got: &AtomicU64) -> Result<Outcome, Str
     {
         return Err(tr("This update is not compatible with your installation.").into());
     }
-    let dir = staging(&crate::store::cache_dir()).map_err(|e| e.to_string())?;
+    // The _apt account cannot traverse a private home directory.
+    let dir = match kind {
+        #[cfg(target_os = "linux")]
+        Kind::Deb => staging(Path::new("/var/tmp")),
+        _ => staging(&crate::store::cache_dir()),
+    }
+    .map_err(|e| e.to_string())?;
     let path = download(rel, got, dir.path())?;
+    #[cfg(target_os = "linux")]
+    if matches!(kind, Kind::Deb) {
+        debian::allow_apt_read(&dir, &path).map_err(|e| e.to_string())?;
+    }
     let data = crate::store::data_dir();
     let lib = data.join("library.json");
     if lib.is_file() {

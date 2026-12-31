@@ -10,7 +10,19 @@
   <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y sumas SHA-256</a> · <a href="#macos">Mac con Apple Silicon</a> · <a href="packaging/debian/README.md">Guía para Debian</a></p>
 </div>
 
-## Musica 1.5.2 · Actualizaciones desde la app
+## Musica 1.5.3 · Mejoras del actualizador
+
+La [versión 1.5.3](https://github.com/spcanales/Musica/releases/tag/v1.5.3) está disponible para Mac con Apple Silicon y Debian AMD64 y ARM64. Si tienes la 1.5.2, abre **Ajustes → Acerca de Musica → Buscar actualizaciones** y pulsa **Actualizar y reiniciar**.
+
+Esta versión corrige tres problemas en Debian.
+
+- **Autorización.** Musica usa el agente de Polkit del escritorio. Si falta, te avisa y puedes reintentar sin que la app se quede esperando una contraseña en la terminal. Si cancelas, conservas la versión instalada.
+- **Instalación.** APT puede leer el paquete verificado con su usuario restringido, sin cambiar los permisos de tu carpeta personal. El paquete incluye `pkexec` como dependencia.
+- **Versiones preliminares.** Debian reconoce que una versión de prueba es anterior a la estable correspondiente. Además, la compilación comprueba que el actualizador rechace paquetes de otra versión o arquitectura.
+
+Si la 1.5.2 no muestra el diálogo de autorización, consulta la [guía de Debian](packaging/debian/README.md#actualizaciones) o instala el paquete de arriba una vez para incorporar la corrección.
+
+## Actualizaciones desde la app
 
 Al iniciar, Musica busca en segundo plano la última versión estable de GitHub. Si hay una nueva para tu equipo, muestra la versión y el tamaño de la descarga.
 
@@ -184,8 +196,8 @@ Cada release incluye `Musica-arm64.zip`, `Musica-linux-amd64.deb` y `Musica-linu
 Para publicar desde el commit actual, sustituye el número de ejemplo por la versión nueva y envía el tag.
 
 ```sh
-git tag v1.5.3
-git push origin v1.5.3
+git tag v1.5.4
+git push origin v1.5.4
 ```
 
 También se admiten tags sin la `v`. Los sufijos como `-beta.1` y `-rc.1` crean versiones preliminares. Para probar la compilación sin publicar, selecciona **Actions → Musica para macOS y Debian → Run workflow**. Los tres instaladores quedan disponibles como artefactos durante siete días.
