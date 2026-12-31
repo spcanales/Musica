@@ -1,0 +1,56 @@
+name: Reintentar macOS sin equipo disponible
+
+on:
+  workflow_run:
+    workflows: ['Musica para macOS y Debian']
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+concurrency:
+  group: retry-mac-${{ github.event.workflow_run.id }}
+
+jobs:
+  retry-mac:
+    if: >-
+      github.event.workflow_run.path == '.github/workflows/macos.yml' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') &&
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # No checkout or code from the failed run. Never retry build/test errors or manual cancellations.
+      - name: Comprobar la asignación de Apple Silicon y reintentar solo ese trabajo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          set -euo pipefail
+          api="repos/$REPO/actions/runs/$RUN"
+          jobs=$(gh api "$api/attempts/$ATTEMPT/jobs")
+          job=$(jq -r '.jobs[] |
+            select(.name == "Compilar y verificar en Apple Silicon"
+              and (.labels | index("macos-15"))
+              and (.conclusion == "cancelled" or .conclusion == "failure")
+              and (.runner_name // "") == "" and (.steps | length) == 0) | .id' <<< "$jobs")
+          if [[ ! "$job" =~ ^[0-9]+$ ]]; then
+            echo "No hay un trabajo de Mac sin asignar."
+            exit 0
+          fi
+          annotations=$(gh api "repos/$REPO/check-runs/$job/annotations")
+          if ! jq -e 'any(.[]; (.message // "") |
+            test("not acquired by Runner of type hosted|no hosted runners (are )?available"; "i"))' <<< "$annotations" >/dev/null; then
+            echo "GitHub no informó de falta de equipos. Se conserva el fallo."
+            exit 0
+          fi
+          # A manual retry may already have started. Recheck before making a write.
+          gh api "$api" | jq -e --argjson attempt "$ATTEMPT" '
+            .run_attempt == $attempt and .status == "completed" and .conclusion == "failure"' >/dev/null || exit 0
+          gh api --method POST "repos/$REPO/actions/jobs/$job/rerun"
+          echo "Reintento $ATTEMPT de 2 solicitado para macOS. Se conservan los paquetes de Debian."
