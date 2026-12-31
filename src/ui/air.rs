@@ -137,43 +137,68 @@ pub fn brand(ui: &mut Ui, x: f32, y: f32) {
     );
 }
 
+// The artwork does not animate. Build the antialiased gradient curves once
+// per size and DPI instead of submitting 4,368 separate segments per frame.
+fn banner_waves(span: f32, h: f32, scale: f32, thickness: f32) -> egui::Mesh {
+    use egui::epaint::{PathStroke, Tessellator};
+    let mut painter = Tessellator::new(scale, Default::default(), [1, 1], Vec::new());
+    let mut mesh = egui::Mesh::default();
+    let orange = Color32::from_rgb(255, 155, 70);
+    let pink = Color32::from_rgb(255, 50, 130);
+    let lilac = Color32::from_rgb(192, 79, 255);
+    for k in 0..39 {
+        let f = k as f32 / 38.;
+        let points = (0..=112).map(|i| {
+            let x = i as f32 / 112.;
+            let u = x * 12.57 - 1.6 * f;
+            let y = 0.57
+                + (0.27 * u.cos() - 0.045 * (u * 2.).cos()) * (x * 6.).min(1.)
+                + (f - 0.5) * 0.19;
+            pos2(x * span, y * h)
+        }).collect();
+        let stroke = PathStroke::new_uv(thickness, move |_, pos| {
+            let x = (pos.x / span).clamp(0., 1.);
+            let color = if x < 0.5 {
+                theme::mix(orange, pink, x * 2.)
+            } else {
+                theme::mix(pink, lilac, x * 2. - 1.)
+            };
+            theme::mix(color, Color32::WHITE, 0.30 * (1. - f).powi(5))
+                .gamma_multiply(1. - f * 0.55)
+        });
+        painter.tessellate_shape(egui::Shape::line(points, stroke), &mut mesh);
+    }
+    mesh
+}
+
 fn banner(ui: &mut Ui, empty: bool, line: &str) {
     let w = ui.available_width();
     let h = if empty { 204. } else { 124. };
     let (r, _) = ui.allocate_exact_size(vec2(w, h), Sense::hover());
     let p = ui.painter_at(r);
-    let orange = Color32::from_rgb(255, 155, 70);
-    let pink = Color32::from_rgb(255, 50, 130);
-    let lilac = Color32::from_rgb(192, 79, 255);
+    if !ui.is_rect_visible(r) {
+        return;
+    }
     p.rect_filled(r, 18., Color32::from_rgb(44, 17, 48));
     if w > 470. {
         let span = (w * 0.56).min(w - 310.);
-        for k in 0..39 {
-            let f = k as f32 / 38.;
-            let mut prev = None;
-            for i in 0..=112 {
-                let x = i as f32 / 112.;
-                let u = x * 12.57 - 1.6 * f;
-                let y = 0.57
-                    + (0.27 * u.cos() - 0.045 * (u * 2.).cos()) * (x * 6.).min(1.)
-                    + (f - 0.5) * 0.19;
-                let point = pos2(r.right() - span * (1. - x), r.top() + y * h);
-                if let Some(from) = prev {
-                    let color = if x < 0.5 {
-                        theme::mix(orange, pink, x * 2.)
-                    } else {
-                        theme::mix(pink, lilac, x * 2. - 1.)
-                    };
-                    let color = theme::mix(color, Color32::WHITE, 0.30 * (1. - f).powi(5))
-                        .gamma_multiply(1. - f * 0.55);
-                    p.line_segment(
-                        [from, point],
-                        Stroke::new(if empty { 1.65 } else { 1.2 }, color),
-                    );
+        let scale = ui.ctx().pixels_per_point();
+        let key = (span, h, scale);
+        let mut mesh = ui.data_mut(|d| {
+            let cached = d.get_temp_mut_or_default::<Option<((f32, f32, f32), egui::Mesh)>>(
+                egui::Id::new("local_banner_waves"),
+            );
+            if let Some((size, mesh)) = cached {
+                if *size == key {
+                    return mesh.clone();
                 }
-                prev = Some(point);
             }
-        }
+            let mesh = banner_waves(span, h, scale, if empty { 1.65 } else { 1.2 });
+            *cached = Some((key, mesh.clone()));
+            mesh
+        });
+        mesh.translate(vec2(r.right() - span, r.top()));
+        p.add(egui::Shape::mesh(mesh));
     }
     let x = r.left() + 26.;
     let y = r.center().y;

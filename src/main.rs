@@ -505,7 +505,6 @@ fn main() -> eframe::Result<()> {
         }
         return Ok(());
     }
-    resolver::warm_up();
     let screenshot = args.iter().position(|a| a == "--screenshot").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from);
     // The window / taskbar icon: the Musica logo, compiled into the program.
     let icon = image::load_from_memory(include_bytes!("../assets/icon-256.png")).ok().map(|i| {

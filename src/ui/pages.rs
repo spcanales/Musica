@@ -179,15 +179,20 @@ pub fn queue(ui: &mut Ui, app: &mut App) {
     ui.add_space(12.0);
     let from = if app.playing_from.is_empty() { crate::i18n::tr("Next up").to_string() } else { crate::i18n::trf("Next from: {}", &[&(app.playing_from)]) };
     ui.label(RichText::new(from).font(bold(16.0)).color(theme::muted()));
-    let q = app.queue.clone();
     let start = app.index + 1;
-    let upcoming: Vec<_> = app.upcoming_indices().collect();
-    if upcoming.is_empty() {
+    let order = app.dj.enabled.then(|| app.upcoming_indices().collect::<Vec<_>>());
+    let count = order.as_ref().map_or_else(|| app.queue.len().saturating_sub(start), Vec::len);
+    if count == 0 {
         ui.label(RichText::new(if !app.dj.enabled && app.store.settings.autoplay_radio { crate::i18n::tr("Similar songs will play next.") } else { crate::i18n::tr("The queue ends here.") }).color(theme::muted()));
     }
     let row_w = ui.available_width() - 3.0 * 28.0 - 4.0 * 8.0 - 8.0;
-    for (position,i) in upcoming.into_iter().enumerate() {
-        let t = &q[i];
+    let stride = theme::row_height().max(56.) + ui.spacing().item_spacing.y;
+    let rows = super::screens::visible_rows(ui, count, stride);
+    ui.add_space(rows.start as f32 * stride);
+    ui.skip_ahead_auto_ids(rows.start);
+    for position in rows.clone() {
+        let i = order.as_ref().map_or(start + position, |q| q[position]);
+        let t = &app.queue[i].clone();
         let clicked = ui
             .horizontal(|ui| {
                 let w = row_w;
@@ -206,7 +211,7 @@ pub fn queue(ui: &mut Ui, app: &mut App) {
                 }
                 let down = small_button(ui, crate::i18n::tr("Move down"));
                 arrow(ui, down.rect, false, if down.hovered() { theme::text() } else { theme::dim() });
-                if down.clicked() && i + 1 < q.len() {
+                if down.clicked() && i + 1 < app.queue.len() {
                     app.actions.push(Action::MoveQueue(i, i + 1));
                 }
                 }
@@ -220,6 +225,7 @@ pub fn queue(ui: &mut Ui, app: &mut App) {
             app.actions.push(Action::PlayQueueIndex(i));
         }
     }
+    ui.add_space((count - rows.end) as f32 * stride);
 }
 
 // ---------------------------------------------------------------- lyrics

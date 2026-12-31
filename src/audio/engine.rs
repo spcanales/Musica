@@ -25,6 +25,14 @@ pub const CF_HPF_END_HZ: f32 = 20.0;
 
 /// How many seconds of decoded audio each deck keeps ready.
 const BUFFER_SECONDS: usize = 3;
+// Playlist lengths are often rounded to whole seconds. A failed transport
+// is stronger evidence of truncation than a slightly inaccurate duration.
+const STREAM_RETRIES: u8 = 2;
+fn interrupted(position: u64, duration: u64, failed: bool) -> bool {
+    if duration == 0 { return failed; }
+    let tolerance = if failed || duration % 1000 != 0 { 150 } else { 1050 };
+    duration.saturating_sub(position) > tolerance
+}
 
 struct Deck {
     generation: u64,
@@ -46,6 +54,11 @@ struct Deck {
 impl Deck {
     fn position_ms(&self, rate: u32) -> u64 {
         self.base_ms + self.frames * 1000 / rate as u64
+    }
+    fn decoded_ms(&self, rate: u32) -> u64 {
+        // The callback may drain the buffer while the network reconnects.
+        // Resume *after* those samples, not at the audible playhead.
+        self.base_ms + (self.frames + (self.buf.len() / 2) as u64) * 1000 / rate as u64
     }
     fn finished(&self) -> bool {
         self.eof && self.buf.is_empty() && self.seek_to.is_none()
@@ -328,7 +341,8 @@ impl Engine {
         let generation = self.gen.fetch_add(1, Ordering::SeqCst);
         // Bound memory even for long playlists. Only the incoming network deck
         // needs space for a full 12 s fade, beat offset and one second of headroom.
-        let seconds = if prepared.is_some() && volume == 0.0 { 15 } else { BUFFER_SECONDS };
+        let streaming = prepared.is_some();
+        let seconds = if streaming && volume == 0.0 { 15 } else { BUFFER_SECONDS };
         let rate = self.rate();
         {
             let mut m = self.mixer.lock().unwrap();
@@ -371,32 +385,38 @@ impl Engine {
                 }
             }
             let cap = rate as usize * 2 * seconds;
+            let mut retries = 0;
             loop {
                 // Check our deck still exists and whether it wants something.
-                let (want_seek, room) = {
+                let want_seek = {
                     let mut m = mixer.lock().unwrap();
                     let playing = m.playing;
                     let Some(d) = m.decks[slot].as_mut().filter(|d| d.generation == generation) else { return };
-                    // A full paused deck and an exhausted decoder need no polling.
-                    if d.seek_to.is_none() && (d.eof || (!playing && d.buf.len() + 8192 > cap)) {
-                        drop(wake.wait_timeout(m, Duration::from_secs(2)).unwrap());
+                    if d.seek_to.is_none() && (d.eof || d.buf.len() + 8192 > cap) {
+                        // Refill in batches. Pause, seek and track changes signal
+                        // the condition variable without waiting for this timer.
+                        let wait = if d.eof || !playing { 2000 } else { 120 };
+                        drop(wake.wait_timeout(m, Duration::from_millis(wait)).unwrap());
                         continue;
                     }
-                    (d.seek_to.take(), cap.saturating_sub(d.buf.len()))
+                    d.seek_to.take()
                 };
                 if let Some(ms) = want_seek {
-                    src.seek(ms);
+                    retries = 0;
+                    let ok = src.seek(ms);
                     let mut m = mixer.lock().unwrap();
                     if let Some(d) = m.decks[slot].as_mut().filter(|d| d.generation == generation) {
+                        if d.seek_to.is_some() { continue; }
                         d.buf.clear();
                         d.frames = 0;
                         d.base_ms = ms;
                         d.eof = false;
+                        d.error = None;
+                        if !ok && !streaming {
+                            d.error = Some(crate::i18n::tr("Couldn't seek in this file.").into());
+                            d.eof = true;
+                        }
                     }
-                    continue;
-                }
-                if room < 8192 {
-                    thread::sleep(Duration::from_millis(40));
                     continue;
                 }
                 match src.next_chunk() {
@@ -410,10 +430,26 @@ impl Engine {
                     None => {
                         let mut m = mixer.lock().unwrap();
                         let Some(d) = m.decks[slot].as_mut().filter(|d| d.generation == generation) else { return };
-                        if d.seek_to.is_none() {
-                            d.eof = true;
+                        if d.seek_to.is_some() { continue; }
+                        let resume = d.decoded_ms(rate);
+                        if streaming && interrupted(resume, d.duration_ms, src.failed()) {
+                            if retries < STREAM_RETRIES {
+                                retries += 1;
+                                drop(m);
+                                eprintln!("[Musica] stream interrupted at {resume} ms, reconnect {retries}");
+                                // This is the decoder worker, never the audio callback.
+                                // Keep playing queued PCM. Recheck generation and seeks
+                                // on the next iteration before accepting any samples.
+                                if !src.reconnect(resume) {
+                                    thread::sleep(Duration::from_millis(250));
+                                }
+                                continue;
+                            }
+                            d.error = Some(crate::i18n::tr("Stream interrupted. Press Play to retry.").into());
+                        } else if !streaming && src.failed() {
+                            d.error = Some(crate::i18n::tr("Couldn't decode the audio file.").into());
                         }
-
+                        d.eof = true;
                     }
                 }
             }
@@ -527,6 +563,7 @@ impl Engine {
             d.base_ms = ms;
             d.frames = 0;
             d.eof = false;
+            d.error = None;
         }
         self.wake.notify_all();
     }
@@ -654,6 +691,32 @@ mod dj_tests {
             }),
             fade_done: false,
             starved_frames: 0,
+        }
+    }
+    #[test]
+    fn stream_end_tolerates_rounding_but_not_truncation_or_pipe_failure() {
+        assert!(!interrupted(179_100, 180_000, false));
+        assert!(interrupted(178_500, 180_000, false));
+        assert!(interrupted(179_900, 180_400, false));
+        assert!(interrupted(179_500, 180_000, true));
+        assert!(!interrupted(180_000, 180_000, true));
+        assert!(!interrupted(181_000, 180_000, false));
+        assert!(!interrupted(42_000, 0, false));
+        assert!(interrupted(42_000, 0, true));
+        assert!(interrupted(179_000, 180_000, true));
+        assert!(interrupted(135_000, 180_000, false));
+    }
+
+    #[test]
+    fn reconnect_position_includes_seek_and_unplayed_pcm_exactly_once() {
+        let mut m = mixer();
+        m.cancel_fade();
+        m.decks[0].as_mut().unwrap().base_ms = 18_000;
+        for _ in 0..100 {
+            m.render(&mut [0.; 1024]);
+            let deck = m.decks[0].as_ref().unwrap();
+            assert_eq!(deck.decoded_ms(RATE), 21_000);
+            assert!(!deck.finished());
         }
     }
     #[test]

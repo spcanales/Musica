@@ -19,6 +19,9 @@ pub trait PcmSource: Send {
     /// Jump to a position in milliseconds.
     fn seek(&mut self, ms: u64) -> bool;
     fn duration_ms(&self) -> u64;
+    /// A closed pipe can mean a transport error even with no duration hint.
+    fn failed(&self) -> bool { false }
+    fn reconnect(&mut self, _ms: u64) -> bool { false }
 }
 
 pub fn open(path: &str, out_rate: u32, start_ms: u64) -> Result<Box<dyn PcmSource>, String> {
@@ -44,8 +47,8 @@ pub fn open(path: &str, out_rate: u32, start_ms: u64) -> Result<Box<dyn PcmSourc
 
 /// Prime the pipe on a worker before handing it to CoreAudio. This lets the
 /// controller use the local-cache fallback if the remote endpoint fails.
-pub fn open_stream(url: &str, rate: u32, start_ms: u64) -> Result<Box<dyn PcmSource>, String> {
-    let mut src = FfmpegSource { path: url.to_owned(), rate, child: None, duration_ms: 0 };
+pub fn open_stream(url: &str, rate: u32, start_ms: u64, duration: u64) -> Result<Box<dyn PcmSource>, String> {
+    let mut src = FfmpegSource::new(url, rate, duration);
     src.spawn(start_ms)?;
     let first = src.next_chunk().ok_or("Empty stream")?;
     Ok(Box::new(Primed { first: Some(first), inner: src }))
@@ -76,6 +79,7 @@ impl<S: PcmSource> PcmSource for Primed<S> {
     fn duration_ms(&self) -> u64 {
         self.inner.duration_ms()
     }
+    fn failed(&self) -> bool { self.inner.failed() }
 }
 
 /// Simple linear resampler that keeps its phase across chunks.
@@ -216,8 +220,16 @@ impl PcmSource for SymphoniaSource {
                         }
                     };
                     buf.copy_interleaved_ref(decoded);
+                    self.errors = 0;
+                    if spec.channels.count() == 2 {
+                        return Some(self.resampler.process(buf.samples()));
+                    }
                     let stereo = to_stereo(buf.samples(), spec.channels.count());
-                    return Some(self.resampler.process(&stereo));
+                    return Some(if self.resampler.ratio == 1.0 {
+                        stereo
+                    } else {
+                        self.resampler.process(&stereo)
+                    });
                 }
                 Err(symphonia::core::errors::Error::DecodeError(_)) => {
                     self.errors += 1;
@@ -239,6 +251,7 @@ impl PcmSource for SymphoniaSource {
             .is_ok();
         self.decoder.reset();
         self.resampler.reset();
+        self.errors = 0;
         ok
     }
 
@@ -253,15 +266,22 @@ pub struct FfmpegSource {
     rate: u32,
     child: Option<Child>,
     duration_ms: u64,
+    bytes: Box<[u8]>,
+    failed: bool,
 }
 
 impl FfmpegSource {
+    fn new(path: &str, rate: u32, duration_ms: u64) -> Self {
+        Self { path: path.to_owned(), rate, duration_ms, child: None,
+            bytes: vec![0; 16384].into_boxed_slice(), failed: false }
+    }
     pub fn open(path: &str, rate: u32, start_ms: u64) -> Result<Self, String> {
-        let mut s = FfmpegSource { path: path.to_string(), rate, child: None, duration_ms: probe_duration(path) };
+        let mut s = Self::new(path, rate, probe_duration(path));
         s.spawn(start_ms)?;
         Ok(s)
     }
     fn spawn(&mut self, start_ms: u64) -> Result<(), String> {
+        self.failed = true;
         if let Some(mut c) = self.child.take() {
             let _ = c.kill();
             let _ = c.wait();
@@ -281,6 +301,7 @@ impl FfmpegSource {
             .spawn()
             .map_err(|_| "ffmpeg is not installed".to_string())?;
         self.child = Some(child);
+        self.failed = false;
         Ok(())
     }
 }
@@ -289,13 +310,24 @@ impl PcmSource for FfmpegSource {
     fn next_chunk(&mut self) -> Option<Vec<f32>> {
         let child = self.child.as_mut()?;
         let out = child.stdout.as_mut()?;
-        let mut bytes = vec![0u8; 16384];
+        let bytes = &mut self.bytes;
         let mut filled = 0;
         while filled < bytes.len() {
             match out.read(&mut bytes[filled..]) {
-                Ok(0) => break,
+                Ok(0) => {
+                    self.failed = !child.wait().is_ok_and(|s| s.success());
+                    self.child = None;
+                    break;
+                }
                 Ok(n) => filled += n,
-                Err(_) => break,
+                Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
+                Err(_) => {
+                    self.failed = true;
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    self.child = None;
+                    break;
+                }
             }
         }
         if filled < 8 {
@@ -307,6 +339,7 @@ impl PcmSource for FfmpegSource {
     fn seek(&mut self, ms: u64) -> bool {
         self.spawn(ms).is_ok()
     }
+    fn failed(&self) -> bool { self.failed }
     fn duration_ms(&self) -> u64 {
         self.duration_ms
     }

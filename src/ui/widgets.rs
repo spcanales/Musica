@@ -40,6 +40,55 @@ fn theme_font(path: &str) -> Option<Vec<u8>> {
     ab_glyph::FontRef::try_from_slice(&bytes).is_ok().then_some(bytes)
 }
 
+// egui clones owned font data when building a font atlas. Share one copy of
+// each fixed fallback across styles, font sizes, DPI changes and contexts.
+fn system_fonts() -> &'static [std::borrow::Cow<'static, [u8]>] {
+    use std::borrow::Cow;
+    static SYSTEM: std::sync::OnceLock<Vec<Cow<'static, [u8]>>> = std::sync::OnceLock::new();
+    SYSTEM.get_or_init(|| {
+        #[cfg(target_os = "macos")]
+        let paths = [
+            "/System/Library/Fonts/PingFang.ttc",
+            "/System/Library/Fonts/Hiragino Sans GB.ttc",
+            "/System/Library/Fonts/AppleSDGothicNeo.ttc",
+            "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+        ];
+        #[cfg(windows)]
+        let paths = [
+            r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\YuGothR.ttc",
+            r"C:\Windows\Fonts\malgun.ttf", r"C:\Windows\Fonts\msgothic.ttc",
+            r"C:\Windows\Fonts\simsun.ttc", r"C:\Windows\Fonts\seguisym.ttf",
+            r"C:\Windows\Fonts\segoeui.ttf",
+        ];
+        #[cfg(not(any(windows, target_os = "macos")))]
+        let paths = [
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+        ];
+        paths.into_iter().filter_map(|path| {
+            #[cfg(target_os = "macos")]
+            {
+                use std::os::fd::AsRawFd;
+                let file = std::fs::File::open(path).ok()?;
+                let len = usize::try_from(file.metadata().ok()?.len()).ok()?;
+                if len == 0 || len > isize::MAX as usize { return None; }
+                // SAFETY: only immutable fonts on macOS's read-only system
+                // volume, never user files. A single read-only mapping per font
+                // lives with SYSTEM until process exit. Pages load on demand.
+                unsafe {
+                    let ptr = libc::mmap(std::ptr::null_mut(), len, libc::PROT_READ,
+                        libc::MAP_PRIVATE, file.as_raw_fd(), 0);
+                    if ptr != libc::MAP_FAILED && !ptr.is_null() {
+                        return Some(Cow::Borrowed(std::slice::from_raw_parts(ptr.cast(), len)));
+                    }
+                }
+            }
+            std::fs::read(path).ok().map(Cow::Owned)
+        }).collect()
+    })
+}
+
 fn setup_fonts(ctx: &egui::Context) {
     let mut fonts = egui::FontDefinitions::default();
     // The fonts come with the program (Noto Sans, and DejaVu Sans for symbols such as ♪), so the text
@@ -73,29 +122,11 @@ fn setup_fonts(ctx: &egui::Context) {
     }
     // Scripts and marks these fonts lack (the 【 】 brackets and Chinese, Japanese, Korean text in song
     // titles, more symbols): every system font below that exists is added as a fallback, in this order.
-    let system = [
-        "C:\\Windows\\Fonts\\msyh.ttc",
-        "C:\\Windows\\Fonts\\YuGothR.ttc",
-        "C:\\Windows\\Fonts\\malgun.ttf",
-        "C:\\Windows\\Fonts\\msgothic.ttc",
-        "C:\\Windows\\Fonts\\simsun.ttc",
-        "C:\\Windows\\Fonts\\seguisym.ttf",
-        "C:\\Windows\\Fonts\\segoeui.ttf",
-        "/System/Library/Fonts/PingFang.ttc",
-        "/System/Library/Fonts/Hiragino Sans GB.ttc",
-        "/System/Library/Fonts/AppleSDGothicNeo.ttc",
-        "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
-        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-        "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
-        "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
-    ];
-    for (i, path) in system.iter().enumerate() {
-        if let Ok(b) = std::fs::read(path) {
-            let name = format!("system{i}");
-            fonts.font_data.insert(name.clone(), egui::FontData::from_owned(b));
-            prop.push(name.clone());
-            bold_family.push(name);
-        }
+    for (i, font) in system_fonts().iter().enumerate() {
+        let name = format!("system{i}");
+        fonts.font_data.insert(name.clone(), egui::FontData::from_static(font));
+        prop.push(name.clone());
+        bold_family.push(name);
     }
     let mut mono = fonts.families.get(&FontFamily::Monospace).cloned().unwrap_or_default();
     mono.extend(["cjk-sc".to_string(), "cjk-jp".into(), "cjk-kr".into()]);
@@ -770,7 +801,7 @@ pub fn track_row(ui: &mut Ui, app: &mut App, t: &Track, opts: RowOpts) -> bool {
         _ => {}
     }
     // Songs on screen are lined up to be fetched (the first ones first), so most clicks play at once.
-    if ui.is_rect_visible(rect) {
+    if app.store.settings.preload && !app.store.settings.fast_start && ui.is_rect_visible(rect) {
         app.actions.push(Action::Prefetch(t.clone()));
     }
     // Resting the pointer on a song for a moment starts fetching it, so clicking it plays at once.

@@ -57,7 +57,9 @@ def lookup(request):
         if key in endpoints and not request.get("refresh"):
             return endpoints[key][1]
     data = session(fmt).extract_info(page, download=False)
-    endpoint = data["url"]
+    # Some playlist rows omit the duration. Supply the selected recording's
+    # length so a truncated pipe can be distinguished from a natural ending.
+    endpoint = {"url": data["url"], "duration": data.get("duration")}
     with mutex:
         if len(endpoints) >= 24:
             del endpoints[next(iter(endpoints))]

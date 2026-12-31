@@ -10,6 +10,24 @@
   <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y sumas SHA-256</a> · <a href="#macos">Mac con Apple Silicon</a> · <a href="packaging/debian/README.md">Guía para Debian</a></p>
 </div>
 
+## Musica 1.5.4 · Reproducción y rendimiento
+
+La [versión 1.5.4](https://github.com/spcanales/Musica/releases/tag/v1.5.4) corrige un salto prematuro al final de algunas canciones y reduce el consumo de memoria y CPU. Para instalarla desde Musica, abre **Ajustes → Acerca de Musica → Buscar actualizaciones** y pulsa **Actualizar y reiniciar**.
+
+- **Final de cada canción.** Con DJ desactivado, un corte de conexión podía hacer que Musica saltara a la siguiente pista. Si detecta un corte, ahora reproduce el audio que queda en el búfer y solicita una nueva conexión desde el final de ese audio. Tiene en cuenta el redondeo de las duraciones.
+- **Conexiones inestables.** Si fallan los dos intentos de reconexión, la canción queda seleccionada y se guarda la posición. Pulsa **Reproducir** para reintentar. La caché comprueba que cada bloque esté completo y en el lugar correcto antes de guardar el archivo.
+- **Menor consumo.** Musica comparte las fuentes del sistema, dibuja solo las filas visibles de la cola y escribe las descargas por bloques. Al reproducir archivos locales evita iniciar el proceso auxiliar de streaming si no hace falta.
+
+### Rendimiento medido en Mac con Apple Silicon
+
+| Escenario | RAM 1.5.3 | RAM 1.5.4 | CPU 1.5.3 | CPU 1.5.4 |
+|---|---:|---:|---:|---:|
+| Cola de 200 pistas locales en reproducción | 459 MiB | 98 MiB | 5,53 % | 1,62 % |
+| Biblioteca de 10 pistas locales en reproducción | 489 MiB | 115 MiB | 8,63 % | 2,68 % |
+| Ajustes con la reproducción en pausa | 487 MiB | 111 MiB | 0,64 % | 0,24 % |
+
+Se compararon compilaciones optimizadas de 1.5.3 y 1.5.4 de prueba en el mismo Mac, con archivos WAV sintéticos y el mismo ecualizador. Tras 4 segundos de arranque se midieron 12 segundos de actividad, incluidos los procesos auxiliares. La RAM es la mediana de la memoria residente (RSS) y la CPU es el promedio respecto de un núcleo. Los resultados pueden variar con el equipo, las carátulas y el uso de streaming.
+
 ## Musica 1.5.3 · Mejoras del actualizador
 
 La [versión 1.5.3](https://github.com/spcanales/Musica/releases/tag/v1.5.3) está disponible para Mac con Apple Silicon y Debian AMD64 y ARM64. Si tienes la 1.5.2, abre **Ajustes → Acerca de Musica → Buscar actualizaciones** y pulsa **Actualizar y reiniciar**.
@@ -149,7 +167,7 @@ Pulsa **YouTube Music** o **SoundCloud**, escribe en la barra superior y pulsa I
 
 La app incluye el motor yt-dlp. Para el audio directo utiliza FFmpeg y para YouTube detecta Node.js desde Finder en `/opt/homebrew/bin` o `/usr/local/bin`. Si el servidor rechaza la conexión directa o FFmpeg falta, intenta el modo con caché. La selección de vídeo, la precarga completa y la radio automática vienen desactivadas. Puedes activarlas en el reproductor o los ajustes.
 
-**Ajustes → Reproducción → Inicio rápido** viene activado. La app prepara en memoria hasta tres pistas durante la navegación, incluido el siguiente audio de la cola. Puede usar datos antes de pulsar Play. Las pistas preparadas caducan a los 75 segundos. Si pulsas Play mientras se prepara una pista, la app aprovecha esa misma petición.
+**Ajustes → Reproducción → Inicio rápido** viene activado. La app prepara en memoria hasta dos pistas durante la navegación, incluida la siguiente de la cola. Puede usar datos antes de pulsar Play. Las pistas preparadas caducan a los 75 segundos. Si pulsas Play mientras se prepara una pista, la app aprovecha esa misma petición.
 
 Musica incluye en `macos/runtime` las dependencias del proceso auxiliar, que se comunica con Rust mediante tuberías privadas. En macOS utiliza Python 3 de Homebrew o, si falta, el ejecutable independiente de yt-dlp. En Debian utiliza Python 3 del sistema y los componentes instalados en `/usr/lib/musica`.
 
@@ -163,7 +181,7 @@ Musica está basado en [Senthym](https://github.com/fabox-os/Senthym) de fabox-o
 
 - Arranque en español con tema Musica, pantalla local y carga diferida del catálogo.
 - Importación en segundo plano con deduplicación por ruta y búsqueda indexada en memoria.
-- Dibujo de filas visibles y límite de caché de texturas de 160 MiB, con margen temporal para las carátulas en pantalla.
+- Dibujo de filas visibles y límite de caché de texturas de 72 MiB, con margen temporal para las carátulas en pantalla.
 - Salida directa a CoreAudio para estéreo Float32. La salida se suspende en pausa.
 - Se guarda el progreso por separado y se conservan hasta 300 pistas de la cola alrededor de la canción activa.
 - Radio automática desactivada de inicio. Las actualizaciones se obtienen de [spcanales/Musica](https://github.com/spcanales/Musica/releases) y se instalan con tu confirmación.
@@ -196,8 +214,8 @@ Cada release incluye `Musica-arm64.zip`, `Musica-linux-amd64.deb` y `Musica-linu
 Para publicar desde el commit actual, sustituye el número de ejemplo por la versión nueva y envía el tag.
 
 ```sh
-git tag v1.5.4
-git push origin v1.5.4
+git tag v1.5.5
+git push origin v1.5.5
 ```
 
 También se admiten tags sin la `v`. Los sufijos como `-beta.1` y `-rc.1` crean versiones preliminares. Para probar la compilación sin publicar, selecciona **Actions → Musica para macOS y Debian → Run workflow**. Los tres instaladores quedan disponibles como artefactos durante siete días.
@@ -209,6 +227,8 @@ Prueba opcional de la app compilada con biblioteca temporal, audio silencioso y 
 ```sh
 python3 macos/smoke.py
 ```
+
+Para comprobar la recuperación sin DJ, ejecuta `python3 -B macos/stream_recovery_smoke.py target/release/musica` después de compilar. Usa una biblioteca temporal y simula cortes de conexión en la cuarta pista sin contactar con servicios externos. Añade `--tail` para centrar la prueba en los últimos dos segundos y en el redondeo de la duración.
 
 Para comprobar la selección por BPM y la desactivación de DJ durante un fundido con pulsos sintéticos a volumen cero, ejecuta `python3 macos/dj_smoke.py`.
 

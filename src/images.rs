@@ -3,7 +3,7 @@
 
 use egui::{Color32, ColorImage, Context, TextureHandle, TextureOptions};
 use std::collections::{HashMap, VecDeque};
-use std::sync::mpsc::{channel, Receiver, Sender};
+use std::sync::mpsc::{sync_channel, Receiver, SyncSender};
 use std::sync::{Arc, Condvar, Mutex, OnceLock};
 
 pub struct Loaded {
@@ -22,7 +22,7 @@ enum State {
 /// Pictures kept as textures at most; beyond this the ones not asked for the longest are dropped.
 const MAX_TEXTURES: usize = 700;
 /// ...and about this many bytes of picture memory (RGBA).
-const MAX_TEXTURE_BYTES: usize = 160 * 1024 * 1024;
+const MAX_TEXTURE_BYTES: usize = 72 * 1024 * 1024;
 
 type Decoded = (String, Option<(ColorImage, Option<Color32>, Option<Color32>)>);
 
@@ -30,7 +30,7 @@ pub struct Images {
     map: HashMap<String, State>,
     queue: Arc<(Mutex<VecDeque<String>>, Condvar)>,
     tick: u64,
-    tx: Sender<Decoded>,
+    tx: SyncSender<Decoded>,
     rx: Receiver<Decoded>,
     workers_started: bool,
     trim_pending: bool,
@@ -38,7 +38,8 @@ pub struct Images {
 
 impl Images {
     pub fn new() -> Self {
-        let (tx, rx) = channel();
+        // Decoded covers can accumulate while a minimized window stops drawing.
+        let (tx, rx) = sync_channel(8);
         Images { map: HashMap::new(), queue: Arc::new((Mutex::new(VecDeque::new()), Condvar::new())), tick: 0, tx, rx, workers_started: false, trim_pending: false }
     }
 
@@ -64,7 +65,7 @@ impl Images {
                     }
                 };
                 let result = load_bytes(&key).and_then(|b| decode(&b, &key));
-                let _ = tx.send((key, result));
+                if tx.send((key, result)).is_err() { return; }
                 ctx.request_repaint();
             });
         }
@@ -181,7 +182,7 @@ fn decode(bytes: &[u8], key: &str) -> Option<(ColorImage, Option<Color32>, Optio
     // Covers are shrunk to 600 px; a wide banner keeps its sharpness (it is drawn across the page).
     let max = if key.contains("w1920-h1080") { 1920 } else { 600 };
     let img = if img.width() > max || img.height() > max { img.thumbnail(max, max) } else { img };
-    let rgba = img.to_rgba8();
+    let rgba = img.into_rgba8();
     let small = image::imageops::thumbnail(&rgba, 50, 50);
     let (dv, mu) = palette(&small);
     let size = [rgba.width() as usize, rgba.height() as usize];

@@ -403,6 +403,7 @@ pub struct App {
     fail_streak: u32,
     pending_resume_ms: Option<u64>,
     last_save: Instant,
+    last_interaction: Instant,
 
     // lyrics
     pub lyrics: HashMap<String, LyricsState>,
@@ -575,6 +576,7 @@ impl App {
             fail_streak: 0,
             pending_resume_ms: None,
             last_save: Instant::now(),
+            last_interaction: Instant::now(),
             lyrics: HashMap::new(),
             translations: HashMap::new(),
             show_translation: false,
@@ -650,6 +652,9 @@ impl App {
             app.index = app.store.last_index.min(app.queue.len() - 1);
             app.current = app.queue.get(app.index).cloned();
             app.pending_resume_ms = Some(app.store.last_position_ms);
+            if app.current.as_ref().is_some_and(|t| t.is_online() && app.ready_path(t).is_none()) {
+                crate::resolver::warm_up();
+            }
         }
         app
     }
@@ -682,6 +687,7 @@ impl App {
     // ------------------------------------------------------------ loading data
 
     pub fn load_home(&mut self) {
+        crate::resolver::warm_up();
         self.home_started = true;
         self.home = Loadable::Loading;
         self.spawn(|| Msg::Home(ytm::home()));
@@ -725,6 +731,7 @@ impl App {
     }
 
     pub fn load_categories(&mut self) {
+        crate::resolver::warm_up();
         self.browse_started = true;
         self.categories = Loadable::Loading;
         self.spawn(|| Msg::Categories(ytm::categories()));
@@ -2799,14 +2806,17 @@ impl App {
                 eprintln!("[Musica] first_pcm mode={mode} ms={:.2}", elapsed.as_secs_f64()*1000.);
             }
         }
+        self.finish_transition();
         if let Some(err) = self.status.error.clone() {
             if self.status.finished {
+                self.pending_resume_ms = Some(self.status.position_ms);
+                self.save_position();
                 self.toast(err);
                 self.engine.stop();
                 self.status = self.engine.status();
+                return;
             }
         }
-        self.finish_transition();
         if self.current.is_some() && self.status.loaded && self.status.playing && self.status.finished && !self.status.fading && !self.loading {
             self.on_track_end();
             return;
@@ -2822,7 +2832,6 @@ impl App {
         let s = &self.store.settings;
         let crossfade_ms = s.crossfade_ms;
         let dj = s.crossfade_dj;
-        let next_track = self.queue.get(self.index + 1).cloned().filter(|t| !self.store.is_blocked(t));
         // Crossfade (SongPlayer.triggerCrossfade).
         let crossfade = s.crossfade_on();
         if crossfade
@@ -2833,12 +2842,11 @@ impl App {
             && self.fade_target.is_none()
             && self.status.duration_ms > 0
         {
-            if let Some(next) = next_track.clone() {
-                let remaining = self.status.duration_ms.saturating_sub(self.status.position_ms);
-                if remaining <= crossfade_ms as u64 + 15_000 {
-                    if self.ready_path(&next).is_none() {
-                        self.request_resolve(&next, ResolvePurpose::Preload);
-                    }
+            let remaining = self.status.duration_ms.saturating_sub(self.status.position_ms);
+            if let Some(next) = self.queue.get(self.index + 1)
+                .filter(|t| remaining <= crossfade_ms as u64 + 15_000 && !self.store.is_blocked(t)).cloned() {
+                if self.ready_path(&next).is_none() {
+                    self.request_resolve(&next, ResolvePurpose::Preload);
                 }
                 // startPositionWatch$1 @0x01e4: position >= duration - crossfadeMs.
                 if remaining <= crossfade_ms as u64 {
@@ -2855,7 +2863,10 @@ impl App {
         if self.store.settings.fast_start && self.status.playing && !self.loading && !self.repeat && !crossfade {
             let remaining = self.status.duration_ms.saturating_sub(self.status.position_ms);
             if self.status.position_ms < 10_000 || (self.status.duration_ms > 0 && remaining < 30_000) {
-                if let Some(next) = next_track.as_ref() { self.prime(next, 0); }
+                if let Some(next) = self.queue.get(self.index + 1)
+                    .filter(|t| t.is_online() && !self.store.is_blocked(t)).cloned() {
+                    self.prime(&next, 0);
+                }
             }
         } else if self.store.settings.preload && self.status.playing && self.status.loaded && !self.loading {
             for k in 1..=2 {
@@ -2866,11 +2877,13 @@ impl App {
                 }
             }
         }
-        let _ = next_track;
         // startPositionWatch$1: 250 ms ticks, position saved every 12th tick (3 s).
         if self.last_save.elapsed() > Duration::from_millis(POSITION_SAVE_MS) {
             self.last_save = Instant::now();
             self.save_position();
+            if !self.loading && !(self.status.playing && self.current.as_ref().is_some_and(Track::is_online)) {
+                crate::resolver::release_if_idle();
+            }
         }
     }
 
@@ -3002,6 +3015,9 @@ impl App {
                 self.open_item(item)
             }
             Action::Prefetch(_) | Action::PrefetchHot(_) | Action::Prime(_) if self.dj.enabled => {}
+            // An idle playlist or stationary pointer should not re-open a
+            // speculative decoder each time it expires. Queue priming is separate.
+            Action::PrefetchHot(_) | Action::Prime(_) if self.last_interaction.elapsed() > Duration::from_secs(30) => {}
             Action::Prefetch(t) => self.prefetch(&t, false),
             Action::PrefetchHot(t) => {
                 if self.store.settings.fast_start { self.prime(&t, 0); }
@@ -3534,6 +3550,9 @@ impl App {
     }
 
     pub fn update(&mut self) {
+        if self.ctx.input(|i| !i.events.is_empty()) {
+            self.last_interaction = Instant::now();
+        }
         self.refresh_downloads();
         if !matches!(self.route, Route::UserPlaylist(_)) {
             self.recommendations.leave();

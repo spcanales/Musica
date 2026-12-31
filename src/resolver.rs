@@ -6,13 +6,14 @@ use std::path::Path;
 use std::process::{Child, ChildStdin, Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{mpsc, Arc, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 type Replies = Arc<Mutex<HashMap<u64, mpsc::Sender<Value>>>>;
 struct Worker {
     child: Child,
     input: ChildStdin,
     replies: Replies,
+    last_use: Instant,
 }
 
 static WORKER: Mutex<Option<Worker>> = Mutex::new(None);
@@ -64,6 +65,7 @@ impl Worker {
             child,
             input,
             replies,
+            last_use: Instant::now(),
         })
     }
 }
@@ -77,13 +79,26 @@ impl Drop for Worker {
 pub fn warm_up() {
     std::thread::spawn(|| {
         let mut guard = WORKER.lock().unwrap();
-        if guard.is_none() {
+        if let Some(w) = guard.as_mut() {
+            w.last_use = Instant::now();
+        } else {
             *guard = Worker::start();
         }
     });
 }
 pub fn stop() {
     WORKER.lock().unwrap().take();
+}
+
+/// Let the next online action start a new helper after a long pause.
+pub fn release_if_idle() {
+    let Ok(mut worker) = WORKER.try_lock() else { return };
+    if worker.as_ref().is_some_and(|w| w.last_use.elapsed() > Duration::from_secs(120)
+        && w.replies.lock().unwrap().is_empty()) {
+        let old = worker.take();
+        drop(worker);
+        std::thread::spawn(move || drop(old));
+    }
 }
 
 fn request(mut payload: Value) -> Option<Value> {
@@ -102,6 +117,7 @@ fn request(mut payload: Value) -> Option<Value> {
             *guard = Worker::start();
         }
         let w = guard.as_mut()?;
+        w.last_use = Instant::now();
         w.replies.lock().unwrap().insert(id, tx);
         if writeln!(w.input, "{payload}").is_err() {
             guard.take();
@@ -116,10 +132,12 @@ fn request(mut payload: Value) -> Option<Value> {
     msg.ok().filter(|v| !v.is_null())
 }
 
-pub fn endpoint(page: &str, format: &str, refresh: bool) -> Option<String> {
-    request(json!({"page":page,"format":format,"refresh":refresh}))?
-        .as_str()
-        .map(String::from)
+pub fn endpoint(page: &str, format: &str, refresh: bool) -> Option<(String, u64)> {
+    let response = request(json!({"page":page,"format":format,"refresh":refresh}))?;
+    // Also accept older workers which returned just the URL.
+    let url = response.as_str().or_else(|| response["url"].as_str())?;
+    let seconds = response["duration"].as_f64().unwrap_or_default();
+    Some((url.to_owned(), (seconds * 1000.).round() as u64))
 }
 pub fn search(query: &str) -> Option<Value> {
     request(json!({"query":query,"format":crate::store::Quality::High.ytdlp_format()}))

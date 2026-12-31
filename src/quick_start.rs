@@ -7,7 +7,9 @@ use crate::{
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
-const LIMIT: usize = 3;
+// Two primed decoders cover the next track and a hovered row. Playback
+// always wins, and a DJ transition still has its dedicated reservation.
+const LIMIT: usize = 2;
 const LIFE: Duration = Duration::from_secs(75);
 pub type Audio = Box<dyn PcmSource>;
 pub type ResultAudio = Result<Audio, String>;
@@ -34,7 +36,29 @@ impl Key {
         })
     }
     pub fn open(&self) -> ResultAudio {
-        crate::helper::live_source(&self.page, self.quality, self.rate, self.start)
+        let inner = crate::helper::live_source(&self.page, self.quality, self.rate, self.start, false)?;
+        Ok(Box::new(Stream { key: self.clone(), inner }))
+    }
+}
+
+/// The signed endpoint of a primed decoder can expire before it plays.
+/// Only the provider key survives a reconnection.
+struct Stream {
+    key: Key,
+    inner: Audio,
+}
+
+impl PcmSource for Stream {
+    fn next_chunk(&mut self) -> Option<Vec<f32>> { self.inner.next_chunk() }
+    fn seek(&mut self, ms: u64) -> bool { self.inner.seek(ms) }
+    fn duration_ms(&self) -> u64 { self.inner.duration_ms() }
+    fn failed(&self) -> bool { self.inner.failed() }
+    fn reconnect(&mut self, ms: u64) -> bool {
+        let k = &self.key;
+        match crate::helper::live_source(&k.page, k.quality, k.rate, ms, true) {
+            Ok(source) => { self.inner = source; true }
+            Err(_) => false,
+        }
     }
 }
 

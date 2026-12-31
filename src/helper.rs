@@ -571,15 +571,16 @@ fn run_ytdlp_once(bin: &Path, url: &str, quality: Quality, out_template: &str, w
 
 
 /// Resolve only the selected provider. Keep expiring media URLs out of library.json.
-pub fn live_source(page: &str, quality: Quality, rate: u32, start: u64) -> Result<Box<dyn crate::audio::decode::PcmSource>, String> {
+pub fn live_source(page: &str, quality: Quality, rate: u32, start: u64, refresh: bool) -> Result<Box<dyn crate::audio::decode::PcmSource>, String> {
     let soundcloud = crate::providers::is_soundcloud(page);
     if !soundcloud && !page.starts_with("https://music.youtube.com/watch?v=") {
         return Err("Invalid provider".into());
     }
-    if let Some(url) = crate::resolver::endpoint(page, quality.ytdlp_format(), false) {
-        if let Ok(source) = open_endpoint(&url, soundcloud, rate, start) {
+    if let Some((url, duration)) = crate::resolver::endpoint(page, quality.ytdlp_format(), refresh) {
+        if let Ok(source) = open_endpoint(&url, soundcloud, rate, start, duration) {
             return Ok(source);
         }
+        if refresh { return Err("Could not resume the stream".into()); }
     }
     // Keep the standalone, full-format resolver for unavailable runtimes and incompatible streams.
     let bin = ensure()?;
@@ -588,21 +589,24 @@ pub fn live_source(page: &str, quality: Quality, rate: u32, start: u64) -> Resul
     if !soundcloud {
         for rt in js_runtimes() { cmd.args(["--js-runtimes",rt]); }
     }
-    let out = cmd.args(["-f",quality.ytdlp_format(),"-g","--",page]).output().map_err(|e| e.to_string())?;
+    let out = cmd.args(["-f", quality.ytdlp_format(), "--print", "%(url)s\t%(duration)s", "--", page])
+        .output().map_err(|e| e.to_string())?;
     if !out.status.success() { return Err("No media URL".into()); }
     let text = String::from_utf8_lossy(&out.stdout);
-    let url = text.lines().find(|s| s.starts_with("https://")).ok_or("Missing HTTPS stream")?;
-    open_endpoint(url,soundcloud,rate,start)
+    let line = text.lines().find(|s| s.starts_with("https://")).ok_or("Missing HTTPS stream")?;
+    let (url, seconds) = line.split_once('\t').unwrap_or((line, ""));
+    let duration = (seconds.parse::<f64>().unwrap_or_default() * 1000.).round() as u64;
+    open_endpoint(url, soundcloud, rate, start, duration)
 }
 
-fn open_endpoint(url: &str, soundcloud: bool, rate: u32, start: u64) -> Result<Box<dyn crate::audio::decode::PcmSource>, String> {
+fn open_endpoint(url: &str, soundcloud: bool, rate: u32, start: u64, duration: u64) -> Result<Box<dyn crate::audio::decode::PcmSource>, String> {
     if !url.starts_with("https://") { return Err("Invalid transport".into()); }
     let host = url[8..].split('/').next().unwrap_or_default();
     let valid = if soundcloud {
         host.ends_with(".soundcloud.cloud") || host.ends_with(".sndcdn.com") || host.ends_with(".soundcloud.com")
     } else { host.ends_with(".googlevideo.com") };
     if !valid { return Err("Unsupported media server".into()); }
-    crate::audio::decode::open_stream(url,rate,start)
+    crate::audio::decode::open_stream(url,rate,start,duration)
 }
 
 /// Ask yt-dlp only for the direct audio address (no download), using the same attempt order.
@@ -712,70 +716,105 @@ pub fn probe_speed(url: &str) {
     }
 }
 
-/// Download a direct address in parallel pieces (YouTube serves ranged requests far faster than one
-/// long request). Returns the bytes.
-fn download_parallel(url: &str) -> Result<Vec<u8>, String> {
-    use std::sync::atomic::{AtomicUsize, Ordering};
-    use std::sync::Arc;
-    const CHUNK: usize = 1024 * 1024;
-    let get_range = |a: usize, b: usize| -> Result<(Vec<u8>, Option<usize>), String> {
+const AUDIO_CHUNK: usize = 1024 * 1024;
+
+fn read_piece(range: &str, mut reader: impl std::io::Read, start: usize, end: usize) -> Result<(Vec<u8>, usize), String> {
+    let invalid = "unexpected audio range";
+    let (bounds, size) = range.trim().split_once('/').ok_or(invalid)?;
+    let total = size.parse::<usize>().map_err(|_| invalid)?;
+    if total == 0 || total > 200 * 1024 * 1024 || start >= total || start > end || end - start >= AUDIO_CHUNK {
+        return Err(invalid.into());
+    }
+    let last = end.min(total - 1);
+    if bounds != format!("bytes {start}-{last}") {
+        return Err(invalid.into());
+    }
+    let mut bytes = vec![0; last - start + 1];
+    reader.read_exact(&mut bytes).map_err(|_| "a piece of the song came back short")?;
+    Ok((bytes, total))
+}
+
+/// Keep just one piece per worker. Only publish the temporary file once
+/// every range (including the first) has been received and verified.
+fn download_parallel(url: &str, file: &mut std::fs::File) -> Result<(), String> {
+    let started = std::time::Instant::now();
+    let total = write_pieces(file, |a, b| {
         let resp = ureq::get(url)
             .set("Range", &format!("bytes={a}-{b}"))
             .timeout(std::time::Duration::from_secs(30))
             .call()
             .map_err(|e| e.to_string())?;
-        let total = resp
-            .header("Content-Range")
-            .and_then(|v| v.rsplit('/').next())
-            .and_then(|v| v.trim().parse::<usize>().ok());
-        let mut buf = Vec::new();
-        std::io::Read::read_to_end(&mut resp.into_reader(), &mut buf).map_err(|e| e.to_string())?;
-        Ok((buf, total))
-    };
-    let started = std::time::Instant::now();
-    let (first, total) = get_range(0, CHUNK - 1)?;
-    let total = total.ok_or("the server didn't say how big the song is")?;
-    if total == 0 || total > 200 * 1024 * 1024 {
-        return Err("unexpected file size".into());
-    }
-    if first.len() >= total {
-        record_speed(first.len(), started);
-        return Ok(first);
-    }
-    let chunks = (total + CHUNK - 1) / CHUNK;
-    let results: Arc<Mutex<Vec<Option<Vec<u8>>>>> = Arc::new(Mutex::new(vec![None; chunks]));
-    results.lock().unwrap()[0] = Some(first);
-    let next = Arc::new(AtomicUsize::new(1));
-    let failed: Arc<Mutex<Option<String>>> = Arc::new(Mutex::new(None));
+        let header = resp.header("Content-Range").ok_or("missing audio range")?.to_owned();
+        read_piece(&header, resp.into_reader(), a, b)
+    })?;
+    record_speed(total, started);
+    Ok(())
+}
+
+fn write_pieces(
+    file: &mut std::fs::File,
+    get_range: impl Fn(usize, usize) -> Result<(Vec<u8>, usize), String> + Sync,
+) -> Result<usize, String> {
+    use std::io::{Seek, SeekFrom, Write};
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    let (first, total) = get_range(0, AUDIO_CHUNK - 1)?;
+    file.write_all(&first).map_err(|e| e.to_string())?;
+    drop(first);
+    let output = Mutex::new(file);
+    let next = AtomicUsize::new(AUDIO_CHUNK);
+    let failed = Mutex::new(None);
     std::thread::scope(|sc| {
-        for _ in 0..6.min(chunks) {
-            let (results, next, failed) = (results.clone(), next.clone(), failed.clone());
-            sc.spawn(move || loop {
-                let i = next.fetch_add(1, Ordering::SeqCst);
-                if i >= chunks || failed.lock().unwrap().is_some() {
+        for _ in 0..6.min((total - 1) / AUDIO_CHUNK) {
+            sc.spawn(|| loop {
+                let a = next.fetch_add(AUDIO_CHUNK, Ordering::Relaxed);
+                if a >= total || failed.lock().unwrap().is_some() { break; }
+                let b = (a + AUDIO_CHUNK).min(total) - 1;
+                let result = get_range(a, b).or_else(|_| get_range(a, b)).and_then(|(bytes, size)| {
+                    if size != total { return Err("audio size changed".into()); }
+                    let mut out = output.lock().unwrap();
+                    out.seek(SeekFrom::Start(a as u64))
+                        .and_then(|_| out.write_all(&bytes)).map_err(|e| e.to_string())
+                });
+                if let Err(err) = result {
+                    *failed.lock().unwrap() = Some(err);
                     break;
-                }
-                let a = i * CHUNK;
-                let b = ((i + 1) * CHUNK).min(total) - 1;
-                // One retry per piece.
-                let r = get_range(a, b).or_else(|_| get_range(a, b));
-                match r {
-                    Ok((buf, _)) if buf.len() == b - a + 1 => results.lock().unwrap()[i] = Some(buf),
-                    Ok(_) => *failed.lock().unwrap() = Some("a piece of the song came back short".into()),
-                    Err(e) => *failed.lock().unwrap() = Some(e),
                 }
             });
         }
     });
-    if let Some(e) = failed.lock().unwrap().take() {
-        return Err(e);
-    }
-    let mut out = Vec::with_capacity(total);
-    for part in results.lock().unwrap().iter() {
-        out.extend_from_slice(part.as_ref().ok_or("a piece of the song is missing")?);
-    }
-    record_speed(out.len(), started);
-    Ok(out)
+    if let Some(err) = failed.into_inner().unwrap() { return Err(err); }
+    Ok(total)
+}
+
+#[test]
+fn cache_rejects_truncated_or_misplaced_ranges_even_on_the_first_request() {
+    let data = &b"test"[..];
+    assert_eq!(read_piece("bytes 0-3/4", data, 0, 99).unwrap(), (data.to_vec(), 4));
+    assert_eq!(read_piece("bytes 4-7/8", data, 4, 7).unwrap().1, 8);
+    assert!(read_piece("bytes 0-3/8", &data[..3], 0, 3).is_err());
+    assert!(read_piece("bytes 0-2/8", data, 0, 3).is_err());
+    assert!(read_piece("bytes 0-3/8", data, 4, 7).is_err());
+    assert!(read_piece("bytes 0-3/0", data, 0, 7).is_err());
+}
+
+#[test]
+fn cache_writes_in_offset_order_and_retries_only_the_failed_piece() {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    let total = 2 * AUDIO_CHUNK + 173;
+    let tries = AtomicUsize::new(0);
+    let tmp = tempfile::NamedTempFile::new().unwrap();
+    let mut file = tmp.reopen().unwrap();
+    let written = write_pieces(&mut file, |start, end| {
+        if start == AUDIO_CHUNK && tries.fetch_add(1, Ordering::Relaxed) == 0 {
+            return Err("interrupted".into());
+        }
+        Ok((vec![(start / AUDIO_CHUNK) as u8; end - start + 1], total))
+    });
+    assert_eq!(written, Ok(total));
+    assert_eq!(tries.load(Ordering::Relaxed), 2);
+    let data = std::fs::read(tmp.path()).unwrap();
+    assert_eq!(data.len(), total);
+    assert!(data.iter().enumerate().all(|(i, byte)| *byte == (i / AUDIO_CHUNK) as u8));
 }
 
 /// The picture qualities offered, best first.
@@ -832,16 +871,14 @@ pub fn video_url(video_id: &str, height: u32) -> Result<String, String> {
 fn fetch_fast(video_id: &str, quality: Quality) -> Result<PathBuf, String> {
     let bin = ensure()?;
     let (url, ext) = resolve_direct(&bin, &format!("https://music.youtube.com/watch?v={video_id}"), quality)?;
-    let bytes = download_parallel(&url)?;
-    let dest = audio_cache().join(format!("{video_id}.{ext}"));
-    let tmp = audio_cache().join(format!("{video_id}.{ext}.part"));
-    std::fs::write(&tmp, &bytes).map_err(|e| e.to_string())?;
-    std::fs::rename(&tmp, &dest).map_err(|e| e.to_string())?;
-    let path = dest.to_string_lossy().into_owned();
-    if !crate::audio::decode::is_playable(&path) {
-        let _ = std::fs::remove_file(&dest);
+    let dir = audio_cache();
+    let dest = dir.join(format!("{video_id}.{ext}"));
+    let mut tmp = tempfile::NamedTempFile::new_in(dir).map_err(|e| e.to_string())?;
+    download_parallel(&url, tmp.as_file_mut())?;
+    if !crate::audio::decode::is_playable(&tmp.path().to_string_lossy()) {
         return Err("the downloaded audio is damaged".into());
     }
+    tmp.persist(&dest).map_err(|e| e.to_string())?;
     prune_cache();
     Ok(dest)
 }
