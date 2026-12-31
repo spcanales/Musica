@@ -1118,7 +1118,7 @@ Musica {} があります。設定から更新。
 
 Musica is up to date
 Musica está atualizado
-Musica está actualizado
+Musica está al día
 Musica est à jour
 Musica er oppdatert
 Musica är uppdaterat

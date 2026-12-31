@@ -1,19 +1,18 @@
-//! Updates: look for a newer Senthym release on GitHub, pick the package that matches how this copy was
-//! installed (Flatpak, AppImage, .deb, .rpm, Windows .exe, macOS .dmg), download it with its checksum
-//! verified and hand it over to be installed.
-
-use std::path::PathBuf;
+//! Stable releases of Musica from the project's own GitHub repository.
+use crate::i18n::{tr, trf};
+use sha2::Digest;
+use std::io::{Read, Write};
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::Arc;
+
+#[cfg(any(target_os = "linux", test))]
+mod debian;
+#[cfg(target_os = "macos")]
+mod macos;
 
 const REPO: &str = "spcanales/Musica";
 /// The version this program is.
 pub const CURRENT: &str = env!("CARGO_PKG_VERSION");
-
-/// The version to compare against (a developer can pretend to be older to try the update flow).
-pub fn current() -> String {
-    std::env::var("SENTHYM_FAKE_VERSION").ok().filter(|v| !v.is_empty()).unwrap_or_else(|| CURRENT.strip_suffix(".0").unwrap_or(CURRENT).to_string())
-}
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Kind {
@@ -23,7 +22,7 @@ pub enum Kind {
     Rpm,
     Windows,
     MacOs,
-    /// Built from source or run from some folder: no package fits it, the releases page is opened.
+    /// A build outside a recognized package.
     Other,
 }
 
@@ -42,7 +41,10 @@ fn appimage_path() -> Option<PathBuf> {
 }
 
 fn running_from_appimage_mount() -> bool {
-    std::env::current_exe().ok().map(|p| p.to_string_lossy().contains("/.mount_")).unwrap_or(false)
+    std::env::current_exe()
+        .ok()
+        .map(|p| p.to_string_lossy().contains("/.mount_"))
+        .unwrap_or(false)
 }
 
 /// Whether a package manager itself reports this program installed, by name — tried when the
@@ -50,11 +52,24 @@ fn running_from_appimage_mount() -> bool {
 /// other than `/usr/bin`, and a few merge `/usr/bin` into a path that does not literally start
 /// with it), since the package manager's own record is the authoritative source either way.
 fn package_installed(manager: &str, args: &[&str]) -> bool {
-    crate::sys::cmd(manager).args(args).stdin(std::process::Stdio::null()).output().map(|o| o.status.success()).unwrap_or(false)
+    crate::sys::cmd(manager)
+        .args(args)
+        .stdin(std::process::Stdio::null())
+        .output()
+        .map(|o| o.status.success())
+        .unwrap_or(false)
+}
+
+fn deb_name(arch: &str) -> Option<&'static str> {
+    match arch {
+        "aarch64" => Some("Musica-linux-arm64.deb"),
+        "x86_64" => Some("Musica-linux-amd64.deb"),
+        _ => None,
+    }
 }
 
 impl Kind {
-    /// How this copy of Senthym was installed.
+    /// How this copy of Musica was installed.
     pub fn detect() -> Kind {
         if cfg!(windows) {
             return Kind::Windows;
@@ -62,14 +77,19 @@ impl Kind {
         if cfg!(target_os = "macos") {
             return Kind::MacOs;
         }
-        if std::env::var_os("FLATPAK_ID").is_some() || std::path::Path::new("/.flatpak-info").exists() {
+        if std::env::var_os("FLATPAK_ID").is_some()
+            || std::path::Path::new("/.flatpak-info").exists()
+        {
             return Kind::Flatpak;
         }
         if appimage_path().is_some() || running_from_appimage_mount() {
             return Kind::AppImage;
         }
         let exe = std::env::current_exe().ok();
-        let in_usr_bin = exe.as_deref().map(|p| p.starts_with("/usr/bin")).unwrap_or(false);
+        let in_usr_bin = exe
+            .as_deref()
+            .map(|p| p.starts_with("/usr/bin"))
+            .unwrap_or(false);
         let has = |tool: &str| crate::sys::cmd(tool).arg("--version").output().is_ok();
         if in_usr_bin && std::path::Path::new("/usr/bin/dpkg").exists() {
             return Kind::Deb;
@@ -92,27 +112,33 @@ impl Kind {
     pub fn asset_name(&self) -> Option<&'static str> {
         let arm = cfg!(target_arch = "aarch64");
         match self {
-            Kind::Flatpak => Some(if arm { "Senthym-linux-aarch64.flatpak" } else { "Senthym-linux-x86_64.flatpak" }),
-            Kind::AppImage => Some(if arm { "Senthym-linux-aarch64.AppImage" } else { "Senthym-linux-x86_64.AppImage" }),
-            Kind::Deb => Some(if arm { "Musica-linux-arm64.deb" } else { "Musica-linux-amd64.deb" }),
-            Kind::Rpm => Some(if arm { "Senthym-linux-aarch64.rpm" } else { "Senthym-linux-x86_64.rpm" }),
+            Kind::Flatpak => Some(if arm {
+                "Senthym-linux-aarch64.flatpak"
+            } else {
+                "Senthym-linux-x86_64.flatpak"
+            }),
+            Kind::AppImage => Some(if arm {
+                "Senthym-linux-aarch64.AppImage"
+            } else {
+                "Senthym-linux-x86_64.AppImage"
+            }),
+            Kind::Deb => deb_name(std::env::consts::ARCH),
+            Kind::Rpm => Some(if arm {
+                "Senthym-linux-aarch64.rpm"
+            } else {
+                "Senthym-linux-x86_64.rpm"
+            }),
             Kind::Windows => Some("Senthym-windows.exe"),
-            Kind::MacOs => Some("Senthym-macos-universal.dmg"),
+            Kind::MacOs => arm.then_some("Musica-arm64.zip"),
             // However this copy got here, the AppImage runs anywhere with nothing to install, so
             // it is still offered — a concrete package to download, never just a web page.
-            Kind::Other => cfg!(target_os = "linux").then(|| if arm { "Senthym-linux-aarch64.AppImage" } else { "Senthym-linux-x86_64.AppImage" }),
-        }
-    }
-
-    pub fn label(&self) -> &'static str {
-        match self {
-            Kind::Flatpak => "Flatpak",
-            Kind::AppImage => "AppImage",
-            Kind::Deb => ".deb package",
-            Kind::Rpm => ".rpm package",
-            Kind::Windows => crate::i18n::tr("Windows program"),
-            Kind::MacOs => "macOS app",
-            Kind::Other => crate::i18n::tr("this copy"),
+            Kind::Other => cfg!(target_os = "linux").then(|| {
+                if arm {
+                    "Senthym-linux-aarch64.AppImage"
+                } else {
+                    "Senthym-linux-x86_64.AppImage"
+                }
+            }),
         }
     }
 }
@@ -121,7 +147,6 @@ impl Kind {
 #[derive(Clone, Debug)]
 pub struct Release {
     pub version: String,
-    pub page: String,
     pub asset: Option<Asset>,
 }
 
@@ -134,134 +159,240 @@ pub struct Asset {
     pub sha256: Option<String>,
 }
 
-/// Numbers of a version such as "1.2.0", "v1.2" or "1.0": compared piece by piece, missing pieces are 0.
-fn parts(v: &str) -> Vec<u64> {
-    v.trim().trim_start_matches(['v', 'V']).split(|c: char| !c.is_ascii_digit()).filter(|p| !p.is_empty()).map(|p| p.parse().unwrap_or(0)).collect()
+/// Compare stable releases by semantic version, including an installed preview of that release.
+fn version(text: &str) -> Option<semver::Version> {
+    let text = text.trim().trim_start_matches(['v', 'V']);
+    if text.bytes().filter(|c| *c == b'.').count() == 1
+        && text.bytes().all(|b| b.is_ascii_digit() || b == b'.')
+    {
+        return semver::Version::parse(&format!("{text}.0")).ok();
+    }
+    semver::Version::parse(text).ok()
 }
 
 pub fn is_newer(candidate: &str, current: &str) -> bool {
-    let (a, b) = (parts(candidate), parts(current));
-    if a.is_empty() {
-        return false;
+    match (version(candidate), version(current)) {
+        (Some(next), Some(now)) => next.pre.is_empty() && next.cmp_precedence(&now).is_gt(),
+        _ => false,
     }
-    for i in 0..a.len().max(b.len()) {
-        let (x, y) = (a.get(i).copied().unwrap_or(0), b.get(i).copied().unwrap_or(0));
-        if x != y {
-            return x > y;
-        }
-    }
-    false
 }
 
 fn agent() -> ureq::Agent {
+    use std::time::Duration;
     ureq::AgentBuilder::new()
-        .timeout_connect(std::time::Duration::from_secs(10))
-        .timeout_read(std::time::Duration::from_secs(30))
+        .https_only(true)
+        .timeout_connect(Duration::from_secs(8))
+        .timeout_read(Duration::from_secs(30))
+        .timeout(Duration::from_secs(300))
         .user_agent(&format!("Musica/{CURRENT}"))
         .build()
 }
 
-/// The latest published release, if it is newer than this program. `Ok(None)`: up to date.
 pub fn check(kind: &Kind) -> Result<Option<Release>, String> {
-    let v: serde_json::Value = agent()
-        .get(&format!("https://api.github.com/repos/{REPO}/releases/latest"))
+    check_from(kind, CURRENT)
+}
+
+pub fn check_from(kind: &Kind, installed: &str) -> Result<Option<Release>, String> {
+    let response = agent()
+        .get(&format!(
+            "https://api.github.com/repos/{REPO}/releases/latest"
+        ))
         .set("Accept", "application/vnd.github+json")
+        .timeout(std::time::Duration::from_secs(15))
         .call()
-        .map_err(|e| crate::i18n::trf("Couldn't reach GitHub ({})", &[&e]))?
-        .into_json()
+        .map_err(|e| trf("Couldn't reach GitHub ({})", &[&e]))?;
+    let json = serde_json::from_reader(response.into_reader().take(2 * 1024 * 1024))
         .map_err(|e| e.to_string())?;
-    let tag = v["tag_name"].as_str().ok_or(crate::i18n::tr("GitHub's answer had no version"))?.to_string();
-    if !is_newer(&tag, &current()) {
+    parse_release(&json, kind, installed)
+}
+
+fn parse_release(
+    v: &serde_json::Value,
+    kind: &Kind,
+    installed: &str,
+) -> Result<Option<Release>, String> {
+    if v["draft"] == true || v["prerelease"] == true {
         return Ok(None);
     }
-    let want = kind.asset_name();
-    let asset = v["assets"].as_array().and_then(|a| {
-        a.iter().find(|x| x["name"].as_str() == want).and_then(|x| {
-            let url = x["browser_download_url"].as_str()?;
-            // Only ever downloaded from this project's own releases.
-            if !url.starts_with(&format!("https://github.com/{REPO}/releases/download/")) {
-                return None;
-            }
-            Some(Asset {
-                name: x["name"].as_str()?.to_string(),
-                url: url.to_string(),
-                size: x["size"].as_u64().unwrap_or(0),
-                sha256: x["digest"].as_str().and_then(|d| d.strip_prefix("sha256:")).map(|h| h.to_lowercase()),
-            })
+    let tag = v["tag_name"]
+        .as_str()
+        .ok_or(tr("GitHub's answer had no version"))?;
+    let number = tag.strip_prefix(['v', 'V']).unwrap_or(tag);
+    let ver = semver::Version::parse(number).map_err(|_| tr("GitHub's answer had no version"))?;
+    if !ver.build.is_empty() || !is_newer(number, installed) {
+        return Ok(None);
+    }
+    let url = |name: &str| format!("https://github.com/{REPO}/releases/download/{tag}/{name}");
+    let find = |name: &str| {
+        v["assets"].as_array()?.iter().find(|a| {
+            a["name"] == name && a["state"] == "uploaded" && a["browser_download_url"] == url(name)
         })
-    });
+    };
+    let asset = if let Some((name, a)) = kind
+        .asset_name()
+        .and_then(|name| find(name).map(|a| (name, a)))
+    {
+        let size = a["size"]
+            .as_u64()
+            .filter(|n| (1..=512 * 1024 * 1024).contains(n))
+            .ok_or(tr("The update package size is invalid."))?;
+        let sha256 = match a["digest"].as_str() {
+            Some(digest) => Some(normalize_hash(
+                digest.strip_prefix("sha256:").unwrap_or(""),
+            )?),
+            None if find(&format!("{name}.sha256")).is_some() => None,
+            None => return Err(tr("The update has no valid checksum.").into()),
+        };
+        Some(Asset {
+            name: name.into(),
+            url: url(name),
+            size,
+            sha256,
+        })
+    } else {
+        None
+    };
     Ok(Some(Release {
-        version: tag.trim_start_matches(['v', 'V']).to_string(),
-        page: v["html_url"].as_str().unwrap_or(&format!("https://github.com/{REPO}/releases")).to_string(),
+        version: number.to_string(),
         asset,
     }))
 }
 
-/// The folder updates are saved in.
-fn folder() -> PathBuf {
-    if let Some(d) = std::env::var_os("SENTHYM_UPDATE_DIR") {
-        return PathBuf::from(d);
+fn normalize_hash(hash: &str) -> Result<String, String> {
+    if hash.len() == 64 && hash.bytes().all(|b| b.is_ascii_hexdigit()) {
+        Ok(hash.to_ascii_lowercase())
+    } else {
+        Err(tr("The update has no valid checksum.").into())
     }
-    dirs::download_dir().unwrap_or_else(|| crate::store::data_dir().join("updates"))
 }
 
-/// Download the package (progress is counted in `got`), check it against its checksum, and return where
-/// it was saved. A file that doesn't match is deleted and never kept.
-pub fn download(rel: &Release, got: Arc<AtomicU64>) -> Result<PathBuf, String> {
-    let asset = rel.asset.as_ref().ok_or(crate::i18n::tr("This release has no package for how Senthym is installed here"))?;
-    let dir = folder();
-    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    let dest = dir.join(&asset.name);
-    let tmp = dir.join(format!("{}.part", asset.name));
-    let resp = agent()
-        .get(&asset.url)
+fn parse_checksum(text: &str, name: &str) -> Result<String, String> {
+    let mut fields = text.split_whitespace();
+    let hash = fields.next().unwrap_or_default();
+    if fields.next() != Some(name) || fields.next().is_some() {
+        return Err(tr("The update has no valid checksum.").into());
+    }
+    normalize_hash(hash)
+}
+
+/// The sidecar is used only for older GitHub responses without an asset digest.
+fn expected_hash(asset: &Asset) -> Result<String, String> {
+    if let Some(hash) = &asset.sha256 {
+        return normalize_hash(hash);
+    }
+    let mut text = String::new();
+    agent()
+        .get(&format!("{}.sha256", asset.url))
         .call()
-        .map_err(|e| crate::i18n::trf("Couldn't download the update ({})", &[&e]))?;
-    let mut reader = resp.into_reader();
-    let mut file = std::fs::File::create(&tmp).map_err(|e| e.to_string())?;
-    let mut hasher = <sha2::Sha256 as sha2::Digest>::new();
-    let mut buf = vec![0u8; 256 * 1024];
-    let limit = asset.size.max(1).saturating_add(1024 * 1024);
+        .map_err(|e| trf("Couldn't download the update ({})", &[&e]))?
+        .into_reader()
+        .take(1024)
+        .read_to_string(&mut text)
+        .map_err(|e| e.to_string())?;
+    parse_checksum(&text, &asset.name)
+}
+
+fn write_verified(
+    mut reader: impl Read,
+    asset: &Asset,
+    hash: &str,
+    got: &AtomicU64,
+    dir: &Path,
+) -> Result<PathBuf, String> {
+    let mut tmp = tempfile::NamedTempFile::new_in(dir).map_err(|e| e.to_string())?;
+    let mut sha = sha2::Sha256::new();
+    let mut buf = vec![0u8; 128 * 1024];
     let mut total = 0u64;
     loop {
-        let n = std::io::Read::read(&mut reader, &mut buf).map_err(|e| crate::i18n::trf("The download stopped ({})", &[&e]))?;
+        let n = reader
+            .read(&mut buf)
+            .map_err(|e| trf("The download stopped ({})", &[&e]))?;
         if n == 0 {
             break;
         }
         total += n as u64;
-        // Never more than the release said the file is (plus a little).
-        if asset.size > 0 && total > limit {
-            let _ = std::fs::remove_file(&tmp);
-            return Err(crate::i18n::tr("The download is bigger than it should be, so it was thrown away").into());
+        if total > asset.size {
+            return Err(
+                tr("The download is bigger than it should be, so it was thrown away").into(),
+            );
         }
-        sha2::Digest::update(&mut hasher, &buf[..n]);
-        std::io::Write::write_all(&mut file, &buf[..n]).map_err(|e| e.to_string())?;
+        tmp.write_all(&buf[..n]).map_err(|e| e.to_string())?;
+        sha.update(&buf[..n]);
         got.store(total, Ordering::Relaxed);
     }
-    drop(file);
-    if asset.size > 0 && total != asset.size {
-        let _ = std::fs::remove_file(&tmp);
-        return Err(crate::i18n::tr("The download is incomplete, please try again").into());
+    if total != asset.size {
+        return Err(tr("The download is incomplete, please try again").into());
     }
-    let sum: String = sha2::Digest::finalize(hasher).iter().map(|b| format!("{b:02x}")).collect();
-    match &asset.sha256 {
-        Some(expected) if *expected != sum => {
-            let _ = std::fs::remove_file(&tmp);
-            return Err(crate::i18n::tr("The download doesn't match its checksum, so it was not kept").into());
-        }
-        _ => {}
+    if format!("{:x}", sha.finalize()) != hash {
+        return Err(tr("The download doesn't match its checksum, so it was not kept").into());
     }
-    let _ = std::fs::remove_file(&dest);
-    std::fs::rename(&tmp, &dest).map_err(|e| e.to_string())?;
+    let file = dir.join(&asset.name);
+    tmp.persist(&file).map_err(|e| e.to_string())?;
     #[cfg(unix)]
     if asset.name.ends_with(".AppImage") {
         use std::os::unix::fs::PermissionsExt;
-        let _ = std::fs::set_permissions(&dest, std::fs::Permissions::from_mode(0o755));
+        std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o755))
+            .map_err(|e| e.to_string())?;
     }
-    Ok(dest)
+    Ok(file)
 }
 
-/// What installing did: what to tell the person, and what to start once Senthym has closed.
+pub fn download(rel: &Release, got: &AtomicU64, dir: &Path) -> Result<PathBuf, String> {
+    let asset = rel.asset.as_ref().ok_or(tr(
+        "This release has no package for how Musica is installed here",
+    ))?;
+    let hash = expected_hash(asset)?;
+    let response = agent()
+        .get(&asset.url)
+        .call()
+        .map_err(|e| trf("Couldn't download the update ({})", &[&e]))?;
+    write_verified(response.into_reader(), asset, &hash, got, dir)
+}
+
+// Keep partially downloaded files and unpacked bundles private and out of Spotlight.
+fn staging(parent: &Path) -> std::io::Result<tempfile::TempDir> {
+    let mut builder = tempfile::Builder::new();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        builder.permissions(std::fs::Permissions::from_mode(0o700));
+    }
+    builder
+        .prefix(".musica-update-")
+        .suffix(".noindex")
+        .tempdir_in(parent)
+}
+
+pub fn apply(kind: &Kind, rel: &Release, got: &AtomicU64) -> Result<Outcome, String> {
+    if !is_newer(&rel.version, CURRENT)
+        || rel.asset.as_ref().map(|a| a.name.as_str()) != kind.asset_name()
+    {
+        return Err(tr("This update is not compatible with your installation.").into());
+    }
+    let dir = staging(&crate::store::cache_dir()).map_err(|e| e.to_string())?;
+    let path = download(rel, got, dir.path())?;
+    let data = crate::store::data_dir();
+    let lib = data.join("library.json");
+    if lib.is_file() {
+        let mut backup = tempfile::NamedTempFile::new_in(&data).map_err(|e| e.to_string())?;
+        std::io::copy(
+            &mut std::fs::File::open(lib).map_err(|e| e.to_string())?,
+            &mut backup,
+        )
+        .map_err(|e| e.to_string())?;
+        backup
+            .persist(data.join("library.json.before-update"))
+            .map_err(|e| e.to_string())?;
+    }
+    let outcome = install(kind, &path, &rel.version)?;
+    // A desktop package installer may still be reading the file.
+    if outcome.relaunch.is_none() {
+        let _ = dir.keep();
+    }
+    Ok(outcome)
+}
+
+/// What installing did: what to tell the person, and what to start once Musica has closed.
 pub struct Outcome {
     pub text: String,
     /// The program (and arguments) to open once this one has shut down; `None` when the person has to
@@ -270,26 +401,31 @@ pub struct Outcome {
 }
 
 fn done(text: &str, program: PathBuf, args: &[&str]) -> Outcome {
-    Outcome { text: text.to_string(), relaunch: Some((program, args.iter().map(|a| a.to_string()).collect())) }
+    Outcome {
+        text: text.to_string(),
+        relaunch: Some((program, args.iter().map(|a| a.to_string()).collect())),
+    }
 }
 
 fn manual(text: &str) -> Outcome {
-    Outcome { text: text.to_string(), relaunch: None }
+    Outcome {
+        text: text.to_string(),
+        relaunch: None,
+    }
 }
 
 /// Run a command that may ask for the person's password (polkit); true when it succeeded.
 fn ok(mut c: std::process::Command) -> bool {
-    c.stdin(std::process::Stdio::null()).output().map(|o| o.status.success()).unwrap_or(false)
+    c.stdin(std::process::Stdio::null())
+        .output()
+        .map(|o| o.status.success())
+        .unwrap_or(false)
 }
 
 /// Install the downloaded package in place, the way each kind allows. The person's library, sign-in and
 /// settings live in their own data folder, apart from the program, so the new version simply reads them.
 /// A copy of the library is kept next to it first, in case anything goes wrong.
-pub fn install(kind: &Kind, file: &std::path::Path) -> Result<Outcome, String> {
-    let lib = crate::store::data_dir().join("library.json");
-    if lib.exists() {
-        let _ = std::fs::copy(&lib, lib.with_extension("json.before-update"));
-    }
+fn install(kind: &Kind, file: &Path, _version: &str) -> Result<Outcome, String> {
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let opened = |text: &str| {
         crate::sys::open_path(file);
@@ -301,16 +437,26 @@ pub fn install(kind: &Kind, file: &std::path::Path) -> Result<Outcome, String> {
             // running from the mount alone (see `running_from_appimage_mount`), which correctly
             // offers the package but never gives a path to overwrite — the honest fallback is
             // the same one already used when nothing more specific is known at all.
-            let Some(current) = appimage_path() else { return Ok(opened(crate::i18n::tr("Downloaded. Run the new AppImage to update."))) };
+            let Some(current) = appimage_path() else {
+                return Ok(opened(crate::i18n::tr(
+                    "Downloaded. Run the new AppImage to update.",
+                )));
+            };
             let staged = current.with_extension("update");
-            std::fs::copy(file, &staged).map_err(|e| crate::i18n::trf("Couldn't replace the AppImage ({})", &[&e]))?;
+            std::fs::copy(file, &staged)
+                .map_err(|e| crate::i18n::trf("Couldn't replace the AppImage ({})", &[&e]))?;
             #[cfg(unix)]
             {
                 use std::os::unix::fs::PermissionsExt;
                 let _ = std::fs::set_permissions(&staged, std::fs::Permissions::from_mode(0o755));
             }
-            std::fs::rename(&staged, &current).map_err(|e| crate::i18n::trf("Couldn't replace the AppImage ({})", &[&e]))?;
-            done(crate::i18n::tr("Updated. Opening the new version…"), current, &[])
+            std::fs::rename(&staged, &current)
+                .map_err(|e| crate::i18n::trf("Couldn't replace the AppImage ({})", &[&e]))?;
+            done(
+                crate::i18n::tr("Updated. Opening the new version…"),
+                current,
+                &[],
+            )
         }
         Kind::Windows => {
             // A running .exe can be renamed but not overwritten: move it aside, put the new one in its place.
@@ -318,62 +464,83 @@ pub fn install(kind: &Kind, file: &std::path::Path) -> Result<Outcome, String> {
             let _ = std::fs::remove_file(&old);
             let swapped = std::fs::rename(&exe, &old).is_ok() && std::fs::copy(file, &exe).is_ok();
             if swapped {
-                done(crate::i18n::tr("Updated. Opening the new version…"), exe, &[])
+                done(
+                    crate::i18n::tr("Updated. Opening the new version…"),
+                    exe,
+                    &[],
+                )
             } else {
                 if old.exists() && !exe.exists() {
                     let _ = std::fs::rename(&old, &exe);
                 }
-                opened(crate::i18n::tr("Downloaded. Close Senthym and run the new file to update."))
+                opened(crate::i18n::tr(
+                    "Downloaded. Close Musica and run the new file to update.",
+                ))
             }
         }
+        #[cfg(target_os = "macos")]
         Kind::MacOs => {
-            // exe = Senthym.app/Contents/MacOS/senthym
-            let bundle = exe.parent().and_then(|p| p.parent()).and_then(|p| p.parent()).map(|p| p.to_path_buf()).filter(|p| p.extension().map(|e| e == "app").unwrap_or(false));
-            let Some(bundle) = bundle else { return Ok(opened(crate::i18n::tr("Downloaded. Drag the new Senthym over the old one, then open it."))) };
-            let mount = std::env::temp_dir().join(format!("senthym-update-{}", std::process::id()));
-            let _ = std::fs::create_dir_all(&mount);
-            let attached = ok({
-                let mut c = crate::sys::cmd("hdiutil");
-                c.args(["attach", "-nobrowse", "-readonly", "-quiet", "-mountpoint"]).arg(&mount).arg(file);
-                c
-            });
-            let copied = attached
-                && ok({
-                    let mut c = crate::sys::cmd("ditto");
-                    c.arg(mount.join("Senthym.app")).arg(&bundle);
-                    c
-                });
-            let _ = crate::sys::cmd("hdiutil").args(["detach", "-quiet", "-force"]).arg(&mount).output();
-            let _ = std::fs::remove_dir(&mount);
-            if copied {
-                done(crate::i18n::tr("Updated. Opening the new version…"), PathBuf::from("open"), &[&bundle.to_string_lossy()])
-            } else {
-                opened(crate::i18n::tr("Downloaded. Drag the new Senthym over the old one, then open it."))
-            }
+            let bundle = macos::replace(&exe, file, _version)?;
+            done(
+                tr("Updated. Opening the new version…"),
+                PathBuf::from("/usr/bin/open"),
+                &["-n", &bundle.to_string_lossy()],
+            )
         }
+        #[cfg(target_os = "linux")]
         Kind::Deb => {
-            let mut c = crate::sys::cmd("pkexec");
-            c.args(["apt-get", "install", "-y", "--reinstall"]).arg(file);
-            if ok(c) { done(crate::i18n::tr("Updated. Opening the new version…"), exe, &[]) } else { opened(crate::i18n::tr("Downloaded. Finish the install in the window that opened, then open Senthym again.")) }
+            debian::install(file, _version)?;
+            done(
+                tr("Updated. Opening the new version…"),
+                PathBuf::from("/usr/bin/musica"),
+                &[],
+            )
+        }
+        #[allow(unreachable_patterns)]
+        Kind::MacOs | Kind::Deb => {
+            return Err(tr("This update is not compatible with your installation.").into())
         }
         Kind::Rpm => {
             let mut c = crate::sys::cmd("pkexec");
             c.args(["rpm", "-U", "--replacepkgs"]).arg(file);
-            if ok(c) { done(crate::i18n::tr("Updated. Opening the new version…"), exe, &[]) } else { opened(crate::i18n::tr("Downloaded. Finish the install in the window that opened, then open Senthym again.")) }
+            if ok(c) {
+                done(
+                    crate::i18n::tr("Updated. Opening the new version…"),
+                    exe,
+                    &[],
+                )
+            } else {
+                opened(crate::i18n::tr("Downloaded. Finish the install in the window that opened, then open Musica again."))
+            }
         }
         Kind::Flatpak => {
             // From inside the sandbox the host's flatpak is reached through flatpak-spawn, when allowed.
             let mut c = crate::sys::cmd("flatpak-spawn");
-            c.args(["--host", "flatpak", "install", "--user", "-y", "--noninteractive", "--reinstall"]).arg(file);
+            c.args([
+                "--host",
+                "flatpak",
+                "install",
+                "--user",
+                "-y",
+                "--noninteractive",
+                "--reinstall",
+            ])
+            .arg(file);
             if ok(c) {
-                done(crate::i18n::tr("Updated. Opening the new version…"), PathBuf::from("flatpak-spawn"), &["--host", "flatpak", "run", "io.github.fabox_os.Senthym"])
+                done(
+                    crate::i18n::tr("Updated. Opening the new version…"),
+                    PathBuf::from("flatpak-spawn"),
+                    &["--host", "flatpak", "run", "io.github.fabox_os.Senthym"],
+                )
             } else {
-                opened(crate::i18n::tr("Downloaded. Finish the install in the window that opened, then open Senthym again."))
+                opened(crate::i18n::tr("Downloaded. Finish the install in the window that opened, then open Musica again."))
             }
         }
         // However this copy got here, the AppImage downloaded above needs nothing installed:
         // just run it (it is already marked executable).
-        Kind::Other => opened(crate::i18n::tr("Downloaded. Run the new AppImage to update.")),
+        Kind::Other => opened(crate::i18n::tr(
+            "Downloaded. Run the new AppImage to update.",
+        )),
     })
 }
 
@@ -399,8 +566,17 @@ mod tests {
         // fall back to — the gap that used to send a person to a plain web page instead
         // (issue: "checking for updates it opens the releases page").
         if cfg!(target_os = "linux") {
-            for k in [Kind::Flatpak, Kind::AppImage, Kind::Deb, Kind::Rpm, Kind::Other] {
-                assert!(k.asset_name().is_some(), "{k:?} should still offer a package on Linux");
+            for k in [
+                Kind::Flatpak,
+                Kind::AppImage,
+                Kind::Deb,
+                Kind::Rpm,
+                Kind::Other,
+            ] {
+                assert!(
+                    k.asset_name().is_some(),
+                    "{k:?} should still offer a package on Linux"
+                );
             }
         }
     }
@@ -413,7 +589,139 @@ mod tests {
         // not just its call shape.
         if std::path::Path::new("/usr/bin/dpkg").exists() {
             assert!(package_installed("dpkg", &["-s", "bash"]));
-            assert!(!package_installed("dpkg", &["-s", "senthym-definitely-not-a-real-package"]));
+            assert!(!package_installed(
+                "dpkg",
+                &["-s", "senthym-definitely-not-a-real-package"]
+            ));
         }
+    }
+    fn github_fixture() -> serde_json::Value {
+        let name = Kind::Deb.asset_name().unwrap();
+        serde_json::json!({
+          "tag_name": "v1.5.2", "draft": false, "prerelease":false,
+          "assets": [{
+              "name": name, "state":"uploaded", "size": 4,
+              "browser_download_url": format!("https://github.com/{REPO}/releases/download/v1.5.2/{name}"),
+              "digest": format!("sha256:{:x}",sha2::Sha256::digest(b"data"))
+          }]
+        })
+    }
+
+    #[test]
+    fn only_stable_newer_releases_are_offered() {
+        let mut v = github_fixture();
+        let check = |v: &serde_json::Value| parse_release(v, &Kind::Deb, "1.5.1").unwrap();
+        assert!(check(&v).unwrap().asset.is_some());
+        assert!(parse_release(&v, &Kind::Deb, "1.5.2").unwrap().is_none());
+        assert!(parse_release(&v, &Kind::Deb, "1.5.2-dev.1")
+            .unwrap()
+            .is_some());
+        assert!(parse_release(&v, &Kind::Deb, "1.5.2+local")
+            .unwrap()
+            .is_none());
+        for key in ["draft", "prerelease"] {
+            v[key] = true.into();
+            assert!(check(&v).is_none());
+            v[key] = false.into();
+        }
+        v["tag_name"] = "v1.6.0-rc.1".into();
+        assert!(check(&v).is_none());
+        v["tag_name"] = "nightly".into();
+        assert!(parse_release(&v, &Kind::Deb, "1.5.1").is_err());
+    }
+
+    #[test]
+    fn select_only_matching_packages_from_the_exact_repository_and_tag() {
+        assert_eq!(deb_name("aarch64"), Some("Musica-linux-arm64.deb"));
+        assert_eq!(deb_name("x86_64"), Some("Musica-linux-amd64.deb"));
+        assert_eq!(deb_name("arm"), None);
+        let mut v = github_fixture();
+        let check = |v: &serde_json::Value| {
+            parse_release(v, &Kind::Deb, "1.5.1")
+                .unwrap()
+                .unwrap()
+                .asset
+        };
+        v["assets"][0]["state"] = "new".into();
+        assert!(check(&v).is_none());
+        v["assets"][0]["state"] = "uploaded".into();
+        v["assets"][0]["browser_download_url"] =
+            "https://github.com/spcanales/Musica/releases/download/v1.5.0/other.deb".into();
+        assert!(check(&v).is_none());
+        v["assets"][0]["browser_download_url"] = "https://example.com/update.deb".into();
+        assert!(check(&v).is_none());
+        #[cfg(target_arch = "aarch64")]
+        {
+            v["assets"][0]["name"] = "Musica-arm64.zip".into();
+            v["assets"][0]["browser_download_url"] =
+                "https://github.com/spcanales/Musica/releases/download/v1.5.2/Musica-arm64.zip"
+                    .into();
+            let mac = parse_release(&v, &Kind::MacOs, "1.5.1").unwrap().unwrap();
+            assert_eq!(mac.asset.unwrap().name, "Musica-arm64.zip");
+            assert!(check(&v).is_none());
+        }
+    }
+
+    #[test]
+    fn checksum_is_required_and_the_sidecar_must_name_the_right_file() {
+        let mut v = github_fixture();
+        let check = |v: &serde_json::Value| parse_release(v, &Kind::Deb, "1.5.0");
+        v["assets"][0]["digest"] = "sha256:00".into();
+        assert!(check(&v).is_err());
+        v["assets"][0]["digest"] = serde_json::Value::Null;
+        assert!(check(&v).is_err());
+        let name = Kind::Deb.asset_name().unwrap();
+        let url = format!("https://github.com/{REPO}/releases/download/v1.5.2/{name}.sha256");
+        v["assets"].as_array_mut().unwrap().push(serde_json::json!({
+            "name":format!("{name}.sha256"), "state":"uploaded", "browser_download_url":url
+        }));
+        assert!(check(&v).unwrap().unwrap().asset.unwrap().sha256.is_none());
+        let hash = "a".repeat(64);
+        assert_eq!(
+            parse_checksum(&format!("{hash}  {name}\n"), name).unwrap(),
+            hash
+        );
+        assert!(parse_checksum(&format!("{hash}  other.deb"), name).is_err());
+    }
+
+    #[test]
+    fn incomplete_oversized_and_modified_downloads_never_replace_a_file() {
+        let tmp = tempfile::tempdir().unwrap();
+        let a = parse_release(&github_fixture(), &Kind::Deb, "1.5.0")
+            .unwrap()
+            .unwrap()
+            .asset
+            .unwrap();
+        let path = tmp.path().join(&a.name);
+        std::fs::write(&path, b"old").unwrap();
+        let got = AtomicU64::new(0);
+        let hash = expected_hash(&a).unwrap();
+        for bytes in ["dat", "data!", "oops"] {
+            assert!(write_verified(bytes.as_bytes(), &a, &hash, &got, tmp.path()).is_err());
+            assert_eq!(std::fs::read(&path).unwrap(), b"old");
+            assert_eq!(std::fs::read_dir(tmp.path()).unwrap().count(), 1);
+        }
+        assert_eq!(
+            write_verified(&b"data"[..], &a, &hash, &got, tmp.path()).unwrap(),
+            path
+        );
+        assert_eq!(std::fs::read(path).unwrap(), b"data");
+        assert_eq!(got.load(Ordering::Relaxed), 4);
+    }
+
+    #[test]
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
+    fn previous_disabled_stub_does_not_override_the_new_preference() {
+        use crate::store::Settings;
+        assert!(Settings::default().check_updates);
+        let mut prefs: Settings = serde_json::from_str(r#"{"check_updates":false}"#).unwrap();
+        assert!(prefs.check_updates);
+        prefs.check_updates = false;
+        let saved = serde_json::to_string(&prefs).unwrap();
+        assert!(
+            !serde_json::from_str::<Settings>(&saved)
+                .unwrap()
+                .check_updates
+        );
     }
 }

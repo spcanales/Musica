@@ -149,7 +149,7 @@ enum Msg {
     LocalScan(crate::local::Scan),
     Helper(Option<String>),
     HelperUpdate(Result<String, String>),
-    /// A look for a newer Senthym release finished (true: the person asked for it).
+    /// A look for a newer Musica release finished (true: the person asked for it).
     UpdateChecked(Result<Option<crate::update::Release>, String>, bool),
     /// The new version's package was downloaded and handed over: (what to tell the person).
     UpdateDone(Result<crate::update::Outcome, String>),
@@ -297,7 +297,7 @@ pub struct NextStream {
     tries: u8,
 }
 
-/// Where the "update Senthym" flow is.
+/// Musica update progress.
 #[derive(Clone)]
 pub enum UpdateState {
     Idle,
@@ -419,6 +419,7 @@ pub struct App {
     pub helper_busy: bool,
     pub update: UpdateState,
     pub update_kind: crate::update::Kind,
+    pub update_notice_hidden: bool,
     pub local_scanning: bool,
     pub cache_bytes: u64,
     pub cache_moving: bool,
@@ -487,7 +488,7 @@ pub struct App {
 impl App {
     /// `window_handle`: the app window's native handle (an HWND on Windows, as read by `main.rs`
     /// from `eframe`'s `CreationContext`; meaningless and ignored anywhere else).
-    pub fn new(ctx: egui::Context, _screenshot_mode: bool, window_handle: Option<isize>) -> App {
+    pub fn new(ctx: egui::Context, screenshot_mode: bool, window_handle: Option<isize>) -> App {
         let (tx, rx) = channel();
         let store = Store::load();
         crate::i18n::set(&store.settings.language);
@@ -584,6 +585,7 @@ impl App {
             helper_busy: false,
             update: UpdateState::Idle,
             update_kind: crate::update::Kind::detect(),
+            update_notice_hidden: false,
             local_scanning: false,
             cache_bytes: 0,
             cache_moving: false,
@@ -626,6 +628,9 @@ impl App {
             store,
         };
 
+        if !screenshot_mode && app.store.settings.check_updates {
+            app.check_update(false);
+        }
         helper::cleanup_temp();
         helper::set_browser(&app.store.settings.youtube_browser);
         crate::spotify::load_auth();
@@ -647,6 +652,16 @@ impl App {
             app.pending_resume_ms = Some(app.store.last_position_ms);
         }
         app
+    }
+
+    fn check_update(&mut self, manual: bool) {
+        if matches!(self.update, UpdateState::Checking | UpdateState::Downloading(..)) {
+            return;
+        }
+        self.update = UpdateState::Checking;
+        self.update_notice_hidden = false;
+        let kind = self.update_kind.clone();
+        self.spawn(move || Msg::UpdateChecked(crate::update::check(&kind), manual));
     }
 
     fn spawn<F: FnOnce() -> Msg + Send + 'static>(&self, f: F) {
@@ -1327,9 +1342,8 @@ impl App {
             }
             Msg::UpdateChecked(r, manual) => match r {
                 Ok(Some(rel)) => {
-                    if !manual && self.store.settings.update_dismissed != rel.version {
-                        self.toast(crate::i18n::trf("Musica {} is available. Update it from Settings.", &[&(rel.version)]));
-                    }
+                    // A user may switch off startup checks while the request is in flight.
+                    self.update_notice_hidden = !manual && !self.store.settings.check_updates;
                     self.update = UpdateState::Available(rel);
                 }
                 Ok(None) => {
@@ -1347,12 +1361,13 @@ impl App {
                 Ok(out) => {
                     self.update = UpdateState::Done(out.text);
                     if let Some((program, args)) = out.relaunch {
-                        // Close Senthym (saving everything first) and open the new version a moment later.
-                        eprintln!("[senthym] updated; reopening {}", program.display());
-                        self.store.last_position_ms = self.status.position_ms;
+                        self.save_position();
                         self.store.save();
-                        crate::sys::relaunch_later(&program, &args);
-                        self.ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                        if crate::sys::relaunch_later(&program, &args).is_ok() {
+                            self.ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                        } else {
+                            self.update = UpdateState::Done(crate::i18n::tr("Update installed. Reopen Musica to finish.").into());
+                        }
                     }
                 }
                 Err(e) => self.update = UpdateState::Failed(e),
@@ -3385,35 +3400,21 @@ impl App {
                 self.store.save();
             }
             Action::Translate(on) => self.show_translation = on,
-            Action::CheckUpdate if cfg!(any(target_os = "macos", target_os = "linux")) => {}
-            Action::CheckUpdate => {
-                if !matches!(self.update, UpdateState::Checking | UpdateState::Downloading(..)) {
-                    self.update = UpdateState::Checking;
-                    let kind = self.update_kind.clone();
-                    self.spawn(move || Msg::UpdateChecked(crate::update::check(&kind), true));
-                }
-            }
+            Action::CheckUpdate => self.check_update(true),
             Action::DownloadUpdate => {
                 if let UpdateState::Available(rel) = self.update.clone() {
-                    if rel.asset.is_none() {
-                        // No package for how this copy was installed: the releases page.
-                        crate::sys::open_url(&rel.page);
-                    } else {
+                    if rel.asset.is_some() {
                         let got = std::sync::Arc::new(std::sync::atomic::AtomicU64::new(0));
                         self.update = UpdateState::Downloading(rel.clone(), got.clone());
                         let kind = self.update_kind.clone();
-                        // Everything is saved before the update starts.
+                        self.update_notice_hidden = false;
+                        self.save_position();
                         self.store.save();
-                        self.spawn(move || Msg::UpdateDone(crate::update::download(&rel, got).and_then(|file| crate::update::install(&kind, &file))));
+                        self.spawn(move || Msg::UpdateDone(crate::update::apply(&kind, &rel, &got)));
                     }
                 }
             }
-            Action::DismissUpdate => {
-                if let UpdateState::Available(rel) = &self.update {
-                    self.store.settings.update_dismissed = rel.version.clone();
-                    self.store.save();
-                }
-            }
+            Action::DismissUpdate => self.update_notice_hidden = true,
             Action::UpdateHelper => {
                 if !self.helper_busy {
                     self.helper_busy = true;

@@ -61,7 +61,7 @@ Maintainer: spcanales <40069448+spcanales@users.noreply.github.com>
 Homepage: https://github.com/spcanales/Musica
 Installed-Size: $size
 Depends: libc6 (>= $glibc), libgcc-s1, libasound2t64 | libasound2, libgl1, libegl1, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libxrandr2, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libwayland-cursor0, libwayland-egl1, python3 (>= 3.11), ca-certificates, ffmpeg, xdg-utils
-Recommends: xdg-desktop-portal, xdg-desktop-portal-gtk, nodejs
+Recommends: xdg-desktop-portal, xdg-desktop-portal-gtk, nodejs, pkexec
 Description: Musica desktop audio player with DJ mode
  Rust music player based on Senthym with a local library, streaming,
  BPM-aware crossfades and MPRIS media controls for Linux desktops.

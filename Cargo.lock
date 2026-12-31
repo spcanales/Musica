@@ -2130,6 +2130,44 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 
 [[package]]
+name = "musica"
+version = "1.5.2"
+dependencies = [
+ "ab_glyph",
+ "async-channel",
+ "async-executor",
+ "base64",
+ "chrono",
+ "cpal",
+ "dirs",
+ "eframe",
+ "egui",
+ "futures-lite",
+ "image",
+ "libc",
+ "lofty",
+ "md-5",
+ "mpris-server",
+ "rand",
+ "raw-window-handle 0.6.2",
+ "rfd",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "souvlaki",
+ "symphonia",
+ "sys-locale",
+ "tempfile",
+ "unicode-bidi",
+ "ureq",
+ "urlencoding",
+ "winresource",
+ "zip",
+]
+
+[[package]]
 name = "naga"
 version = "0.20.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2995,41 +3033,6 @@ name = "semver"
 version = "1.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
-
-[[package]]
-name = "musica"
-version = "1.5.1"
-dependencies = [
- "ab_glyph",
- "async-channel",
- "async-executor",
- "base64",
- "chrono",
- "cpal",
- "dirs",
- "eframe",
- "egui",
- "futures-lite",
- "image",
- "lofty",
- "md-5",
- "mpris-server",
- "rand",
- "raw-window-handle 0.6.2",
- "rfd",
- "serde",
- "serde_json",
- "sha1",
- "sha2",
- "souvlaki",
- "symphonia",
- "sys-locale",
- "unicode-bidi",
- "ureq",
- "urlencoding",
- "winresource",
- "zip",
-]
 
 [[package]]
 name = "serde"

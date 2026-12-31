@@ -534,6 +534,7 @@ pub fn settings(ui: &mut Ui, app: &mut App) {
     ui.label(RichText::new(crate::i18n::tr("Settings")).font(bold(32.0)).color(theme::text()));
     ui.add_space(14.0);
     let mut changed = false;
+    super::updates::settings(ui, app);
     super::theme_editor::appearance(ui, app);
     super::layout_editor::arrange(ui, app);
     {
@@ -693,60 +694,6 @@ pub fn settings(ui: &mut Ui, app: &mut App) {
             app.actions.push(Action::SaveSettings);
         }
     });
-
-    if cfg!(any(target_os = "macos", target_os = "linux")) {
-        section_title(ui, "Musica");
-        let platform = match (std::env::consts::OS, std::env::consts::ARCH) {
-            ("linux", "aarch64") => "Linux ARM64",
-            ("linux", "x86_64") => "Linux x86-64",
-            ("linux", _) => "Linux",
-            _ => "Apple Silicon",
-        };
-        ui.label(format!("{platform}  ·  Musica {}  ·  GPL-3.0", env!("CARGO_PKG_VERSION")));
-    } else {
-        section_title(ui, crate::i18n::tr("Updates"));
-        use crate::app::UpdateState;
-        let kind = app.update_kind.label();
-        let (status, busy): (String, bool) = match &app.update {
-            UpdateState::Idle => (crate::i18n::trf("You have version {}. Installed as: {}.", &[&(crate::update::current()), &kind]), false),
-            UpdateState::Checking => (crate::i18n::tr("Looking for a new version…").into(), true),
-            UpdateState::UpToDate => (crate::i18n::trf("Musica {} is the newest version.", &[&(crate::update::current())]), false),
-            UpdateState::Available(r) => (
-                match &r.asset {
-                    Some(a) => crate::i18n::trf("Version {} is available ({} MB, {}).", &[&(r.version), &format!("{:.0}", a.size as f64 / 1_048_576.0), &kind]),
-                    None => crate::i18n::trf("Version {} is available. Get it from the releases page.", &[&(r.version)]),
-                },
-                false,
-            ),
-            UpdateState::Downloading(r, got) => {
-                let total = r.asset.as_ref().map(|a| a.size).unwrap_or(0).max(1);
-                let pct = (got.load(std::sync::atomic::Ordering::Relaxed) * 100 / total).min(100);
-                (crate::i18n::trf("Downloading version {}… {}%", &[&(r.version), &pct]), true)
-            }
-            UpdateState::Done(text) => (text.clone(), false),
-            UpdateState::Failed(e) => (crate::i18n::trf("Couldn't update: {}", &[&e]), false),
-        };
-        let available = matches!(app.update, UpdateState::Available(_));
-        let has_package = matches!(&app.update, UpdateState::Available(r) if r.asset.is_some());
-        settings_row(ui, crate::i18n::tr("Musica updates"), &status, |ui| {
-            if busy {
-                ui.add(egui::Spinner::new().color(theme::accent()));
-            } else if available {
-                if ui.button(if has_package { crate::i18n::tr("Download and install") } else { crate::i18n::tr("Open releases page") }).clicked() {
-                    app.actions.push(Action::DownloadUpdate);
-                }
-            } else if !matches!(app.update, UpdateState::Done(_)) && ui.button(crate::i18n::tr("Check for updates")).clicked() {
-                app.actions.push(Action::CheckUpdate);
-            }
-        });
-        let mut check = app.store.settings.check_updates;
-        settings_row(ui, crate::i18n::tr("Check for updates on start"), crate::i18n::tr("Asks GitHub for the newest release when Musica starts and tells you when there is one. Nothing is installed without you pressing the button."), |ui| {
-            if ui.checkbox(&mut check, "").changed() {
-                app.store.settings.check_updates = check;
-                app.actions.push(Action::SaveSettings);
-            }
-        });
-    }
 
     section_title(ui, crate::i18n::tr("Music source"));
     settings_row(ui, crate::i18n::tr("Musica Music Library"), crate::i18n::tr("Search, albums, artists and playlists come from several online music sources, and songs are streamed by the built-in Musica engine. No key or account needed."), |ui| {

@@ -73,10 +73,10 @@ pub struct Settings {
     pub theme: String,
     pub layout: crate::layout::Layout,
     pub autoplay_radio: bool,
-    /// Look for a newer Senthym release on GitHub when the app starts.
+    // Prior Mac/Linux releases always wrote check_updates=false and had no switch.
+    // A new key defaults existing installations to on, then respects the user's choice.
+    #[cfg_attr(any(target_os = "macos", target_os = "linux"), serde(rename = "check_updates_on_start"))]
     pub check_updates: bool,
-    /// The release version whose "new version" notice was dismissed with "Later".
-    pub update_dismissed: String,
     /// Browser whose YouTube sign-in the streaming helper may use ("" = none).
     pub youtube_browser: String,
     pub volume: f32,
@@ -110,8 +110,7 @@ impl Default for Settings {
             theme: "Musica".into(),
             layout: Default::default(),
             autoplay_radio: false,
-            check_updates: false,
-            update_dismissed: String::new(),
+            check_updates: true,
             youtube_browser: String::new(),
             volume: 0.8,
             equalizer: Default::default(),

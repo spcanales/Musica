@@ -92,26 +92,28 @@ pub fn clean_old_update() {
     }
 }
 
-/// Open a program a moment from now, detached, so it starts after this one has finished closing (and
-/// saving) and never reads files this one is still writing.
-pub fn relaunch_later(program: &std::path::Path, args: &[String]) {
+/// Pass arguments separately, and wait for the old process to finish saving before relaunching.
+pub fn relaunch_later(program: &std::path::Path, args: &[String]) -> std::io::Result<()> {
     #[cfg(unix)]
     {
-        let _ = std::process::Command::new("sh")
+        std::process::Command::new("/bin/sh")
             .arg("-c")
-            .arg("sleep 2; exec \"$0\" \"$@\"")
+            .arg(r#"while kill -0 "$1" 2>/dev/null; do /bin/sleep 0.2; done; shift; exec "$@""#)
+            .arg("musica-restart")
+            .arg(std::process::id().to_string())
             .arg(program)
             .args(args)
             .stdin(std::process::Stdio::null())
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::null())
-            .spawn();
+            .spawn()?;
     }
     #[cfg(windows)]
     {
         let quoted: Vec<String> = std::iter::once(program.display().to_string()).chain(args.iter().cloned()).map(|a| format!("\"{a}\"")).collect();
-        let _ = cmd("cmd").args(["/C", &format!("ping -n 3 127.0.0.1 >nul & start \"\" {}", quoted.join(" "))]).spawn();
+        cmd("cmd").args(["/C", &format!("ping -n 3 127.0.0.1 >nul & start \"\" {}", quoted.join(" "))]).spawn()?;
     }
+    Ok(())
 }
 
 /// The system's default web browser, as the name the helper uses ("chrome", "edge", "firefox"…), when it

@@ -10,11 +10,22 @@
   <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y sumas SHA-256</a> · <a href="#macos">Mac con Apple Silicon</a> · <a href="packaging/debian/README.md">Guía para Debian</a></p>
 </div>
 
+## Musica 1.5.2 · Actualizaciones desde la app
+
+Al iniciar, Musica busca en segundo plano la última versión estable de GitHub. Si hay una nueva para tu equipo, muestra la versión y el tamaño de la descarga.
+
+- **Actualizar y reiniciar** descarga el paquete, comprueba su tamaño y su suma SHA-256, guarda la cola y crea una copia de la biblioteca antes de instalarlo. Musica vuelve a abrirse al terminar.
+- **Luego** cierra el aviso por esta sesión. En **Ajustes → Acerca de Musica** puedes retomar la actualización, pulsar **Buscar actualizaciones** o desactivar la búsqueda al iniciar. Esta sección también muestra la versión instalada y el crédito **by sp001**.
+
+**Si usas la versión 1.5.1 o una anterior**, instala la última versión con uno de los botones de arriba. Desde la [versión 1.5.2](https://github.com/spcanales/Musica/releases/tag/v1.5.2) puedes actualizar desde la app.
+
+<a href="assets/actualizaciones.png"><img src="assets/actualizaciones.png" width="100%" alt="Acerca de Musica en Ajustes, con el botón Buscar actualizaciones y la opción de consultar GitHub al iniciar"></a>
+
+En macOS, Musica comprueba la firma local de la app y necesita permiso de escritura en la carpeta que la contiene. Si hace falta, muévela a `~/Applications`. En Debian, Musica selecciona el paquete para tu arquitectura y solicita autorización mediante `pkexec` para instalarlo con APT.
+
 ## Musica 1.5.1
 
-En el menú de cada canción, **Fuente alternativa** queda al final, separada de **Quitar de la lista** por una línea. Así puedes quitar una canción de la playlist sin abrir el submenú al pasar el puntero. El cambio se aplica tanto al botón de tres puntos como al clic derecho.
-
-[Descargar la versión 1.5.1 para macOS y Debian](https://github.com/spcanales/Musica/releases/tag/v1.5.1)
+Desde la [versión 1.5.1](https://github.com/spcanales/Musica/releases/tag/v1.5.1), **Fuente alternativa** queda al final del menú de cada canción, separada de **Quitar de la lista** por una línea. Así puedes quitar una canción de la playlist sin abrir el submenú al pasar el puntero. El cambio se aplica tanto al botón de tres puntos como al clic derecho.
 
 ## Novedades de Musica 1.5.0
 
@@ -143,7 +154,7 @@ Musica está basado en [Senthym](https://github.com/fabox-os/Senthym) de fabox-o
 - Dibujo de filas visibles y límite de caché de texturas de 160 MiB, con margen temporal para las carátulas en pantalla.
 - Salida directa a CoreAudio para estéreo Float32. La salida se suspende en pausa.
 - Se guarda el progreso por separado y se conservan hasta 300 pistas de la cola alrededor de la canción activa.
-- Radio automática desactivada de inicio. La actualización de la app original queda desactivada para conservar esta edición.
+- Radio automática desactivada de inicio. Las actualizaciones se obtienen de [spcanales/Musica](https://github.com/spcanales/Musica/releases) y se instalan con tu confirmación.
 
 En macOS los datos se guardan en `~/Library/Application Support/Musica` y `~/Library/Caches/Musica`. En Linux se usan las rutas XDG de datos y caché, normalmente `~/.local/share/Musica` y `~/.cache/Musica`.
 
@@ -173,8 +184,8 @@ Cada release incluye `Musica-arm64.zip`, `Musica-linux-amd64.deb` y `Musica-linu
 Para publicar desde el commit actual, sustituye el número de ejemplo por la versión nueva y envía el tag.
 
 ```sh
-git tag v1.5.2
-git push origin v1.5.2
+git tag v1.5.3
+git push origin v1.5.3
 ```
 
 También se admiten tags sin la `v`. Los sufijos como `-beta.1` y `-rc.1` crean versiones preliminares. Para probar la compilación sin publicar, selecciona **Actions → Musica para macOS y Debian → Run workflow**. Los tres instaladores quedan disponibles como artefactos durante siete días.

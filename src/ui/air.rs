@@ -101,7 +101,7 @@ pub fn timer(ui: &mut Ui, app: &mut App) {
     );
 }
 
-pub fn brand(ui: &mut Ui, x: f32, y: f32) {
+pub fn app_icon(ui: &Ui, rect: Rect) {
     let id = egui::Id::new("musica-mark");
     let handle = ui
         .ctx()
@@ -118,13 +118,16 @@ pub fn brand(ui: &mut Ui, x: f32, y: f32) {
             ui.ctx().data_mut(|d| d.insert_temp(id, handle.clone()));
             handle
         });
-    let rect = Rect::from_center_size(pos2(x + 20., y), vec2(42., 42.));
     ui.painter().image(
         handle.id(),
         rect,
         Rect::from_min_max(pos2(0., 0.), pos2(1., 1.)),
         Color32::WHITE,
     );
+}
+
+pub fn brand(ui: &mut Ui, x: f32, y: f32) {
+    app_icon(ui, Rect::from_center_size(pos2(x + 20., y), vec2(42., 42.)));
     ui.painter().text(
         pos2(x + 46., y),
         Align2::LEFT_CENTER,

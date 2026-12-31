@@ -17,7 +17,13 @@ Abre **Musica** en el menú de aplicaciones o ejecuta `musica`. Arrastra una car
 
 APT instala FFmpeg y las bibliotecas necesarias. Usa el portal de archivos y el servidor de audio de tu escritorio. Para algunos vídeos de YouTube puede hacer falta un entorno JavaScript compatible con yt-dlp. La disponibilidad de los catálogos depende de cada servicio.
 
-Los datos y la caché se guardan de forma predeterminada en `~/.local/share/Musica` y `~/.cache/Musica`. Para actualizar, instala el nuevo paquete de la misma arquitectura. Para desinstalar sin borrar tus datos, ejecuta `sudo apt remove musica`.
+## Actualizaciones
+
+Desde la versión 1.5.2, Musica busca la última versión estable en GitHub al abrirse. También puedes consultarla en **Ajustes → Acerca de Musica → Buscar actualizaciones**. Pulsa **Actualizar y reiniciar** para descargar el paquete de tu arquitectura. Musica verifica su suma SHA-256, el nombre, la versión y la arquitectura antes de solicitar autorización mediante `pkexec` para instalarlo con APT.
+
+Si prefieres instalar manualmente o usas una versión anterior a la 1.5.2, descarga el nuevo paquete y repite el comando de instalación de tu arquitectura.
+
+Los datos y la caché se guardan de forma predeterminada en `~/.local/share/Musica` y `~/.cache/Musica`. Para desinstalar sin borrar tus datos, ejecuta `sudo apt remove musica`.
 
 ## Compilar desde el código fuente
 

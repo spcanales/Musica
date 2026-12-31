@@ -46,8 +46,6 @@ struct Gui {
     wait_for_play: bool,
     /// Test hooks: play this long before the screenshot, and quality changes at given positions.
     play_wait_ms: u64,
-    /// Test hook: check for an update at once and install it without a click.
-    test_update: bool,
     bench: Option<String>,
     test_dj_off: bool,
     test_eq: bool,
@@ -115,13 +113,6 @@ impl eframe::App for Gui {
             ctx.request_repaint_after(std::time::Duration::from_millis(500));
         }
 
-        if self.test_update {
-            match &app.update {
-                app::UpdateState::Idle => app.actions.push(app::Action::CheckUpdate),
-                app::UpdateState::Available(_) => app.actions.push(app::Action::DownloadUpdate),
-                _ => {}
-            }
-        }
         let pos = app.status.position_ms;
         while self.test_quality.first().map(|(at, _)| *at <= pos).unwrap_or(false) {
             let (_, h) = self.test_quality.remove(0);
@@ -334,14 +325,22 @@ fn main() -> eframe::Result<()> {
             "macos" => update::Kind::MacOs,
             _ => update::Kind::detect(),
         };
-        println!("installed as {k:?}, version {}", update::current());
-        match update::check(&k) {
+        // Simulated versions apply only to this read-only diagnostic, never to the running app.
+        let installed = std::env::var("SENTHYM_FAKE_VERSION").unwrap_or_else(|_| update::CURRENT.into());
+        println!("installed as {k:?}, version {installed}");
+        match update::check_from(&k, &installed) {
             Ok(Some(rel)) => {
                 println!("newer release {} -> {:?}", rel.version, rel.asset);
                 if args.iter().any(|a| a == "--download") {
-                    let got = std::sync::Arc::new(std::sync::atomic::AtomicU64::new(0));
+                    let got = std::sync::atomic::AtomicU64::new(0);
+                    let dir = std::env::var_os("SENTHYM_UPDATE_DIR").map(std::path::PathBuf::from)
+                        .unwrap_or_else(|| store::cache_dir().join("test-updates"));
+                    if let Err(e) = std::fs::create_dir_all(&dir) {
+                        eprintln!("{e}");
+                        std::process::exit(1);
+                    }
                     let t = std::time::Instant::now();
-                    println!("download: {:?} in {} ms ({} bytes read)", update::download(&rel, got.clone()), t.elapsed().as_millis(), got.load(std::sync::atomic::Ordering::Relaxed));
+                    println!("download: {:?} in {} ms ({} bytes read)", update::download(&rel, &got, &dir), t.elapsed().as_millis(), got.load(std::sync::atomic::Ordering::Relaxed));
                 }
             }
             Ok(None) => println!("up to date"),
@@ -617,7 +616,6 @@ fn main() -> eframe::Result<()> {
                 bench,
                 test_dj_off: shot_mode && args.iter().any(|a|a=="--test-dj-off"),
                 test_eq: shot_mode && args.iter().any(|a| a == "--test-eq"),
-                test_update: args.iter().any(|a| a == "--test-update"),
                 play_wait_ms: arg_value(&args, "--play-seconds").and_then(|v| v.parse::<u64>().ok()).map(|v| v * 1000).unwrap_or(3000),
                 // "--test-quality 8000:240,16000:1080": ask for a quality when the song reaches a position.
                 test_quality: arg_value(&args, "--test-quality")
