@@ -1,6 +1,7 @@
 //! The window: sidebar, page area, player bar, dialogs and messages.
 
 mod air;
+mod dj;
 pub mod pages;
 pub mod screens;
 pub mod spotify_pages;
@@ -1524,9 +1525,9 @@ fn player_part(ui: &mut egui::Ui, app: &mut App, zone: &str, r: Rect, layout: &c
                     ui.add_space(((r.height() - 66.0) / 2.0).max(2.0));
                     let tight = r.width() < 260.0;
                     let button = if tight { 30.0 } else { 34.0 };
-                    let controls_w = (1 + ["shuffle", "prev", "next", "repeat"].iter().filter(|b| layout.button(b)).count()) as f32 * 40.0;
+                    let controls_w = (2 + ["shuffle", "prev", "next", "repeat"].iter().filter(|b| layout.button(b)).count()) as f32 * if tight {31.0} else {40.0};
                     ui.horizontal(|ui| {
-                        ui.add_space((ui.available_width() - controls_w) / 2.0);
+                        ui.add_space(((ui.available_width() - controls_w) / 2.0 + if tight {0.0} else {18.0}).max(0.0));
                         ui.spacing_mut().item_spacing.x = if tight { 1.0 } else { 6.0 };
                         let shuffle_col = if app.shuffle { theme::accent() } else { theme::muted() };
                         if layout.button("shuffle") && icon_button(ui, Icon::Shuffle, button, shuffle_col, if app.shuffle { crate::i18n::tr("Shuffle on") } else { crate::i18n::tr("Shuffle") }).clicked() {
@@ -1556,15 +1557,16 @@ fn player_part(ui: &mut egui::Ui, app: &mut App, zone: &str, r: Rect, layout: &c
                             app.actions.push(Action::Next);
                         }
                         if layout.button("repeat") {
-                        let rep_col = if app.repeat { theme::accent() } else { theme::muted() };
-                        let rr = icon_button(ui, Icon::Repeat, button, rep_col, if app.repeat { crate::i18n::tr("Repeat one: on") } else { crate::i18n::tr("Repeat one") });
-                        if app.repeat {
+                        let rep_col = if app.repeat && !app.dj.enabled { theme::accent() } else { theme::muted() };
+                        let rr = icon_button(ui, Icon::Repeat, button, rep_col, if app.repeat && !app.dj.enabled { crate::i18n::tr("Repeat one: on") } else { crate::i18n::tr("Repeat one") });
+                        if app.repeat && !app.dj.enabled {
                             ui.painter().text(rr.rect.center() + vec2(0.0, 0.5), Align2::CENTER_CENTER, "1", bold(8.0), theme::accent());
                         }
                         if rr.clicked() {
                             app.actions.push(Action::ToggleRepeat);
                         }
                         }
+                        dj::button(ui,app,button);
                     });
                     ui.add_space(2.0);
                     ui.horizontal(|ui| {

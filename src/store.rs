@@ -60,6 +60,8 @@ pub struct Settings {
     /// 0 = crossfade off (SettingsPrefKt.isCrossfadeEnabled: getCrossfadeMs > 0).
     pub crossfade_ms: u32,
     pub crossfade_dj: bool,
+    pub dj_seconds: u32,
+    pub dj_fade: u32,
     pub preload: bool,
     pub fast_start: bool,
     pub video_fallback: bool,
@@ -96,6 +98,8 @@ impl Default for Settings {
             crossfade_enabled: None,
             crossfade_ms: 0,
             crossfade_dj: false,
+            dj_seconds: 60,
+            dj_fade: 6,
             preload: false,
             fast_start: true,
             video_fallback: true,
@@ -230,6 +234,8 @@ impl Store {
                     st.settings.crossfade_ms = 0;
                 }
                 st.settings.crossfade_ms = st.settings.crossfade_ms.min(CROSSFADE_MAX_MS);
+                st.settings.dj_seconds = st.settings.dj_seconds.clamp(10, 600);
+                st.settings.dj_fade = st.settings.dj_fade.clamp(1, 12.min(st.settings.dj_seconds / 2));
                 if !st.settings.video_quality_auto_reset {
                     st.settings.video_quality = 0;
                     st.settings.video_quality_auto_reset = true;

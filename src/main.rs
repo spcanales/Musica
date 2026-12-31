@@ -48,6 +48,7 @@ struct Gui {
     /// Test hook: check for an update at once and install it without a click.
     test_update: bool,
     bench: Option<String>,
+    test_dj_off: bool,
     test_quality: Vec<(u64, u32)>,
     started: std::time::Instant,
 }
@@ -92,6 +93,13 @@ impl eframe::App for Gui {
                     self.bench=None;
                 }
             }
+        }
+        if self.test_dj_off && app.status.fading && app.status.position_ms>=8000 {
+            app.set_dj(false);
+            ctx.memory_mut(|m|m.close_popup());
+            self.test_dj_off=false;
+            app.test_wait_fade=false;
+            eprintln!("[Musica] DJ disabled at {} ms",app.status.position_ms);
         }
         ui::draw(ctx, app);
         app.apply_actions();
@@ -538,6 +546,11 @@ fn main() -> eframe::Result<()> {
                 app.engine.set_volume(v);
                 app.store.settings.volume = v;
             }
+            if shot_mode && std::env::var_os("MUSICA_HOME").is_some() && args.iter().any(|a|a=="--test-dj") {
+                app.set_dj(true);
+                app.test_wait_fade=true;
+                cc.egui_ctx.memory_mut(|m|m.open_popup(egui::Id::new("musica_dj")));
+            }
             if args.iter().any(|a| a == "--test-crossfade") {
                 app.test_seek_end = true;
                 app.test_wait_fade = true;
@@ -589,6 +602,7 @@ fn main() -> eframe::Result<()> {
                 requested: false,
                 wait_for_play,
                 bench,
+                test_dj_off: shot_mode && args.iter().any(|a|a=="--test-dj-off"),
                 test_update: args.iter().any(|a| a == "--test-update"),
                 play_wait_ms: arg_value(&args, "--play-seconds").and_then(|v| v.parse::<u64>().ok()).map(|v| v * 1000).unwrap_or(3000),
                 // "--test-quality 8000:240,16000:1080": ask for a quality when the song reaches a position.

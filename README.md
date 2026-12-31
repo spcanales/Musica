@@ -8,6 +8,19 @@
   <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y novedades</a> · macOS · Apple Silicon (arm64)</p>
 </div>
 
+## Novedades de Musica 1.4.0 · Modo DJ
+
+Pulsa el **disco junto a Repetir** para mezclar las canciones de tu lista. [Ver la versión 1.4.0 en GitHub](https://github.com/spcanales/Musica/releases/tag/v1.4.0).
+
+- **Tiempo por canción.** Elige entre 10 segundos y 10 minutos, con accesos rápidos para tus duraciones favoritas.
+- **Selección por ritmo.** Musica muestra los BPM en la cola y elige la pista pendiente con el tempo más cercano entre las analizadas.
+- **Fundido de 1 a 12 segundos.** Si detecta un pulso estable en ambas pistas, alinea los pulsos cerca del centro de la mezcla sin cambiar la velocidad.
+- **Vuelta al orden original.** Pulsa el disco de nuevo para continuar con la reproducción normal, incluso a mitad de un fundido.
+
+<a href="assets/modo-dj.png"><img src="assets/modo-dj.png" width="100%" alt="Modo DJ activo en Musica con controles de duración, fundido y vista previa de los BPM de la siguiente pista"></a>
+
+## Biblioteca y reproducción
+
 <a href="assets/biblioteca.png"><img src="assets/biblioteca.png" width="100%" alt="Biblioteca de Musica con búsqueda local, canciones, álbumes, artistas y controles de reproducción"></a>
 
 | Escuchar en línea | Cola de reproducción |
@@ -36,6 +49,12 @@ Abre **Musica** y arrastra archivos o carpetas desde Finder. El reproductor lee 
 | ⌘ , | Ajustes |
 
 **Temporizador** pausa el audio al cabo de 15, 30, 45, 60 o 90 minutos. La búsqueda local admite varias palabras, mayúsculas y vocales sin tilde.
+
+### Ajustes del modo DJ
+
+Haz clic derecho en el disco para ajustar los tiempos sin activar ni desactivar DJ. Por defecto, cada canción suena un minuto, incluidos los 6 segundos de fundido. El fundido puede durar como máximo la mitad del tiempo elegido.
+
+Si falta una referencia de ritmo fiable, Musica sigue el orden de la cola. El análisis en línea consume datos y, por defecto, se limita a ocho muestras nuevas por canción. En listas largas puedes activar **Analizar toda la lista en línea**. Si la pista siguiente tarda en cargar, el fundido puede acortarse u omitirse.
 
 ## Streaming
 
@@ -82,8 +101,8 @@ Al enviar un tag de versión al repositorio, [Musica para Mac](https://github.co
 Para publicar desde el commit actual, sustituye el número de ejemplo por la versión nueva y envía el tag.
 
 ```sh
-git tag v1.4.0
-git push origin v1.4.0
+git tag v1.4.1
+git push origin v1.4.1
 ```
 
 También se admiten tags sin la `v`. Los sufijos como `-beta.1` y `-rc.1` crean versiones preliminares. Para probar la compilación sin publicar, selecciona **Actions → Musica para Mac → Run workflow**. El ZIP queda disponible como artefacto durante siete días.
@@ -96,10 +115,13 @@ Prueba opcional de la app compilada con biblioteca temporal, audio silencioso y 
 python3 macos/smoke.py
 ```
 
+Para comprobar la selección por BPM y la desactivación de DJ durante un fundido con pulsos sintéticos a volumen cero, ejecuta `python3 macos/dj_smoke.py`.
+
 Prueba de integración de streaming con dos fragmentos de voz de la NASA, sin cuenta y con el volumen de la app a cero
 
 ```sh
 python3 macos/stream_smoke.py
+python3 -B macos/dj_smoke.py --stream
 python3 -B macos/latency.py --installed cold prepared joined startup resume
 ```
 

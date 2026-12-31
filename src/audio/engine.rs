@@ -61,6 +61,7 @@ struct Fade {
     elapsed: u64,
     dj: bool,
     last_step: u32,
+    schedule: Option<(u64,u64)>,
 }
 
 struct Mixer {
@@ -113,7 +114,10 @@ impl Mixer {
             if self.playing {
                 self.step_fade();
                 for slot in 0..2 {
+                    // A scheduled deck can fill its buffer, but must not consume samples early.
+                    if self.fade.as_ref().is_some_and(|f| f.to == slot && f.elapsed == 0) { continue; }
                     if let Some(d) = self.decks[slot].as_mut() {
+                        if d.volume == 0.0 && self.fade.is_none() { continue; }
                         if d.seek_to.is_some() || d.buf.len() < 2 {
                             continue;
                         }
@@ -150,10 +154,18 @@ impl Mixer {
 
     fn step_fade(&mut self) {
         let Some(f) = self.fade.as_mut() else { return };
-        // Only advance while the incoming song actually has sound ready.
-        let ready = self.decks[f.to].as_ref().map(|d| d.buf.len() >= 2 || d.eof).unwrap_or(false);
-        if !ready {
+        if self.decks[f.to].as_ref().is_none_or(|d| d.finished()) {
+            self.cancel_fade();
             return;
+        }
+        if self.decks[f.to].as_ref().is_none_or(|d| d.buf.len() < 2) { return; }
+        if let Some((start,end)) = f.schedule {
+            let outgoing = self.decks[f.from].as_ref().unwrap();
+            let pos = outgoing.position_ms(self.rate);
+            if pos < start && !outgoing.finished() { return; }
+            f.total_frames = end.saturating_sub(pos).max(1) * self.rate as u64 / 1000;
+            f.step_frames = (f.total_frames / CROSSFADE_STEPS as u64).max(1);
+            f.schedule = None;
         }
         f.elapsed += 1;
         // Step k (0..=50) takes effect at k step-delays; after step 50 one more delay, then hand over.
@@ -180,6 +192,16 @@ impl Mixer {
         let from_gone = self.decks[f.from].as_ref().map(|d| d.finished()).unwrap_or(true);
         if f.elapsed >= f.total_frames || from_gone {
             self.finish_fade();
+        }
+    }
+
+    fn cancel_fade(&mut self) {
+        if let Some(f) = self.fade.take() {
+            self.decks[f.to] = None;
+            if let Some(d) = self.decks[f.from].as_mut() {
+                d.volume = 1.0;
+                d.filter.set_enabled(false);
+            }
         }
     }
 
@@ -381,11 +403,16 @@ impl Engine {
 
     /// Start the next song on the other deck and fade into it over `effective_ms`.
     pub fn crossfade_to(&self, path: &str, duration_hint: u64, effective_ms: u64, dj: bool) {
+        self.crossfade_prepared(path, duration_hint, effective_ms, dj, None, None);
+    }
+
+    pub fn crossfade_prepared(&self, path: &str, duration_hint: u64, effective_ms: u64,
+        dj: bool, schedule: Option<(u64,u64)>, source: Option<Box<dyn decode::PcmSource>>) {
         let (to, rate) = {
             let m = self.mixer.lock().unwrap();
             (1 - m.primary, m.rate)
         };
-        self.spawn_decoder(to, path.to_string(), 0, duration_hint, 0.0, None);
+        self.spawn_decoder(to, path.to_string(), 0, duration_hint, 0.0, source);
         let step_ms = (effective_ms / CROSSFADE_STEPS as u64).max(CROSSFADE_MIN_STEP_MS);
         let total_ms = step_ms * CROSSFADE_STEP_COUNT_INCL_START;
         let mut m = self.mixer.lock().unwrap();
@@ -400,20 +427,14 @@ impl Engine {
                 d.filter.set_enabled(true);
             }
         }
-        m.fade = Some(Fade { from, to, step_frames: step_ms * rate as u64 / 1000, total_frames: total_ms * rate as u64 / 1000, elapsed: 0, dj, last_step: 0 });
+        m.fade = Some(Fade { from, to, step_frames: step_ms * rate as u64 / 1000, total_frames: total_ms * rate as u64 / 1000, elapsed: 0, dj, last_step: 0, schedule });
         m.fade_done = false;
         m.playing = true;
     }
 
     pub fn cancel_fade(&self) {
-        let mut m = self.mixer.lock().unwrap();
-        if let Some(f) = m.fade.take() {
-            m.decks[f.to] = None;
-            if let Some(d) = m.decks[f.from].as_mut() {
-                d.volume = 1.0;
-                d.filter.set_enabled(false);
-            }
-        }
+        self.mixer.lock().unwrap().cancel_fade();
+        self.wake.notify_all();
     }
 
     /// True once after a crossfade has handed over to the new song.
@@ -437,6 +458,7 @@ impl Engine {
     pub fn stop(&self) {
         let mut m = self.mixer.lock().unwrap();
         m.decks = [None, None];
+        m.fade_done = false;
         m.fade = None;
         m.playing = false;
         drop(m);
@@ -531,5 +553,75 @@ fn build_stream(dev: &cpal::Device, cfg: &cpal::SupportedStreamConfig, mixer: Ar
         cpal::SampleFormat::U16 => stream!(u16, |v: f32| ((v * 0.5 + 0.5) * u16::MAX as f32) as u16),
         cpal::SampleFormat::I32 => stream!(i32, |v: f32| (v as f64 * i32::MAX as f64) as i32),
         _ => None,
+    }
+}
+#[cfg(test)]
+mod dj_tests {
+    use super::*;
+    const RATE: u32 = 44100;
+
+    fn deck(level: f32, volume: f32) -> Deck {
+        Deck {
+            generation: 1,
+            first_output: None,
+            buf: VecDeque::from(vec![level; RATE as usize * 6]),
+            frames: 0,
+            base_ms: 0,
+            duration_ms: 3000,
+            eof: false,
+            volume,
+            gain: 1.,
+            filter: Biquad::new(RATE),
+            seek_to: None,
+            error: None,
+        }
+    }
+    fn mixer() -> Mixer {
+        Mixer {
+            rate: RATE,
+            decks: [Some(deck(0.5, 1.)), Some(deck(0.25, 0.))],
+            primary: 0,
+            playing: true,
+            master: 1.,
+            fade: Some(Fade {
+                from: 0,
+                to: 1,
+                elapsed: 0,
+                total_frames: 0,
+                step_frames: 0,
+                dj: false,
+                last_step: 0,
+                schedule: Some((1000, 2000)),
+            }),
+            fade_done: false,
+        }
+    }
+    #[test]
+    fn dj_enters_on_time_and_overlaps() {
+        let mut m = mixer();
+        let mut second = vec![0.; RATE as usize * 2];
+        m.render(&mut second);
+        assert_eq!(m.decks[1].as_ref().unwrap().frames, 0);
+        assert!(second.iter().all(|&x| x == 0.5));
+        m.render(&mut second);
+        assert!(second[RATE as usize] > 0.51);
+        assert!(m.fade_done);
+        assert_eq!(m.primary, 1);
+        assert_eq!(m.decks[1].as_ref().unwrap().frames, RATE as u64);
+    }
+    #[test]
+    fn pause_then_disable_dj_restores_original_deck() {
+        let mut m = mixer();
+        m.render(&mut vec![0.; RATE as usize * 3]);
+        m.playing = false;
+        let pos = m.decks[0].as_ref().unwrap().frames;
+        let mut block = [0.; 1024];
+        m.render(&mut block);
+        assert_eq!(m.decks[0].as_ref().unwrap().frames, pos);
+        m.cancel_fade();
+        m.playing = true;
+        m.render(&mut block);
+        assert!(block.iter().all(|&x| x == 0.5));
+        assert!(!m.fade_done && m.fade.is_none() && m.decks[1].is_none());
     }
 }

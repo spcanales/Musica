@@ -1,5 +1,6 @@
 //! App state: navigation, background jobs, the play queue and the player controller.
 
+mod dj;
 use crate::audio::engine::{Engine, Status};
 use crate::helper;
 use crate::quick_start::{Pool, Decision, Key, ResultAudio};
@@ -104,6 +105,7 @@ enum RadioPurpose {
 }
 
 enum Msg {
+    Tempo(String, Option<crate::audio::tempo::Beat>, std::sync::Arc<std::sync::atomic::AtomicBool>),
     Stream(Key, ResultAudio),
     /// The songs were moved to the new cache folder; the number that stayed behind.
     CacheMoved(usize),
@@ -359,6 +361,7 @@ pub struct App {
     browse_inflight: usize,
 
     // player
+    pub dj: dj::Session,
     pub queue: Vec<Track>,
     unshuffled: Option<Vec<Track>>,
     pub index: usize,
@@ -536,6 +539,7 @@ impl App {
             video_jump_at: None,
             browse_inflight: 0,
             queue: vec![],
+            dj: dj::Session::default(),
             unshuffled: None,
             index: 0,
             current: None,
@@ -972,6 +976,7 @@ impl App {
 
     fn handle(&mut self, m: Msg) {
         match m {
+            Msg::Tempo(key, beat, flag) => self.dj_result(key, beat, flag),
             Msg::Mpris(cmd) => self.handle_mpris(cmd),
             Msg::Smtc(cmd) => self.handle_smtc(cmd),
             Msg::CacheMoved(failed) => {
@@ -1160,6 +1165,7 @@ impl App {
             }
             Msg::Radio(purpose, seed, r) => {
                 self.radio_loading = false;
+                if self.dj.enabled && purpose != RadioPurpose::Start { return; }
                 match r {
                     Ok(tracks) => {
                         let known: HashSet<String> = self.queue.iter().map(|t| t.key()).collect();
@@ -1521,6 +1527,7 @@ impl App {
     // ------------------------------------------------------------ player
 
     pub fn set_queue(&mut self, tracks: Vec<Track>, start: usize) {
+        if self.dj.enabled { self.dj.reset(true); }
         // No duplicates, like CurrentSongState.updateQueue.
         let mut seen = HashSet::new();
         let start_key = tracks.get(start).map(|t| t.key());
@@ -1584,10 +1591,10 @@ impl App {
     }
 
     fn ready_next_changed(&mut self) {
+        self.engine.cancel_fade();
+        self.finish_transition();
         self.fade_target = None;
-        if self.status.fading {
-            self.engine.cancel_fade();
-        }
+        self.dj.invalidate();
     }
 
     fn alt_for(&self, t: &Track) -> Option<AltStream> {
@@ -2158,7 +2165,7 @@ impl App {
     }
 
     fn prime_candidate(&mut self, t: &Track, start: u64, priority: bool) {
-        if !self.store.settings.fast_start || self.loading || !t.is_online() || self.ready_path(t).is_some()
+        if (!self.store.settings.fast_start && !self.dj.enabled) || self.loading || !t.is_online() || self.ready_path(t).is_some()
             || self.requested.contains(&t.key()) || self.store.is_blocked(t) { return; }
         if self.current.as_ref().is_some_and(|current| current.source == t.source) && self.status.loaded { return; }
         let Some(key) = self.stream_key(t,start) else { return };
@@ -2333,6 +2340,7 @@ impl App {
         self.timing = Some((Instant::now(),"file"));
         self.index = i;
         self.current = Some(t.clone());
+        self.dj.entered(&t, start_ms.unwrap_or(0));
         self.play_gen += 1;
         self.fade_target = None;
         self.pending_resume_ms = start_ms;
@@ -2398,7 +2406,7 @@ impl App {
 
     /// When the queue is nearly done, fetch similar songs (PlayerViewModel.maybeExtendRadio).
     fn maybe_extend_radio(&mut self) {
-        if !self.store.settings.autoplay_radio || self.radio_loading || self.queue.len() < 2 || self.index + 2 < self.queue.len() {
+        if self.dj.enabled || !self.store.settings.autoplay_radio || self.radio_loading || self.queue.len() < 2 || self.index + 2 < self.queue.len() {
             return;
         }
         // Seed from the most recent YouTube song among the last 5.
@@ -2474,6 +2482,7 @@ impl App {
     }
 
     pub fn next(&mut self) {
+        if self.dj.enabled && !self.queue.is_empty() { self.dj_advance(); return; }
         if self.queue.is_empty() {
             return;
         }
@@ -2537,6 +2546,7 @@ impl App {
     }
 
     pub fn prev(&mut self) {
+        if self.dj.enabled && !self.queue.is_empty() { self.dj_previous(); return; }
         if self.queue.is_empty() {
             return;
         }
@@ -2709,6 +2719,7 @@ impl App {
     }
 
     fn on_track_end(&mut self) {
+        if self.dj.enabled {self.dj_advance();return;}
         if self.repeat {
             self.engine.seek(0);
             self.engine.set_playing(true);
@@ -2722,6 +2733,26 @@ impl App {
         } else {
             self.engine.set_playing(false);
             self.engine.seek(0);
+        }
+    }
+
+    fn finish_transition(&mut self) {
+        if self.engine.take_fade_done() {
+            eprintln!("[senthym] crossfade finished");
+            self.test_wait_fade = false;
+            if let Some(i) = self.fade_target.take() {
+                self.index = i;
+                self.current = self.queue.get(i).cloned();
+                if let Some(t) = self.current.clone() {
+                    self.play_gen += 1;
+                    self.dj.entered(&t, 0);
+                    self.store.add_history(&t);
+                    if t.is_online() { self.load_lyrics(&t); }
+                }
+                self.status = self.engine.status();
+                self.maybe_extend_radio();
+                self.persist_queue();
+            }
         }
     }
 
@@ -2746,22 +2777,17 @@ impl App {
                 self.status = self.engine.status();
             }
         }
-        if self.engine.take_fade_done() {
-            eprintln!("[senthym] crossfade finished");
-            self.test_wait_fade = false;
-            if let Some(i) = self.fade_target.take() {
-                self.index = i;
-                self.current = self.queue.get(i).cloned();
-                if let Some(t) = self.current.clone() {
-                    self.store.add_history(&t);
-                    if t.is_online() { self.load_lyrics(&t); }
-                }
-                self.maybe_extend_radio();
-                self.persist_queue();
-            }
-        }
+        self.finish_transition();
         if self.current.is_some() && self.status.loaded && self.status.playing && self.status.finished && !self.status.fading && !self.loading {
             self.on_track_end();
+            return;
+        }
+        if self.dj.enabled {
+            self.dj_tick();
+            if self.last_save.elapsed() > Duration::from_millis(POSITION_SAVE_MS) {
+                self.last_save = Instant::now();
+                self.save_position();
+            }
             return;
         }
         let s = &self.store.settings;
@@ -3005,6 +3031,7 @@ impl App {
             Action::Next => self.next(),
             Action::Prev => self.prev(),
             Action::Seek(ms) => {
+                if self.dj.enabled { self.ready_next_changed(); self.dj.anchor=0; }
                 if !self.status.loaded && self.current.is_some() {
                     self.pending_resume_ms = Some(ms);
                 } else {
@@ -3016,7 +3043,10 @@ impl App {
                 self.engine.set_volume(v);
             }
             Action::ToggleShuffle => self.toggle_shuffle(),
-            Action::ToggleRepeat => self.repeat = !self.repeat,
+            Action::ToggleRepeat => {
+                if self.dj.enabled { self.set_dj(false); self.repeat=true; }
+                else { self.repeat = !self.repeat; }
+            }
             Action::PlayQueueIndex(i) => {
                 // Picking a song out of the queue is a choice too, even when autoplay queued it.
                 if let Some(t) = self.queue.get(i).cloned() {
@@ -3031,6 +3061,7 @@ impl App {
                 } else {
                     let empty = self.queue.is_empty();
                     self.queue.push(t);
+                    self.dj.invalidate();
                     self.toast(crate::i18n::tr("Added to queue"));
                     if empty {
                         self.play_index(0);
@@ -3094,6 +3125,7 @@ impl App {
             }
             Action::HideInPlaylist(pid, name, t, hide) => {
                 self.store.set_hidden(&pid, &t.key(), hide);
+                if self.dj.enabled { self.ready_next_changed(); }
                 self.store.save();
                 if hide {
                     self.undo_hide = Some((pid, t.key(), name.clone(), Instant::now()));
@@ -3150,6 +3182,7 @@ impl App {
                 self.toast(msg);
             }
             Action::ToggleBlockArtist(id, name) => {
+                if self.dj.enabled { self.ready_next_changed(); }
                 let (a, b) = (format!("id:{id}"), format!("name:{}", name.trim().to_lowercase()));
                 if self.store.artist_blocked(&id, &name) {
                     self.store.blocked_artists.retain(|x| x != &a && x != &b);

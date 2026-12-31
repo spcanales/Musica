@@ -181,19 +181,24 @@ pub fn queue(ui: &mut Ui, app: &mut App) {
     ui.label(RichText::new(from).font(bold(16.0)).color(theme::muted()));
     let q = app.queue.clone();
     let start = app.index + 1;
-    if start >= q.len() {
-        ui.label(RichText::new(if app.store.settings.autoplay_radio { crate::i18n::tr("Similar songs will play next.") } else { crate::i18n::tr("The queue ends here.") }).color(theme::muted()));
+    let upcoming: Vec<_> = app.upcoming_indices().collect();
+    if upcoming.is_empty() {
+        ui.label(RichText::new(if !app.dj.enabled && app.store.settings.autoplay_radio { crate::i18n::tr("Similar songs will play next.") } else { crate::i18n::tr("The queue ends here.") }).color(theme::muted()));
     }
     let row_w = ui.available_width() - 3.0 * 28.0 - 4.0 * 8.0 - 8.0;
-    for i in start..q.len() {
+    for (position,i) in upcoming.into_iter().enumerate() {
         let t = &q[i];
         let clicked = ui
             .horizontal(|ui| {
                 let w = row_w;
                 let r = ui.allocate_ui(vec2(w, 56.0), |ui| {
                     ui.set_width(w);
-                    track_row(ui, app, t, RowOpts { number: Some(i - start + 1), show_cover: true, show_album: true, ctx: RowContext::Queue(i) })
+                    track_row(ui, app, t, RowOpts { number: Some(position + 1), show_cover: true, show_album: true, ctx: RowContext::Queue(i) })
                 });
+                if app.dj.enabled {
+                    let bpm=app.dj.beat(t).map(|v|format!("{:.0} BPM",v.bpm)).unwrap_or_else(||"–".into());
+                    ui.add_sized(vec2(64.,26.),egui::Label::new(RichText::new(bpm).size(12.).color(theme::accent())));
+                } else {
                 let up = small_button(ui, crate::i18n::tr("Move up"));
                 arrow(ui, up.rect, true, if up.hovered() { theme::text() } else { theme::dim() });
                 if up.clicked() && i > start {
@@ -203,6 +208,7 @@ pub fn queue(ui: &mut Ui, app: &mut App) {
                 arrow(ui, down.rect, false, if down.hovered() { theme::text() } else { theme::dim() });
                 if down.clicked() && i + 1 < q.len() {
                     app.actions.push(Action::MoveQueue(i, i + 1));
+                }
                 }
                 if icon_button(ui, Icon::Close, 28.0, theme::dim(), crate::i18n::tr("Remove")).clicked() {
                     app.actions.push(Action::RemoveFromQueue(i));
@@ -419,12 +425,12 @@ pub fn now_playing(ui: &mut Ui, app: &mut App) {
                 });
             });
             ui.add_space(14.0);
-            let next: Vec<Track> = app.queue.iter().skip(app.index + 1).take(3).cloned().collect();
+            let next: Vec<_> = app.upcoming_indices().take(3).filter_map(|i|app.queue.get(i).cloned().map(|t|(i,t))).collect();
             if !next.is_empty() {
                 ui.label(RichText::new(crate::i18n::tr("Next in queue")).font(bold(16.0)).color(theme::text()));
-                for (k, n) in next.iter().enumerate() {
-                    if track_row(ui, app, n, RowOpts { number: None, show_cover: true, show_album: false, ctx: RowContext::Queue(app.index + 1 + k) }) {
-                        app.actions.push(Action::PlayQueueIndex(app.index + 1 + k));
+                for (i, n) in &next {
+                    if track_row(ui, app, n, RowOpts { number: None, show_cover: true, show_album: false, ctx: RowContext::Queue(*i) }) {
+                        app.actions.push(Action::PlayQueueIndex(*i));
                     }
                 }
             }
@@ -561,7 +567,7 @@ pub fn settings(ui: &mut Ui, app: &mut App) {
                     changed = true;
                 }
             });
-            settings_row(ui, crate::i18n::tr("DJ mode"), crate::i18n::tr("Sweep filters during the crossfade: the old song fades out its highs while the new one brings in its bass"), |ui| {
+            settings_row(ui, "Filtro de transición", crate::i18n::tr("Sweep filters during the crossfade: the old song fades out its highs while the new one brings in its bass"), |ui| {
                 changed |= ui.checkbox(&mut s.crossfade_dj, "").changed();
             });
         }
