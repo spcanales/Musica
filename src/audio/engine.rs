@@ -62,6 +62,8 @@ struct Fade {
     dj: bool,
     last_step: u32,
     schedule: Option<(u64,u64)>,
+    /// Only stream mixes require decoded audio covering the overlap and a safety margin.
+    reserve_frames: usize,
 }
 
 struct Mixer {
@@ -72,6 +74,7 @@ struct Mixer {
     master: f32,
     fade: Option<Fade>,
     fade_done: bool,
+    starved_frames: u64,
 }
 
 fn gains() -> &'static Mutex<std::collections::HashMap<String, f32>> {
@@ -111,6 +114,7 @@ impl Mixer {
         // `out` is interleaved stereo.
         for frame in out.chunks_mut(2) {
             let (mut l, mut r) = (0.0f32, 0.0f32);
+            let mut decoded = false;
             if self.playing {
                 self.step_fade();
                 for slot in 0..2 {
@@ -123,6 +127,7 @@ impl Mixer {
                         }
                         let mut a = d.buf.pop_front().unwrap_or(0.0);
                         let mut b = d.buf.pop_front().unwrap_or(0.0);
+                        decoded = true;
                         d.frames += 1;
                         d.filter.process(&mut a, &mut b);
                         if d.gain != 1.0 {
@@ -137,6 +142,9 @@ impl Mixer {
                         r += b * d.volume;
                     }
                 }
+            }
+            if !decoded && self.decks[self.primary].as_ref().is_some_and(|d| d.frames > 0) {
+                self.starved_frames += 1;
             }
             let m = self.master;
             frame[0] = (l * m).clamp(-1.0, 1.0);
@@ -158,12 +166,29 @@ impl Mixer {
             self.cancel_fade();
             return;
         }
-        if self.decks[f.to].as_ref().is_none_or(|d| d.buf.len() < 2) { return; }
-        if let Some((start,end)) = f.schedule {
+        let incoming = self.decks[f.to].as_ref().unwrap();
+        let available = incoming.buf.len() / 2;
+        if available == 0 { return; }
+        if let Some((start, end)) = f.schedule {
             let outgoing = self.decks[f.from].as_ref().unwrap();
             let pos = outgoing.position_ms(self.rate);
             if pos < start && !outgoing.finished() { return; }
-            f.total_frames = end.saturating_sub(pos).max(1) * self.rate as u64 / 1000;
+            let fade_frames = (end - start).max(1) * self.rate as u64 / 1000;
+            let remaining = if outgoing.eof {
+                (outgoing.buf.len() / 2) as u64
+            } else if outgoing.duration_ms > 0 {
+                outgoing.duration_ms.saturating_sub(pos) * self.rate as u64 / 1000
+            } else { u64::MAX };
+            // Don't attenuate the original on the strength of a single packet.
+            // Relax the threshold only at a real track boundary or EOF.
+            if available < f.reserve_frames && !incoming.eof && remaining > fade_frames {
+                return;
+            }
+            // A late stream still gets its fade instead of a 1 ms hard cut.
+            f.total_frames = fade_frames.min(remaining).max(1);
+            if incoming.eof {
+                f.total_frames = f.total_frames.min((available / 2).max(1) as u64);
+            }
             f.step_frames = (f.total_frames / CROSSFADE_STEPS as u64).max(1);
             f.schedule = None;
         }
@@ -259,6 +284,7 @@ impl Engine {
             master: 1.0,
             fade: None,
             fade_done: false,
+            starved_frames: 0,
         }));
         let mut device_name = "No sound device".to_string();
         let mut holder = None;
@@ -291,13 +317,16 @@ impl Engine {
 
     fn spawn_decoder(&self, slot: usize, path: String, start_ms: u64, duration_hint: u64, volume: f32, prepared: Option<Box<dyn decode::PcmSource>>) {
         let generation = self.gen.fetch_add(1, Ordering::SeqCst);
+        // Bound memory even for long playlists. Only the incoming network deck
+        // needs space for a full 12 s fade, beat offset and one second of headroom.
+        let seconds = if prepared.is_some() && volume == 0.0 { 15 } else { BUFFER_SECONDS };
         let rate = self.rate();
         {
             let mut m = self.mixer.lock().unwrap();
             m.decks[slot] = Some(Deck {
                 generation,
                 first_output: None,
-                buf: VecDeque::with_capacity(rate as usize * 2 * BUFFER_SECONDS),
+                buf: VecDeque::with_capacity(rate as usize * 2 * seconds),
                 frames: 0,
                 base_ms: start_ms,
                 duration_ms: duration_hint,
@@ -332,7 +361,7 @@ impl Engine {
                     }
                 }
             }
-            let cap = rate as usize * 2 * BUFFER_SECONDS;
+            let cap = rate as usize * 2 * seconds;
             loop {
                 // Check our deck still exists and whether it wants something.
                 let (want_seek, room) = {
@@ -394,6 +423,7 @@ impl Engine {
             m.fade_done = false;
             m.decks = [None, None];
             m.primary = 0;
+            m.starved_frames = 0;
             m.playing = autoplay;
             0
         };
@@ -412,6 +442,12 @@ impl Engine {
             let m = self.mixer.lock().unwrap();
             (1 - m.primary, m.rate)
         };
+        let reserve_frames = match schedule {
+            Some((start, end)) if source.is_some() => {
+                (end.saturating_sub(start) + 1000).min(14_000) as usize * rate as usize / 1000
+            }
+            _ => 0,
+        };
         self.spawn_decoder(to, path.to_string(), 0, duration_hint, 0.0, source);
         let step_ms = (effective_ms / CROSSFADE_STEPS as u64).max(CROSSFADE_MIN_STEP_MS);
         let total_ms = step_ms * CROSSFADE_STEP_COUNT_INCL_START;
@@ -427,7 +463,7 @@ impl Engine {
                 d.filter.set_enabled(true);
             }
         }
-        m.fade = Some(Fade { from, to, step_frames: step_ms * rate as u64 / 1000, total_frames: total_ms * rate as u64 / 1000, elapsed: 0, dj, last_step: 0, schedule });
+        m.fade = Some(Fade { from, to, step_frames: step_ms * rate as u64 / 1000, total_frames: total_ms * rate as u64 / 1000, elapsed: 0, dj, last_step: 0, schedule, reserve_frames });
         m.fade_done = false;
         m.playing = true;
     }
@@ -437,10 +473,11 @@ impl Engine {
         self.wake.notify_all();
     }
 
-    /// True once after a crossfade has handed over to the new song.
-    pub fn take_fade_done(&self) -> bool {
+    /// Frames without decoded samples since the previous handover, reported once per fade.
+    pub fn take_fade_done(&self) -> Option<u64> {
         let mut m = self.mixer.lock().unwrap();
-        std::mem::take(&mut m.fade_done)
+        if !std::mem::take(&mut m.fade_done) { return None; }
+        Some(std::mem::take(&mut m.starved_frames))
     }
 
     pub fn set_playing(&self, playing: bool) {
@@ -592,8 +629,10 @@ mod dj_tests {
                 dj: false,
                 last_step: 0,
                 schedule: Some((1000, 2000)),
+                reserve_frames: 0,
             }),
             fade_done: false,
+            starved_frames: 0,
         }
     }
     #[test]
@@ -623,5 +662,34 @@ mod dj_tests {
         m.render(&mut block);
         assert!(block.iter().all(|&x| x == 0.5));
         assert!(!m.fade_done && m.fade.is_none() && m.decks[1].is_none());
+    }
+
+    #[test]
+    fn first_packet_then_stall_does_not_fade_out_or_consume_the_packet() {
+        let mut m = mixer();
+        m.decks[0].as_mut().unwrap().duration_ms = 6000;
+        m.decks[0].as_mut().unwrap().buf.resize(RATE as usize * 12, 0.5);
+        m.fade.as_mut().unwrap().reserve_frames = 2 * RATE as usize;
+        m.decks[1].as_mut().unwrap().buf.truncate(4096);
+        let mut out = vec![0.; RATE as usize * 5];
+        m.render(&mut out);
+        assert!(out.iter().all(|&x| x == 0.5));
+        assert_eq!(m.decks[1].as_ref().unwrap().frames, 0);
+        m.decks[1].as_mut().unwrap().buf.resize(RATE as usize * 4, 0.25);
+        let mut overlap = vec![0.; RATE as usize * 2];
+        m.render(&mut overlap);
+        assert!(overlap[RATE as usize] > 0.51);
+        assert_eq!(m.primary, 1);
+        assert_eq!(m.starved_frames, 0);
+    }
+
+    #[test]
+    fn short_track_does_not_wait_for_impossible_reserve() {
+        let mut m = mixer();
+        m.fade.as_mut().unwrap().reserve_frames = 4 * RATE as usize;
+        m.decks[1].as_mut().unwrap().eof = true;
+        m.render(&mut vec![0.; RATE as usize * 4]);
+        assert_eq!(m.primary, 1);
+        assert_eq!(m.starved_frames, 0);
     }
 }

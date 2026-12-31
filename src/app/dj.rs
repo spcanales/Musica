@@ -1,6 +1,7 @@
 //! Session-only playback policy. Queue indices are never rearranged by DJ.
 use super::*;
 use crate::audio::tempo::{self, Beat, Input};
+use crate::quick_start::MixRequest;
 use std::collections::VecDeque;
 use std::sync::{
     atomic::{AtomicBool, Ordering},
@@ -79,6 +80,7 @@ impl App {
             return;
         }
         self.ready_next_changed();
+        self.quick.release_mix();
         self.dj.reset(on);
         if let Some(t) = &self.current {
             self.dj.entered(t, self.status.position_ms);
@@ -212,6 +214,13 @@ impl App {
         if self.fade_target.is_some() || self.dj.dirty {
             return;
         }
+        // Do not replace a primed candidate with an unopened one at the last moment.
+        if let Some(next) = self.dj.next.and_then(|i| self.queue.get(i)) {
+            let left = self.dj_end().saturating_sub(self.status.position_ms);
+            if left <= self.store.settings.dj_fade as u64 * 1000 + 3000 && self.prepared(next, 0) {
+                return;
+            }
+        }
         let Some(t) = &self.current else { return };
         if current {
             self.dj.select(&self.queue, t);
@@ -227,6 +236,15 @@ impl App {
             });
             if previous.is_none_or(|old| ((candidate.bpm - reference.bpm).abs(), rank) < old) {
                 self.dj.next = Some(self.dj.upcoming[rank]);
+            }
+        }
+    }
+
+    pub(super) fn dj_preload_failed(&mut self, key: &str) {
+        if let Some(t) = self.dj.next.and_then(|i| self.queue.get(i)) {
+            if self.resolve_key(t).as_deref() == Some(key) {
+                self.dj.unavailable.insert(t.key());
+                self.dj.invalidate();
             }
         }
     }
@@ -320,30 +338,72 @@ impl App {
             .and_then(|t| self.dj.beat(t))
             .zip(self.dj.beat(&next));
         let start = tempo::transition(end, fade, pair);
-        if pos >= end {
-            self.dj_advance();
-            return;
-        }
-        if pos + 12000 >= start && self.ready_path(&next).is_none() {
-            if self.stream_key(&next, 0).is_some() {
-                self.prime(&next, 0);
-            } else if !self.preload_tried.contains(&next.key()) {
+        // Resolve while the outgoing track is still audible. Keep the window
+        // below the 75 s lifetime of a primed connection.
+        let file = self.ready_path(&next);
+        let stream = if file.is_none() {
+            self.stream_key(&next, 0)
+        } else {
+            None
+        };
+        if pos + 45_000 >= start && file.is_none() {
+            if let Some(k) = &stream {
+                if !self.requested.contains(&next.key()) {
+                    match self.quick.prepare_mix(k) {
+                        MixRequest::Open => {
+                            let k = k.clone();
+                            self.spawn(move || Msg::Stream(k.clone(), k.open()));
+                        }
+                        MixRequest::Failed => {
+                            self.quick.release_mix();
+                            if self.dj.upcoming.len() > 1 {
+                                self.dj.unavailable.insert(next.key());
+                                self.dj.invalidate();
+                            } else {
+                                // The last candidate can still use the usual file fallback.
+                                self.request_resolve(&next, ResolvePurpose::Preload);
+                            }
+                            return;
+                        }
+                        MixRequest::Waiting | MixRequest::Ready => {}
+                    }
+                }
+            } else {
                 self.request_resolve(&next, ResolvePurpose::Preload);
             }
         }
-        if pos + 1250 < start {
+        // Leave time for ranking in very short sessions. On longer mixes let
+        // the second deck fill up to ten seconds before the transition.
+        let lead = if stream.is_some() {
+            (start.saturating_sub(self.dj.anchor) / 2).clamp(1250, 10_000)
+        } else {
+            1250
+        };
+        if pos + lead < start {
             self.dj_analyse();
             return;
         }
-        let (path, source) = if let Some(p) = self.ready_path(&next) {
+        // The configured deadline must never stop a playable deck. If the
+        // network is late, keep playing and schedule the fade when PCM arrives.
+        let (path, source) = if let Some(p) = file {
             if !p.is_file() {
                 self.dj.unavailable.insert(next.key());
                 self.dj.invalidate();
                 return;
             }
             (p.to_string_lossy().into_owned(), None)
-        } else if let Some(k) = self.stream_key(&next, 0) {
+        } else if let Some(k) = stream {
             if !self.quick.ready(&k) {
+                if pos >= start {
+                    // A previously ranked, already primed alternative beats a gap.
+                    if let Some(other) = self.dj.upcoming.iter().copied().find(|&j| {
+                        j != i
+                            && self.prepared(&self.queue[j], 0)
+                            && self.dj_allowed(&self.queue[j])
+                    }) {
+                        self.dj.next = Some(other);
+                    }
+                }
                 return;
             }
             let Decision::Take(src) = self.quick.request(&k, Some(self.play_gen), true) else {

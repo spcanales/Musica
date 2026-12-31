@@ -44,7 +44,18 @@ pub struct Pool {
     ready: HashMap<Key, (Instant, Audio)>,
     // Do not repeatedly request a failed/expired candidate on every frame.
     tried: HashMap<Key, Instant>,
+    // A visible row must not displace the track selected for a mix.
+    mix: Option<Key>,
+    failures: HashMap<Key, (u8, Instant)>,
 }
+#[derive(Debug, PartialEq)]
+pub enum MixRequest {
+    Open,
+    Waiting,
+    Ready,
+    Failed,
+}
+
 pub enum Decision {
     Open,
     Joined,
@@ -53,7 +64,43 @@ pub enum Decision {
 }
 
 impl Pool {
+    pub fn release_mix(&mut self) {
+        self.mix = None;
+    }
+
+    /// Reserve one opening even when all browsing slots are busy. A previously
+    /// evicted preview is not a failure. Retry a failed connection once.
+    pub fn prepare_mix(&mut self, key: &Key) -> MixRequest {
+        if self.mix.as_ref() != Some(key) {
+            self.mix = Some(key.clone());
+        }
+        if self.ready(key) {
+            return MixRequest::Ready;
+        }
+        if self.pending.contains_key(key) {
+            return MixRequest::Waiting;
+        }
+        if let Some((count, at)) = self.failures.get(key) {
+            if *count >= 2 {
+                return MixRequest::Failed;
+            }
+            if at.elapsed() < Duration::from_secs(1) {
+                return MixRequest::Waiting;
+            }
+        }
+        if self.pending.len() > LIMIT {
+            return MixRequest::Waiting;
+        }
+        if self.ready.len() + self.pending.len() >= LIMIT {
+            self.evict();
+        }
+        self.tried.insert(key.clone(), Instant::now());
+        self.pending.insert(key.clone(), None);
+        MixRequest::Open
+    }
+
     pub fn expire(&mut self) {
+        self.failures.retain(|_, (_, t)| t.elapsed() < LIFE);
         self.tried
             .retain(|_, t| t.elapsed() < Duration::from_secs(210));
         self.ready.retain(|key, (t, _)| {
@@ -66,6 +113,9 @@ impl Pool {
     }
 
     pub fn request(&mut self, key: &Key, play: Option<u64>, priority: bool) -> Decision {
+        if play.is_some() && self.mix.as_ref() == Some(key) {
+            self.release_mix();
+        }
         if let Some(generation) = self.pending.get_mut(key) {
             if play.is_some() {
                 *generation = play;
@@ -101,6 +151,7 @@ impl Pool {
         if let Some(key) = self
             .ready
             .iter()
+            .filter(|(k, _)| self.mix.as_ref() != Some(*k))
             .min_by_key(|(_, v)| v.0)
             .map(|(k, _)| k.clone())
         {
@@ -109,7 +160,17 @@ impl Pool {
     }
 
     pub fn finish(&mut self, key: Key, result: ResultAudio) -> Option<(u64, ResultAudio)> {
-        if let Some(generation) = self.pending.remove(&key)? {
+        let pending = self.pending.remove(&key)?;
+        if result.is_ok() {
+            self.failures.remove(&key);
+        } else if self.mix.as_ref() == Some(&key) && pending.is_none() {
+            let count = self
+                .failures
+                .get(&key)
+                .map_or(1, |(n, _)| n.saturating_add(1));
+            self.failures.insert(key.clone(), (count, Instant::now()));
+        }
+        if let Some(generation) = pending {
             return Some((generation, result));
         }
         if let Ok(source) = result {
@@ -124,6 +185,8 @@ impl Pool {
         self.pending.retain(|_, play| play.is_some());
         self.ready.clear();
         self.tried.clear();
+        self.release_mix();
+        self.failures.clear();
     }
     pub fn ready(&self, key: &Key) -> bool {
         self.ready.contains_key(key)
@@ -182,9 +245,43 @@ mod tests {
         ));
         pool.ready.get_mut(&key(0)).unwrap().0 -= LIFE;
         pool.expire();
+        assert!(matches!(pool.request(&key(0), None, true), Decision::Open));
+    }
+
+    #[test]
+    fn mix_preempts_browsing_and_keeps_its_decoder() {
+        let mut pool = Pool::default();
+        for i in 0..LIMIT as u64 {
+            pool.request(&key(i), None, false);
+        }
+        let target = key(9);
+        assert_eq!(pool.prepare_mix(&target), MixRequest::Open);
+        assert_eq!(pool.prepare_mix(&target), MixRequest::Waiting);
+        pool.finish(target.clone(), Ok(Box::new(Silence)));
+        for i in 0..LIMIT as u64 {
+            pool.finish(key(i), Ok(Box::new(Silence)));
+        }
+        assert!(pool.ready.len() <= LIMIT);
+        assert_eq!(pool.prepare_mix(&target), MixRequest::Ready);
         assert!(matches!(
-            pool.request(&key(0), None, true),
-            Decision::Open
+            pool.request(&target, Some(3), true),
+            Decision::Take(_)
         ));
+        assert!(pool.mix.is_none());
+        assert_eq!(pool.prepare_mix(&target), MixRequest::Open);
+    }
+
+    #[test]
+    fn mix_joins_pending_then_retries_only_once() {
+        let mut pool = Pool::default();
+        let k = key(2);
+        pool.request(&k, None, false);
+        assert_eq!(pool.prepare_mix(&k), MixRequest::Waiting);
+        pool.finish(k.clone(), Err("offline".into()));
+        assert_eq!(pool.prepare_mix(&k), MixRequest::Waiting);
+        pool.failures.get_mut(&k).unwrap().1 -= Duration::from_secs(2);
+        assert_eq!(pool.prepare_mix(&k), MixRequest::Open);
+        pool.finish(k.clone(), Err("offline".into()));
+        assert_eq!(pool.prepare_mix(&k), MixRequest::Failed);
     }
 }

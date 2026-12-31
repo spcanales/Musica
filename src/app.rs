@@ -1254,7 +1254,9 @@ impl App {
                         }
                     }
                     Err(e) => {
-                        let _ = purpose;
+                        if self.dj.enabled && purpose == ResolvePurpose::Preload && !wanted_now {
+                            self.dj_preload_failed(&key);
+                        }
                         if wanted_now {
                             self.loading = false;
                             self.fail_streak += 1;
@@ -1594,6 +1596,7 @@ impl App {
         self.engine.cancel_fade();
         self.finish_transition();
         self.fade_target = None;
+        self.quick.release_mix();
         self.dj.invalidate();
     }
 
@@ -2340,6 +2343,7 @@ impl App {
         self.timing = Some((Instant::now(),"file"));
         self.index = i;
         self.current = Some(t.clone());
+        self.quick.release_mix();
         self.dj.entered(&t, start_ms.unwrap_or(0));
         self.play_gen += 1;
         self.fade_target = None;
@@ -2737,7 +2741,8 @@ impl App {
     }
 
     fn finish_transition(&mut self) {
-        if self.engine.take_fade_done() {
+        if let Some(starved) = self.engine.take_fade_done() {
+            if self.test_wait_fade { eprintln!("[Musica] DJ missing_frames={starved}"); }
             eprintln!("[senthym] crossfade finished");
             self.test_wait_fade = false;
             if let Some(i) = self.fade_target.take() {
@@ -3009,6 +3014,7 @@ impl App {
                 }
                 self.open_item(item)
             }
+            Action::Prefetch(_) | Action::PrefetchHot(_) | Action::Prime(_) if self.dj.enabled => {}
             Action::Prefetch(t) => self.prefetch(&t, false),
             Action::PrefetchHot(t) => {
                 if self.store.settings.fast_start { self.prime(&t, 0); }
