@@ -667,7 +667,6 @@ pub fn song_menu(ui: &mut Ui, app: &mut App, t: &Track, ctx: &RowContext) {
         app.actions.push(Action::Share(t.share_link()));
         ui.close_menu();
     }
-    ui.menu_button(crate::i18n::tr("Alternative stream"), |ui| alt_stream_menu(ui, app, t));
     match ctx {
         RowContext::UserPlaylist(pid, i) => {
             ui.separator();
@@ -692,6 +691,8 @@ pub fn song_menu(ui: &mut Ui, app: &mut App, t: &Track, ctx: &RowContext) {
         }
         RowContext::Plain => {}
     }
+    ui.separator();
+    ui.menu_button(crate::i18n::tr("Alternative stream"), |ui| alt_stream_menu(ui, app, t));
 }
 
 pub fn alt_stream_menu(ui: &mut Ui, app: &mut App, t: &Track) {

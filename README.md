@@ -10,6 +10,12 @@
   <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y sumas SHA-256</a> · <a href="#macos">Mac con Apple Silicon</a> · <a href="packaging/debian/README.md">Guía para Debian</a></p>
 </div>
 
+## Musica 1.5.1
+
+En el menú de cada canción, **Fuente alternativa** queda al final, separada de **Quitar de la lista** por una línea. Así puedes quitar una canción de la playlist sin abrir el submenú al pasar el puntero. El cambio se aplica tanto al botón de tres puntos como al clic derecho.
+
+[Descargar la versión 1.5.1 para macOS y Debian](https://github.com/spcanales/Musica/releases/tag/v1.5.1)
+
 ## Novedades de Musica 1.5.0
 
 La [versión 1.5.0](https://github.com/spcanales/Musica/releases/tag/v1.5.0) incorpora un ecualizador, recomendaciones para tus playlists y el estado de descarga de cada canción. Está disponible para Mac con Apple Silicon y Debian en AMD64 y ARM64.
@@ -167,8 +173,8 @@ Cada release incluye `Musica-arm64.zip`, `Musica-linux-amd64.deb` y `Musica-linu
 Para publicar desde el commit actual, sustituye el número de ejemplo por la versión nueva y envía el tag.
 
 ```sh
-git tag v1.5.1
-git push origin v1.5.1
+git tag v1.5.2
+git push origin v1.5.2
 ```
 
 También se admiten tags sin la `v`. Los sufijos como `-beta.1` y `-rc.1` crean versiones preliminares. Para probar la compilación sin publicar, selecciona **Actions → Musica para macOS y Debian → Run workflow**. Los tres instaladores quedan disponibles como artefactos durante siete días.
