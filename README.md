@@ -1,11 +1,13 @@
 <div align="center">
   <img src="assets/icon-256.png" alt="Icono de Musica" width="116">
-  <h1>Musica para macOS</h1>
-  <p>Tu biblioteca local, YouTube Music y SoundCloud en un reproductor para Mac con Apple Silicon.</p>
+  <h1>Musica para macOS y Debian</h1>
+  <p>Tu biblioteca local, YouTube Music y SoundCloud en un reproductor para macOS y Linux.</p>
   <p>
     <a href="https://github.com/spcanales/Musica/releases/latest/download/Musica-arm64.zip"><img src="assets/descargar-mac.svg" width="264" alt="Descargar Musica para Mac con Apple Silicon"></a>
+    <a href="https://github.com/spcanales/Musica/releases/latest/download/Musica-linux-amd64.deb"><img src="assets/descargar-amd64.svg" width="264" alt="Descargar para Debian · Intel / AMD (.deb)"></a>
+    <a href="https://github.com/spcanales/Musica/releases/latest/download/Musica-linux-arm64.deb"><img src="assets/descargar-arm64.svg" width="264" alt="Descargar para Debian · ARM64 (.deb)"></a>
   </p>
-  <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y novedades</a> · macOS · Apple Silicon (arm64)</p>
+  <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y sumas SHA-256</a> · <a href="#macos">Mac con Apple Silicon</a> · <a href="packaging/debian/README.md">Guía para Debian</a></p>
 </div>
 
 ## Novedades de Musica 1.4.1 · Búfer del modo DJ
@@ -39,6 +41,12 @@ Pulsa el **disco junto a Repetir** para mezclar las canciones de tu lista.
 
 ## Instalación
 
+### Debian
+
+Usa `dpkg --print-architecture` para elegir el paquete. Con el archivo en la carpeta actual, ejecuta `sudo apt install ./Musica-linux-$(dpkg --print-architecture).deb`. El paquete incluye el modo DJ, el motor de streaming y los controles multimedia MPRIS. Consulta la [guía de Debian](packaging/debian/README.md) para compilarlo desde el código fuente.
+
+### macOS
+
 1. Descarga el ZIP para **Mac con Apple Silicon** y descomprímelo.
 2. Si ya usas Musica, cierra la app. Arrastra `Musica.app` a **Aplicaciones**.
 3. Para el streaming directo y el inicio rápido, instala FFmpeg, Node.js y Python 3. Si usas Homebrew, ejecuta `brew install ffmpeg node python`.
@@ -47,7 +55,9 @@ El paquete tiene firma local ad hoc y carece de notarización de Apple. macOS pu
 
 ## Uso
 
-Abre **Musica** y arrastra archivos o carpetas desde Finder. El reproductor lee los originales donde están. Para actualizar las carpetas importadas, pulsa el icono de flechas junto a **Añadir canciones**. Cada pasada incorpora hasta 20.000 archivos nuevos. Se omiten entradas ocultas y enlaces simbólicos dentro de las carpetas.
+Abre **Musica** y arrastra archivos o carpetas desde el explorador de archivos. El reproductor lee los originales donde están. Para actualizar las carpetas importadas, pulsa el icono de flechas junto a **Añadir canciones**. Cada pasada incorpora hasta 20.000 archivos nuevos. Se omiten entradas ocultas y enlaces simbólicos dentro de las carpetas.
+
+En Debian, **Ctrl** corresponde a **⌘** en los siguientes atajos.
 
 | Atajo | Acción |
 |---|---|
@@ -76,13 +86,13 @@ La app incluye el motor yt-dlp. Para el audio directo utiliza FFmpeg y para YouT
 
 **Ajustes → Reproducción → Inicio rápido** viene activado. La app prepara en memoria hasta tres pistas durante la navegación, incluido el siguiente audio de la cola. Puede usar datos antes de pulsar Play. Las pistas preparadas caducan a los 75 segundos. Si pulsas Play mientras se prepara una pista, la app aprovecha esa misma petición.
 
-Musica incluye en `macos/runtime` las dependencias del proceso auxiliar, que se comunica con Rust mediante tuberías privadas. Utiliza Python 3 de Homebrew. Si falta, se usa el ejecutable independiente de yt-dlp, que puede tardar más en arrancar.
+Musica incluye en `macos/runtime` las dependencias del proceso auxiliar, que se comunica con Rust mediante tuberías privadas. En macOS utiliza Python 3 de Homebrew o, si falta, el ejecutable independiente de yt-dlp. En Debian utiliza Python 3 del sistema y los componentes instalados en `/usr/lib/musica`.
 
 El catálogo y la disponibilidad dependen de los servicios externos, la región y la cuenta. Las letras en línea pueden enviar título, artista y álbum al proveedor. Usa solo contenido al que tengas derecho de acceso.
 
 ## Proyecto y licencia
 
-Musica está basado en [Senthym](https://github.com/fabox-os/Senthym) de fabox-os. Esta adaptación parte de [Senthym 1.2.0](https://github.com/fabox-os/Senthym/tree/75accd2d0192870e605e7fb1908357f97f4d2fda) y conserva la [licencia GPL-3.0](LICENSE) y la [documentación original](UPSTREAM.md). Usa Rust, egui, CoreAudio y un puente Swift para los controles multimedia de macOS.
+Musica está basado en [Senthym](https://github.com/fabox-os/Senthym) de fabox-os. Esta adaptación parte de [Senthym 1.2.0](https://github.com/fabox-os/Senthym/tree/75accd2d0192870e605e7fb1908357f97f4d2fda) y conserva la [licencia GPL-3.0](LICENSE) y la [documentación original](UPSTREAM.md). Usa Rust y egui. En macOS integra CoreAudio y los controles multimedia mediante Swift. En Linux usa ALSA y MPRIS.
 
 ### Cambios de esta edición
 
@@ -93,9 +103,13 @@ Musica está basado en [Senthym](https://github.com/fabox-os/Senthym) de fabox-o
 - Se guarda el progreso por separado y se conservan hasta 300 pistas de la cola alrededor de la canción activa.
 - Radio automática desactivada de inicio. La actualización de la app original queda desactivada para conservar esta edición.
 
-Los datos se guardan en `~/Library/Application Support/Musica` y `~/Library/Caches/Musica`.
+En macOS los datos se guardan en `~/Library/Application Support/Musica` y `~/Library/Caches/Musica`. En Linux se usan las rutas XDG de datos y caché, normalmente `~/.local/share/Musica` y `~/.cache/Musica`.
 
 ## Compilación
+
+Para Debian, sigue la [guía de compilación para AMD64 y ARM64](packaging/debian/README.md#compilar-desde-el-código-fuente).
+
+### macOS
 
 Requiere Rust estable, Cargo, Xcode con Swift y las herramientas de desarrollo de macOS. Desde la raíz del proyecto en un Mac Apple Silicon ejecuta
 
@@ -108,7 +122,9 @@ Si hace falta, el script obtiene yt-dlp de su repositorio oficial y verifica la 
 
 ## Publicación con GitHub Actions
 
-Al enviar un tag de versión al repositorio, [Musica para Mac](https://github.com/spcanales/Musica/actions/workflows/macos.yml) ejecuta las pruebas, compila en Apple Silicon, verifica la firma local y publica `Musica-arm64.zip` y su suma SHA-256. El tag determina la versión de la app. El [botón de descarga](https://github.com/spcanales/Musica/releases/latest/download/Musica-arm64.zip) sigue la última versión estable.
+Al crear un tag de versión, [Musica para macOS y Debian](https://github.com/spcanales/Musica/actions/workflows/macos.yml) ejecuta las pruebas y compila en paralelo para Apple Silicon, Debian AMD64 y Debian ARM64. Verifica la firma local del Mac e instala y comprueba cada paquete en Debian 12. El tag determina la versión. La publicación espera a que las tres compilaciones terminen correctamente.
+
+Cada release incluye `Musica-arm64.zip`, `Musica-linux-amd64.deb` y `Musica-linux-arm64.deb` con sus sumas SHA-256. Los tres botones de descarga apuntan siempre a la última versión estable.
 
 Para publicar desde el commit actual, sustituye el número de ejemplo por la versión nueva y envía el tag.
 
@@ -117,7 +133,7 @@ git tag v1.4.2
 git push origin v1.4.2
 ```
 
-También se admiten tags sin la `v`. Los sufijos como `-beta.1` y `-rc.1` crean versiones preliminares. Para probar la compilación sin publicar, selecciona **Actions → Musica para Mac → Run workflow**. El ZIP queda disponible como artefacto durante siete días.
+También se admiten tags sin la `v`. Los sufijos como `-beta.1` y `-rc.1` crean versiones preliminares. Para probar la compilación sin publicar, selecciona **Actions → Musica para macOS y Debian → Run workflow**. Los tres instaladores quedan disponibles como artefactos durante siete días.
 
 ## Pruebas locales
 

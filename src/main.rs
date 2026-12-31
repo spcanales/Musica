@@ -1,4 +1,4 @@
-//! Musica — a desktop music player for macOS, built with Rust and egui.
+//! Musica — a desktop music player for macOS and Linux, built with Rust and egui.
 //!
 //! Run normally, or with `--screenshot <file.png>` to draw about 120 frames, save a
 //! picture of the window and exit.
@@ -218,6 +218,10 @@ fn install_crash_log() {
 }
 
 fn main() -> eframe::Result<()> {
+    if std::env::args_os().nth(1).is_some_and(|arg| arg == "--version") {
+        println!("Musica {}", env!("CARGO_PKG_VERSION"));
+        return Ok(());
+    }
     // Finder does not inherit the shell PATH.
     #[cfg(target_os = "macos")]
     if let Ok(path) = std::env::var("PATH") {
@@ -495,7 +499,7 @@ fn main() -> eframe::Result<()> {
     }
     resolver::warm_up();
     let screenshot = args.iter().position(|a| a == "--screenshot").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from);
-    // The window / taskbar icon: the Senthym logo, compiled into the program.
+    // The window / taskbar icon: the Musica logo, compiled into the program.
     let icon = image::load_from_memory(include_bytes!("../assets/icon-256.png")).ok().map(|i| {
         let i = i.to_rgba8();
         egui::IconData { width: i.width(), height: i.height(), rgba: i.into_raw() }

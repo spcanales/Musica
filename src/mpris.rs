@@ -1,5 +1,5 @@
 //! MPRIS2 (`org.mpris.MediaPlayer2`) on Linux: lets media keys, KDE's PlasMusic Toolbar,
-//! `playerctl` and anything else that talks to D-Bus control Senthym and see what's playing
+//! `playerctl` and anything else that talks to D-Bus control Musica and see what's playing
 //! (issue [#10](https://github.com/fabox-os/Senthym/issues/10)).
 //!
 //! The MPRIS object (`mpris_server::Player`) is not `Send` — it is built once and lives on one
@@ -98,7 +98,7 @@ mod linux {
     }
 
     fn track_id(key: &str) -> TrackId {
-        TrackId::try_from(format!("/io/github/fabox_os/Senthym/track/{}", sanitize_key(key))).unwrap_or(TrackId::NO_TRACK)
+        TrackId::try_from(format!("/local/musica/player/track/{}", sanitize_key(key))).unwrap_or(TrackId::NO_TRACK)
     }
 
     fn metadata(t: &TrackInfo) -> Metadata {
@@ -136,9 +136,9 @@ mod linux {
         // in the dependency tree via zbus's own default runtime).
         let local = async_executor::LocalExecutor::new();
         let result: mpris_server::zbus::Result<()> = futures_lite::future::block_on(local.run(async {
-            let player = Player::builder("senthym")
-                .identity("Senthym")
-                .desktop_entry("io.github.fabox_os.Senthym")
+            let player = Player::builder("musica")
+                .identity("Musica")
+                .desktop_entry("local.musica.player")
                 .can_quit(false)
                 .can_raise(true)
                 .can_set_fullscreen(false)
@@ -208,7 +208,7 @@ mod linux {
             Ok(())
         }));
         if let Err(e) = result {
-            eprintln!("[senthym] MPRIS: couldn't start the D-Bus player ({e}); media keys and desktop widgets won't see Senthym");
+            eprintln!("[Musica] MPRIS: couldn't start the D-Bus player ({e}); media keys and desktop widgets won't see Musica");
         }
     }
 
@@ -232,7 +232,7 @@ mod linux {
             player.set_metadata(u.track.as_ref().map(metadata).unwrap_or_default()).await,
         ];
         if let Some(Err(e)) = results.into_iter().find(|r| r.is_err()) {
-            eprintln!("[senthym] MPRIS: couldn't update what clients see ({e})");
+            eprintln!("[Musica] MPRIS: couldn't update what clients see ({e})");
         }
     }
 }

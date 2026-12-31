@@ -694,9 +694,15 @@ pub fn settings(ui: &mut Ui, app: &mut App) {
         }
     });
 
-    if cfg!(target_os = "macos") {
+    if cfg!(any(target_os = "macos", target_os = "linux")) {
         section_title(ui, "Musica");
-        ui.label(concat!("Apple Silicon  ·  Musica ", env!("CARGO_PKG_VERSION"), "  ·  GPL-3.0"));
+        let platform = match (std::env::consts::OS, std::env::consts::ARCH) {
+            ("linux", "aarch64") => "Linux ARM64",
+            ("linux", "x86_64") => "Linux x86-64",
+            ("linux", _) => "Linux",
+            _ => "Apple Silicon",
+        };
+        ui.label(format!("{platform}  ·  Musica {}  ·  GPL-3.0", env!("CARGO_PKG_VERSION")));
     } else {
         section_title(ui, crate::i18n::tr("Updates"));
         use crate::app::UpdateState;

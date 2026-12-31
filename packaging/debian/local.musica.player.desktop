@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Musica
+GenericName=Music Player
+GenericName[es]=Reproductor de música
+Comment=Play local files, stream music and mix playlists in DJ mode
+Comment[es]=Reproduce archivos locales, escucha en línea y mezcla listas en modo DJ
+Exec=musica
+TryExec=musica
+Icon=local.musica.player
+Terminal=false
+Categories=AudioVideo;Audio;Player;Music;
+StartupWMClass=local.musica.player
+Keywords=music;player;DJ;BPM;YouTube;SoundCloud;
+Keywords[es]=música;reproductor;DJ;BPM;YouTube;SoundCloud;

@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 
-const REPO: &str = "fabox-os/Senthym";
+const REPO: &str = "spcanales/Musica";
 /// The version this program is.
 pub const CURRENT: &str = env!("CARGO_PKG_VERSION");
 
@@ -79,7 +79,7 @@ impl Kind {
         }
         // Not (recognizably) in /usr/bin: ask the package manager directly, which knows this
         // program by name regardless of where it actually placed the file.
-        if package_installed("dpkg", &["-s", "senthym"]) {
+        if package_installed("dpkg", &["-s", "musica"]) {
             return Kind::Deb;
         }
         if package_installed("rpm", &["-q", "senthym"]) {
@@ -94,7 +94,7 @@ impl Kind {
         match self {
             Kind::Flatpak => Some(if arm { "Senthym-linux-aarch64.flatpak" } else { "Senthym-linux-x86_64.flatpak" }),
             Kind::AppImage => Some(if arm { "Senthym-linux-aarch64.AppImage" } else { "Senthym-linux-x86_64.AppImage" }),
-            Kind::Deb => Some(if arm { "Senthym-linux-arm64.deb" } else { "Senthym-linux-amd64.deb" }),
+            Kind::Deb => Some(if arm { "Musica-linux-arm64.deb" } else { "Musica-linux-amd64.deb" }),
             Kind::Rpm => Some(if arm { "Senthym-linux-aarch64.rpm" } else { "Senthym-linux-x86_64.rpm" }),
             Kind::Windows => Some("Senthym-windows.exe"),
             Kind::MacOs => Some("Senthym-macos-universal.dmg"),
@@ -157,7 +157,7 @@ fn agent() -> ureq::Agent {
     ureq::AgentBuilder::new()
         .timeout_connect(std::time::Duration::from_secs(10))
         .timeout_read(std::time::Duration::from_secs(30))
-        .user_agent(&format!("Senthym/{CURRENT}"))
+        .user_agent(&format!("Musica/{CURRENT}"))
         .build()
 }
 

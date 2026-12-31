@@ -3413,7 +3413,7 @@ impl App {
                 self.store.save();
             }
             Action::Translate(on) => self.show_translation = on,
-            Action::CheckUpdate if cfg!(target_os = "macos") => {}
+            Action::CheckUpdate if cfg!(any(target_os = "macos", target_os = "linux")) => {}
             Action::CheckUpdate => {
                 if !matches!(self.update, UpdateState::Checking | UpdateState::Downloading(..)) {
                     self.update = UpdateState::Checking;

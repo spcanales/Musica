@@ -3,7 +3,7 @@ name = "musica"
 version = "1.4.1"
 edition = "2021"
 license = "GPL-3.0-only"
-description = "Musica, reproductor para macOS con Apple Silicon basado en Senthym de fabox-os."
+description = "Musica, reproductor para macOS y Linux basado en Senthym de fabox-os."
 repository = "https://github.com/spcanales/Musica"
 
 [[bin]]
@@ -54,22 +54,7 @@ futures-lite = "2"
 [target.'cfg(windows)'.build-dependencies]
 winresource = "0.1"
 
-[package.metadata.deb]
-name = "musica"
-maintainer = "Senthym <noreply@users.noreply.github.com>"
-section = "sound"
-priority = "optional"
-depends = "$auto, ffmpeg"
-extended-description = "Senthym is a Spotify-style music player: search and stream, play your own files, synced lyrics, official music videos and crossfade."
-assets = [
-    ["target/release/senthym", "usr/bin/senthym", "755"],
-    ["packaging/senthym.desktop", "usr/share/applications/senthym.desktop", "644"],
-    ["assets/icon-48.png", "usr/share/icons/hicolor/48x48/apps/senthym.png", "644"],
-    ["assets/icon-128.png", "usr/share/icons/hicolor/128x128/apps/senthym.png", "644"],
-    ["assets/icon-256.png", "usr/share/icons/hicolor/256x256/apps/senthym.png", "644"],
-    ["assets/icon-512.png", "usr/share/icons/hicolor/512x512/apps/senthym.png", "644"],
-]
-
+# Debian packaging and runtime dependencies live in packaging/debian/.
 [package.metadata.generate-rpm]
 name = "musica"
 summary = "Senthym - Your Music. Your Freedom."

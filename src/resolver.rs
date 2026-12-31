@@ -21,17 +21,23 @@ static SEQUENCE: AtomicU64 = AtomicU64::new(0);
 impl Worker {
     fn start() -> Option<Self> {
         let base = std::env::current_exe().ok()?;
-        let script = base.parent()?.parent()?.join("Resources/stream_worker.py");
+        let prefix = base.parent()?.parent()?;
+        #[cfg(target_os = "linux")]
+        let script = prefix.join("lib/musica/stream_worker.py");
+        #[cfg(not(target_os = "linux"))]
+        let script = prefix.join("Resources/stream_worker.py");
         if !script.is_file() {
             return None;
         }
+        #[cfg(target_os = "linux")]
+        let python = ["/usr/bin/python3", "/usr/local/bin/python3"];
+        #[cfg(not(target_os = "linux"))]
         let python = [
             "/opt/homebrew/bin/python3.13",
             "/opt/homebrew/bin/python3",
             "/usr/local/bin/python3",
-        ]
-        .into_iter()
-        .find(|path| Path::new(path).is_file())?;
+        ];
+        let python = python.into_iter().find(|path| Path::new(path).is_file())?;
         let mut child = Command::new(python)
             .args(["-I", "-u", "-B"])
             .arg(script)

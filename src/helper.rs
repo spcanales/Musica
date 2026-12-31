@@ -26,7 +26,12 @@ fn version_of(bin: &Path) -> Option<String> {
 }
 
 pub fn bundled() -> Option<PathBuf> {
-    let p = std::env::current_exe().ok()?.parent()?.parent()?.join("Helpers/yt-dlp");
+    let base = std::env::current_exe().ok()?;
+    let prefix = base.parent()?.parent()?;
+    #[cfg(target_os = "linux")]
+    let p = prefix.join("lib/musica/yt-dlp");
+    #[cfg(not(target_os = "linux"))]
+    let p = prefix.join("Helpers/yt-dlp");
     p.is_file().then_some(p)
 }
 
