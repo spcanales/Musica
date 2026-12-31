@@ -10,7 +10,43 @@
   <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y sumas SHA-256</a> · <a href="#macos">Mac con Apple Silicon</a> · <a href="packaging/debian/README.md">Guía para Debian</a></p>
 </div>
 
-## Novedades de Musica 1.4.1 · Búfer del modo DJ
+## Novedades de Musica 1.5.0
+
+La [versión 1.5.0](https://github.com/spcanales/Musica/releases/tag/v1.5.0) incorpora un ecualizador, recomendaciones para tus playlists y el estado de descarga de cada canción. Está disponible para Mac con Apple Silicon y Debian en AMD64 y ARM64.
+
+### Ecualizador en tiempo real
+
+Pulsa el icono de **tres deslizadores junto al volumen**. Puedes elegir Rock, Hip hop, House, Pop, Jazz, Clásica, Acústica o Voz. Las siete bandas permiten ajustar graves, medios y agudos entre −12 y +12 dB. Los cambios se oyen de inmediato, también durante los fundidos del modo DJ.
+
+Pulsa **Activo** para comparar el sonido con y sin ecualización sin perder tu ajuste. **Restablecer** devuelve las bandas a cero.
+
+<a href="assets/ecualizador.png"><img src="assets/ecualizador.png" width="100%" alt="Ecualizador de Musica abierto junto al control de volumen, con ocho perfiles y siete bandas de frecuencia"></a>
+
+### Sugerencias para tus listas
+
+Abre una playlist que hayas creado. Cada tarjeta explica por qué aparece esa canción. Pulsa la tarjeta para escucharla, **+** para añadirla o **Ver otras** para explorar más opciones. Si cierras **Vista de reproducción**, la lista conserva su ancho al elegir una canción o una sugerencia.
+
+Musica aplica [ALS para feedback implícito](https://doi.org/10.1109/ICDM.2008.22) a las listas y sesiones de escucha de tu equipo. Combina las coincidencias entre temas y artistas con géneros, favoritos y canciones relacionadas. Descarta las pistas que ya están en la lista y los artistas bloqueados.
+
+El historial se procesa localmente. Para las pistas en línea, Musica puede consultar el catálogo a partir de hasta tres canciones. En listas de archivos locales o Subsonic, solo busca por título y artista en YouTube Music si pulsas **Buscar en línea**.
+
+<a href="assets/sugerencias.png"><img src="assets/sugerencias.png" width="100%" alt="Playlist Atardecer con sugerencias por estilo y artista, contador de descargas y estado de cada pista"></a>
+
+### Descargas por canción
+
+El contador junto a **Aleatorio** muestra cuántas pistas descargables están guardadas. Púlsalo para descargar las que faltan. Los archivos locales se identifican por separado.
+
+| Estado | Qué puedes hacer |
+|---|---|
+| Sin descargar | Pulsa el estado para descargar solo esa canción. |
+| En cola | La pista está esperando su turno. |
+| Descargando… | Musica está guardando la pista. |
+| Descargada | El archivo está disponible sin conexión. Puedes quitar la descarga desde el menú de la canción. |
+| Reintentar | La descarga falló. Pasa el puntero para ver el motivo y pulsa para reintentarlo. |
+
+Si mueves o borras el archivo, Musica actualiza el estado en segundo plano. La caché temporal de streaming se mantiene separada de las descargas.
+
+## Búfer del modo DJ
 
 La [versión 1.4.1](https://github.com/spcanales/Musica/releases/tag/v1.4.1) reduce los silencios entre canciones de YouTube Music y SoundCloud cuando la conexión tarda en responder.
 
@@ -124,13 +160,15 @@ Si hace falta, el script obtiene yt-dlp de su repositorio oficial y verifica la 
 
 Al crear un tag de versión, [Musica para macOS y Debian](https://github.com/spcanales/Musica/actions/workflows/macos.yml) ejecuta las pruebas y compila en paralelo para Apple Silicon, Debian AMD64 y Debian ARM64. Verifica la firma local del Mac e instala y comprueba cada paquete en Debian 12. El tag determina la versión. La publicación espera a que las tres compilaciones terminen correctamente.
 
+Cuando GitHub no consigue asignar un equipo Apple Silicon, [el flujo de reintento](.github/workflows/retry-macos.yml) vuelve a solicitar solo el trabajo de macOS hasta dos veces. Conserva las compilaciones de Debian.
+
 Cada release incluye `Musica-arm64.zip`, `Musica-linux-amd64.deb` y `Musica-linux-arm64.deb` con sus sumas SHA-256. Los tres botones de descarga apuntan siempre a la última versión estable.
 
 Para publicar desde el commit actual, sustituye el número de ejemplo por la versión nueva y envía el tag.
 
 ```sh
-git tag v1.4.2
-git push origin v1.4.2
+git tag v1.5.1
+git push origin v1.5.1
 ```
 
 También se admiten tags sin la `v`. Los sufijos como `-beta.1` y `-rc.1` crean versiones preliminares. Para probar la compilación sin publicar, selecciona **Actions → Musica para macOS y Debian → Run workflow**. Los tres instaladores quedan disponibles como artefactos durante siete días.

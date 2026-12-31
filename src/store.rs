@@ -80,6 +80,7 @@ pub struct Settings {
     /// Browser whose YouTube sign-in the streaming helper may use ("" = none).
     pub youtube_browser: String,
     pub volume: f32,
+    pub equalizer: crate::audio::equalizer::Settings,
     pub download_dir: String,
     /// Play a song's music video (picture) when it has one; false = audio only.
     pub prefer_video: bool,
@@ -113,6 +114,7 @@ impl Default for Settings {
             update_dismissed: String::new(),
             youtube_browser: String::new(),
             volume: 0.8,
+            equalizer: Default::default(),
             download_dir: music.join("Musica").to_string_lossy().into_owned(),
             prefer_video: false,
             video_quality: 0,
@@ -220,6 +222,10 @@ pub fn cache_dir() -> PathBuf {
     d
 }
 
+pub fn download_exists(path: &str) -> bool {
+    std::fs::metadata(path).is_ok_and(|m| m.is_file() && m.len() > 0)
+}
+
 impl Store {
     fn path() -> PathBuf {
         data_dir().join("library.json")
@@ -234,6 +240,9 @@ impl Store {
                     st.settings.crossfade_ms = 0;
                 }
                 st.settings.crossfade_ms = st.settings.crossfade_ms.min(CROSSFADE_MAX_MS);
+                for db in &mut st.settings.equalizer.db {
+                    *db = db.clamp(-crate::audio::equalizer::LIMIT, crate::audio::equalizer::LIMIT);
+                }
                 st.settings.dj_seconds = st.settings.dj_seconds.clamp(10, 600);
                 st.settings.dj_fade = st.settings.dj_fade.clamp(1, 12.min(st.settings.dj_seconds / 2));
                 if !st.settings.video_quality_auto_reset {
@@ -389,8 +398,7 @@ impl Store {
     }
 
     pub fn download_for(&self, t: &Track) -> Option<&DownloadEntry> {
-        let k = t.key();
-        self.downloads.iter().find(|d| d.track.key() == k && std::path::Path::new(&d.path).exists())
+        self.downloads.iter().find(|d| d.track.source == t.source && download_exists(&d.path))
     }
 
     pub fn is_hidden(&self, pid: &str, key: &str) -> bool {

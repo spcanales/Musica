@@ -42,7 +42,7 @@ def lookup(request):
         data = session(fmt).extract_info("scsearch25:" + request["query"], download=False)
         return {"entries": [
             {k: row.get(k) for k in ("url", "webpage_url", "title", "duration", "uploader",
-                                     "thumbnails", "policy", "availability", "is_preview")}
+                                     "thumbnails", "genre", "policy", "availability", "is_preview")}
             for row in data.get("entries", []) if row
         ]}
     page = request["page"]

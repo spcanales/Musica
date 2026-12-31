@@ -11,25 +11,25 @@ use egui::{pos2, vec2, Color32, Rect, RichText, Sense, Ui};
 // ---------------------------------------------------------------- downloads
 
 pub fn downloads(ui: &mut Ui, app: &mut App) {
-    let list: Vec<Track> = app.store.downloads.iter().filter(|d| std::path::Path::new(&d.path).exists()).map(|d| d.track.clone()).collect();
+    let list: Vec<Track> = app.store.downloads.iter().filter(|d| app.downloads.state(&d.track) == crate::app::downloads::State::Saved).map(|d| d.track.clone()).collect();
     let line = crate::i18n::trf("{} downloaded • saved in {}", &[&(list.len()), &(app.store.settings.download_dir)]);
     header(ui, app, Header { kind: "Playlist", title: crate::i18n::tr("Downloads"), line, cover: None, round: false, special: Some("downloads") });
     let item = Item { kind: ItemKind::Playlist, id: "downloads".into(), title: crate::i18n::tr("Downloads").into(), subtitle: String::new(), thumb: None, track: None };
     action_row(ui, app, &list, item.clone(), |_, _| {});
-    if !app.downloading.is_empty() {
+    if !app.downloads.pending().is_empty() {
         ui.horizontal(|ui| {
             ui.add(egui::Spinner::new().color(theme::accent()));
-            ui.label(RichText::new(crate::i18n::trf("Downloading {} …", &[&(app.downloading.len())])).color(theme::muted()));
-            if app.downloading.len() > 1 && ui.button(crate::i18n::trf("Cancel all downloads ({})", &[&(app.downloading.len() - 1)])).clicked() {
+            ui.label(RichText::new(crate::i18n::trf("Downloading {} …", &[&(app.downloads.pending().len())])).color(theme::muted()));
+            if app.downloads.pending().len() > 1 && ui.button(crate::i18n::trf("Cancel all downloads ({})", &[&(app.downloads.pending().len() - 1)])).clicked() {
                 app.actions.push(Action::CancelDownloads);
             }
         });
-        for t in app.downloading.clone() {
-            ui.label(RichText::new(format!("   • {} — {}", t.title, t.artist)).color(theme::muted()));
+        for t in app.downloads.pending() {
+            ui.label(RichText::new(format!("   {} · {} — {}", super::downloads::label(app.downloads.state(t)), t.title, t.artist)).color(theme::muted()));
         }
         ui.add_space(10.0);
     }
-    if list.is_empty() && app.downloading.is_empty() {
+    if list.is_empty() && app.downloads.pending().is_empty() {
         ui.label(RichText::new(crate::i18n::tr("Nothing downloaded yet")).font(bold(18.0)));
         ui.label(RichText::new(crate::i18n::tr("Right-click a song and choose Download, or use the download button on an album or playlist.")).color(theme::muted()));
         return;
@@ -142,7 +142,7 @@ fn stats(ui: &mut Ui, app: &mut App) {
             let r = ui.add(egui::Label::new(RichText::new(a).size(15.0).color(theme::text())).sense(Sense::click()));
             ui.label(RichText::new(crate::i18n::trf("— {} plays", &[&n])).color(theme::muted()).size(14.0));
             if r.clicked() {
-                let t = Track { source: Source::Local(String::new()), title: String::new(), artist: a.clone(), artist_id: None, album: String::new(), album_id: None, duration_ms: 0, thumb: None };
+                let t = Track { source: Source::Local(String::new()), title: String::new(), artist: a.clone(), artist_id: None, album: String::new(), album_id: None, genre: None, duration_ms: 0, thumb: None };
                 app.actions.push(Action::GoArtist(t));
             }
         });

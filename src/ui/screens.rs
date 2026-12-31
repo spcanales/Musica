@@ -1054,10 +1054,12 @@ pub struct Header<'a> {
 }
 
 pub fn header(ui: &mut Ui, app: &mut App, h: Header) -> Rect {
-    ui.add_space(20.0);
+    let personal = matches!(app.route, Route::UserPlaylist(_));
+    let side = if personal { 124.0 } else { 220.0 };
+    ui.add_space(if personal { 10.0 } else { 20.0 });
     let mut cover_rect = Rect::NOTHING;
     ui.horizontal(|ui| {
-        let (cr, _) = ui.allocate_exact_size(vec2(220.0, 220.0), Sense::hover());
+        let (cr, _) = ui.allocate_exact_size(vec2(side, side), Sense::hover());
         cover_rect = cr;
         match h.special {
             Some("liked") => liked_cover(ui, cr, 6.0),
@@ -1070,19 +1072,19 @@ pub fn header(ui: &mut Ui, app: &mut App, h: Header) -> Rect {
         }
         ui.add_space(20.0);
         ui.vertical(|ui| {
-            ui.add_space(70.0);
+            ui.add_space(if personal { 8.0 } else { 70.0 });
             ui.label(RichText::new(crate::i18n::tr(h.kind)).size(14.0).color(theme::text()));
-            let size = if h.title.chars().count() > 30 { 34.0 } else { 56.0 };
+            let size = if h.title.chars().count() > 30 { 34.0 } else if personal { 40.0 } else { 56.0 };
             ui.add(egui::Label::new(RichText::new(theme::title(&crate::shaping::for_display(h.title))).font(bold(size)).color(theme::text())).truncate());
             ui.label(RichText::new(crate::shaping::for_display(&h.line).into_owned()).size(14.0).color(theme::text()));
         });
     });
-    ui.add_space(18.0);
+    ui.add_space(if personal { 10.0 } else { 18.0 });
     cover_rect
 }
 
 pub fn action_row(ui: &mut Ui, app: &mut App, tracks: &[Track], context: Item, extra: impl FnOnce(&mut Ui, &mut App)) {
-    ui.horizontal(|ui| {
+    ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing.x = 16.0;
         let playing_this = !tracks.is_empty() && app.playing_from == context.title && app.status.playing;
         if play_button(ui, 56.0, playing_this).clicked() {
@@ -1098,15 +1100,7 @@ pub fn action_row(ui: &mut Ui, app: &mut App, tracks: &[Track], context: Item, e
         if icon_button(ui, Icon::Shuffle, 40.0, theme::muted(), crate::i18n::tr("Shuffle play")).clicked() && !tracks.is_empty() {
             app.actions.push(Action::PlayTracks { tracks: tracks.to_vec(), start: 0, shuffle: true, context: Some(context.clone()) });
         }
-        let downloadable: Vec<Track> = tracks.iter().filter(|t| t.video_id().is_some()).cloned().collect();
-        if !downloadable.is_empty() {
-            let all_done = downloadable.iter().all(|t| app.store.download_for(t).is_some());
-            let busy = downloadable.iter().any(|t| app.downloading.iter().any(|d| d.key() == t.key()));
-            let tip = if all_done { crate::i18n::tr("Downloaded") } else if busy { crate::i18n::tr("Downloading…") } else { crate::i18n::tr("Download") };
-            if icon_button(ui, if all_done { Icon::Downloaded } else { Icon::Download }, 40.0, theme::muted(), tip).clicked() && !all_done {
-                app.actions.push(Action::DownloadMany(downloadable));
-            }
-        }
+        super::downloads::summary(ui, app, tracks);
         extra(ui, app);
     });
     ui.add_space(12.0);
@@ -1139,12 +1133,15 @@ pub(super) fn visible_rows(ui: &Ui, count: usize, stride: f32) -> std::ops::Rang
     start..end.max(start)
 }
 
-pub fn track_list(ui: &mut Ui, app: &mut App, tracks: &[Track], numbered: bool, covers: bool, context: Item, row_ctx: impl Fn(usize) -> RowContext<'static>) {
+pub fn track_list<'a>(ui: &mut Ui, app: &mut App, tracks: &[Track], numbered: bool, covers: bool, context: Item, row_ctx: impl Fn(usize) -> RowContext<'a>) {
     let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::hover());
     if numbered {
         ui.painter().text(pos2(r.left() + 22.0, r.center().y), Align2::CENTER_CENTER, "#", reg(13.0), theme::muted());
     }
     ui.painter().text(pos2(r.left() + if numbered { 56.0 } else { 12.0 }, r.center().y), Align2::LEFT_CENTER, crate::i18n::tr("Title"), reg(13.0), theme::muted());
+    if context.kind == ItemKind::Playlist && r.width() >= 530.0 {
+        ui.painter().text(super::downloads::column(r).center(), Align2::CENTER_CENTER, crate::i18n::tr("Download status"), reg(13.0), theme::muted());
+    }
     ui.painter().text(pos2(r.right() - 62.0, r.center().y), Align2::RIGHT_CENTER, crate::i18n::tr("Time"), reg(13.0), theme::muted());
     ui.painter().line_segment([pos2(r.left(), r.bottom()), pos2(r.right(), r.bottom())], egui::Stroke::new(1.0_f32, theme::overlay(20)));
     ui.add_space(6.0);
@@ -1607,8 +1604,8 @@ fn user_playlist(ui: &mut Ui, app: &mut App, id: &str) {
         ui.label(RichText::new(crate::i18n::tr("Right-click any song and choose “Add to playlist”.")).color(theme::muted()));
         return;
     }
-    let pid: &'static str = Box::leak(p.id.clone().into_boxed_str());
-    track_list(ui, app, &p.tracks, true, true, item, move |i| RowContext::UserPlaylist(pid, i));
+    super::suggestions::show(ui, app, &p);
+    track_list(ui, app, &p.tracks, true, true, item, |i| RowContext::UserPlaylist(&p.id, i));
 }
 
 fn liked(ui: &mut Ui, app: &mut App) {

@@ -151,6 +151,7 @@ fn song_track(s: &Value, cover: Option<String>) -> Track {
         artist_id: s["artistId"].as_str().map(String::from),
         album: s["album"].as_str().unwrap_or("").to_string(),
         album_id: s["albumId"].as_str().map(String::from),
+        genre: s["genre"].as_str().map(String::from),
         duration_ms: s["duration"].as_u64().unwrap_or(0) * 1000,
         thumb: cover.or_else(|| cover_url(&id)),
     }

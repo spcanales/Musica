@@ -632,19 +632,27 @@ pub fn song_menu(ui: &mut Ui, app: &mut App, t: &Track, ctx: &RowContext) {
         ui.close_menu();
     }
     ui.separator();
-    if t.video_id().is_some() {
-        let downloaded = app.store.download_for(t).is_some();
-        let busy = app.downloading.iter().any(|x| x.key() == t.key());
-        if busy {
-            ui.label(egui::RichText::new(crate::i18n::tr("Downloading…")).color(theme::muted()));
-        } else if downloaded {
-            if ui.button(crate::i18n::tr("Downloaded — remove")).clicked() {
-                app.actions.push(Action::RemoveDownload(t.clone()));
-                ui.close_menu();
+    {
+        use crate::app::downloads::State;
+        let state = app.downloads.state(t);
+        match state {
+            State::Downloading | State::Queued => {
+                ui.label(egui::RichText::new(super::downloads::label(state)).color(theme::muted()));
             }
-        } else if ui.button(crate::i18n::tr("Download")).clicked() {
-            app.actions.push(Action::Download(t.clone()));
-            ui.close_menu();
+            State::Saved => {
+                if ui.button(crate::i18n::tr("Downloaded — remove")).clicked() {
+                    app.actions.push(Action::RemoveDownload(t.clone()));
+                    ui.close_menu();
+                }
+            }
+            State::Missing | State::Failed => {
+                let label = if state == State::Failed { super::downloads::label(state) } else { crate::i18n::tr("Download") };
+                if ui.button(label).clicked() {
+                    app.actions.push(Action::Download(t.clone()));
+                    ui.close_menu();
+                }
+            }
+            _ => {}
         }
     }
     if t.album_id.is_some() && ui.button(crate::i18n::tr("Go to album")).clicked() {
@@ -810,12 +818,16 @@ pub fn track_row(ui: &mut Ui, app: &mut App, t: &Track, opts: RowOpts) -> bool {
         }
         x += 52.0;
     }
-    let right_reserved = if t.duration_ms > 0 { 150.0 } else { 80.0 };
+    let status_column = app.hide_scope.is_some() && w >= 360.;
+    let right_reserved = if status_column { rect.right() - super::downloads::column(rect).left() + 8. } else { 150. };
     let album_w = if opts.show_album && w > 760.0 { (w * 0.28).min(320.0) } else { 0.0 };
     let title_w = (rect.right() - right_reserved - album_w - x - 12.0).max(60.0);
     let title_col = fade(if is_current { theme::accent() } else { theme::text() });
     text_trunc(ui, pos2(x, rect.center().y - 1.0), &t.title, reg(15.0), title_col, title_w, Align2::LEFT_BOTTOM);
-    let sub = if app.store.download_for(t).is_some() { crate::i18n::trf("Downloaded · {}", &[&(t.artist)]) } else { t.artist.clone() };
+    let state = app.downloads.state(t);
+    let sub = if !status_column && (app.hide_scope.is_some() || state == crate::app::downloads::State::Saved) {
+        format!("{} · {}", super::downloads::label(state), t.artist)
+    } else { t.artist.clone() };
     text_trunc(ui, pos2(x, rect.center().y + 2.0), if sub.is_empty() { crate::i18n::tr("Unknown artist") } else { &sub }, reg(13.0), fade(theme::muted()), title_w, Align2::LEFT_TOP);
     if album_w > 0.0 {
         let ax = rect.right() - right_reserved - album_w;
@@ -824,7 +836,10 @@ pub fn track_row(ui: &mut Ui, app: &mut App, t: &Track, opts: RowOpts) -> bool {
     // Right side: heart, duration, more.
     let liked = app.store.is_liked(t);
     let heart_rect = Rect::from_center_size(pos2(rect.right() - 128.0, rect.center().y), vec2(26.0, 26.0));
-    let mut clicked_other = false;
+    let mut clicked_other = status_column && super::downloads::badge(ui, &t.source, rect, hidden, state, app.downloads.error(t));
+    if clicked_other && state.can_start() {
+        app.actions.push(Action::Download(t.clone()));
+    }
     let hr = ui.interact(heart_rect, ui.id().with(("heart", t.key(), rect.top() as i32)), Sense::click());
     if liked || hovered {
         paint_like(ui.painter(), heart_rect.center(), liked, hr.hovered());

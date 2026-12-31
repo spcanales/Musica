@@ -30,6 +30,7 @@ pub fn read_track(path: &Path) -> Track {
         artist_id: None,
         album: String::new(),
         album_id: None,
+        genre: Some(String::new()),
         duration_ms: 0,
         thumb: None,
     };
@@ -44,6 +45,7 @@ pub fn read_track(path: &Path) -> Track {
             if let Some(v) = tag.artist() {
                 t.artist = v.to_string();
             }
+            t.genre = Some(tag.genre().unwrap_or_default().into_owned());
             if let Some(v) = tag.album() {
                 t.album = v.to_string();
             }
@@ -58,6 +60,23 @@ pub fn read_track(path: &Path) -> Track {
         }
     }
     t
+}
+
+/// Backfill libraries imported before genre support. An empty string means
+/// "already checked", while None means we have never read this tag.
+pub fn genres(paths: Vec<String>) -> HashMap<String,String> {
+    use lofty::{config::ParseOptions, file::TaggedFileExt, probe::Probe, tag::Accessor};
+    let options = ParseOptions::new().read_properties(false).read_cover_art(false);
+    let mut tags = HashMap::new();
+    for path in paths {
+        if !Path::new(&path).is_file() { continue; }
+        if let Ok(file) = Probe::open(&path).and_then(|p| p.options(options).read()) {
+            let genre = file.primary_tag().or_else(|| file.first_tag())
+                .and_then(|tag| tag.genre()).unwrap_or_default().into_owned();
+            tags.insert(path, genre);
+        }
+    }
+    tags
 }
 
 /// Embedded cover art of a file, if it has one.

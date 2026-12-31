@@ -446,6 +446,7 @@ mod tests {
                 artist_id: None,
                 album: String::new(),
                 album_id: None,
+                genre: None,
                 thumb: None,
                 duration_ms: 30000,
             })

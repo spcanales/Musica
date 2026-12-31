@@ -54,6 +54,7 @@ fn parse_soundcloud(v: &Value) -> Result<Vec<Item>, String> {
             artist_id: None,
             album: "SoundCloud".into(),
             album_id: None,
+            genre: e["genre"].as_str().map(String::from),
             duration_ms: (dur * 1000.0) as u64,
             thumb: thumb.clone(),
         };

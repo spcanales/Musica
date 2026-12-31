@@ -1,6 +1,8 @@
 //! App state: navigation, background jobs, the play queue and the player controller.
 
 mod dj;
+pub mod downloads;
+mod recommendations;
 use crate::audio::engine::{Engine, Status};
 use crate::helper;
 use crate::quick_start::{Pool, Decision, Key, ResultAudio};
@@ -105,6 +107,8 @@ enum RadioPurpose {
 }
 
 enum Msg {
+    Picks(recommendations::ResultPage),
+    Genres(HashMap<String, String>),
     Tempo(String, Option<crate::audio::tempo::Beat>, std::sync::Arc<std::sync::atomic::AtomicBool>),
     Stream(Key, ResultAudio),
     /// The songs were moved to the new cache folder; the number that stayed behind.
@@ -140,7 +144,8 @@ enum Msg {
     Resolved(String, ResolvePurpose, Result<PathBuf, String>),
     Lyrics(String, Option<Lyrics>),
     Translation(String, String, Result<Vec<String>, String>),
-    Downloaded(String, Track, Result<String, String>),
+    Downloaded(Track, Result<String, String>),
+    DownloadFiles(u64, HashSet<Source>),
     LocalScan(crate::local::Scan),
     Helper(Option<String>),
     HelperUpdate(Result<String, String>),
@@ -330,6 +335,8 @@ pub struct App {
     pub search_query: String,
     pub search_tab: SearchTab,
     pub search_results: HashMap<(String, SearchTab), Loadable<Vec<Item>>>,
+    pub recommendations: recommendations::Suggestions,
+    genre_scan_started: bool,
     pub suggestions: Vec<String>,
     /// The pointer is over the suggestion list (keeps it open after the search box loses focus).
     pub suggest_hovered: bool,
@@ -403,9 +410,7 @@ pub struct App {
     pub show_translation: bool,
 
     // downloads
-    pub downloading: Vec<Track>,
-    download_queue: Vec<Track>,
-    download_running: bool,
+    pub downloads: downloads::Downloads,
 
     // misc
     pub toasts: Vec<(String, Instant)>,
@@ -490,6 +495,7 @@ impl App {
         crate::layout::set(&store.settings.layout);
         let engine = Engine::new();
         engine.set_volume(store.settings.volume);
+        engine.set_equalizer(store.settings.equalizer);
         let mpris = crate::mpris::start(tx.clone(), Msg::Mpris);
         let smtc = crate::smtc::start(window_handle, tx.clone(), Msg::Smtc);
         let mut app = App {
@@ -517,6 +523,8 @@ impl App {
             search_query: String::new(),
             search_tab: SearchTab::Top,
             search_results: HashMap::new(),
+            recommendations: Default::default(),
+            genre_scan_started: false,
             suggestions: vec![],
             suggest_hovered: false,
             suggest_open: false,
@@ -569,9 +577,7 @@ impl App {
             lyrics: HashMap::new(),
             translations: HashMap::new(),
             show_translation: false,
-            downloading: vec![],
-            download_queue: vec![],
-            download_running: false,
+            downloads: Default::default(),
             toasts: vec![],
             helper_version: None,
             helper_checked: false,
@@ -976,6 +982,20 @@ impl App {
 
     fn handle(&mut self, m: Msg) {
         match m {
+            Msg::Picks(page) => self.recommendations.accept(page),
+            Msg::Genres(tags) => {
+                if !tags.is_empty() {
+                    for t in &mut self.store.local_tracks {
+                        if let Source::Local(path) = &t.source {
+                            if let Some(genre) = tags.get(path) {
+                                t.genre = Some(genre.clone());
+                            }
+                        }
+                    }
+                    self.recommendations.invalidate();
+                    self.store.save();
+                }
+            }
             Msg::Tempo(key, beat, flag) => self.dj_result(key, beat, flag),
             Msg::Mpris(cmd) => self.handle_mpris(cmd),
             Msg::Smtc(cmd) => self.handle_smtc(cmd),
@@ -1281,21 +1301,10 @@ impl App {
                     Err(e) => Loadable::Failed(e),
                 });
             }
-            Msg::Downloaded(_key, track, r) => {
-                self.downloading.retain(|t| t.key() != track.key());
-                self.download_running = false;
-                match r {
-                    Ok(path) => {
-                        self.store.downloads.retain(|d| d.track.key() != track.key());
-                        self.store.downloads.insert(0, DownloadEntry { track: track.clone(), path, ts: chrono::Local::now().timestamp_millis() });
-                        self.store.save();
-                        self.toast(crate::i18n::trf("Downloaded “{}”", &[&(track.title)]));
-                    }
-                    Err(e) => self.toast(crate::i18n::trf("Download failed: {}", &[&e])),
-                }
-                self.next_download();
-            }
+            Msg::Downloaded(track, result) => self.complete_download(track, result),
+            Msg::DownloadFiles(revision, saved) => self.downloads.accept_scan(revision, saved),
             Msg::LocalScan(scan) => {
+                self.recommendations.invalidate();
                 self.local_scanning = false;
                 let added = scan.tracks.len();
                 self.store.local_tracks.extend(scan.tracks);
@@ -2904,48 +2913,6 @@ impl App {
         crate::i18n::computer_code().unwrap_or_else(|| "en".into())
     }
 
-    // ------------------------------------------------------------ downloads
-
-    fn queue_download(&mut self, t: Track) {
-        if !t.is_online() {
-            self.toast(crate::i18n::tr("This song is already on your computer"));
-            return;
-        }
-        if self.store.download_for(&t).is_some() || self.downloading.iter().any(|x| x.key() == t.key()) {
-            return;
-        }
-        self.downloading.push(t.clone());
-        self.download_queue.push(t);
-        self.next_download();
-    }
-
-    fn next_download(&mut self) {
-        if self.download_running || self.download_queue.is_empty() {
-            return;
-        }
-        let t = self.download_queue.remove(0);
-        self.download_running = true;
-        let quality = self.store.settings.download_quality;
-        let folder = self.store.settings.download_dir.clone();
-        let known = self.known_video_id(&t);
-        let videos = self.store.settings.video_fallback;
-        let tx = self.tx.clone();
-        self.spawn(move || {
-            let id = match known {
-                Some(id) => Ok(ytm::audio_id_for(&t, &id)),
-                None => {
-                    let r = crate::spotify::find_on_youtube(&t, videos);
-                    if let (Ok(vid), Source::Spotify(_) | Source::Deezer(_)) = (&r, &t.source) {
-                        let _ = tx.send(Msg::SpotifyMatch(t.key(), vid.clone()));
-                    }
-                    r
-                }
-            };
-            let r = id.and_then(|id| helper::download(&t, &id, quality, &folder));
-            Msg::Downloaded(t.key(), t, r)
-        });
-    }
-
     // ------------------------------------------------------------ actions
 
     pub fn navigate(&mut self, r: Route) {
@@ -2964,6 +2931,11 @@ impl App {
     }
 
     fn apply(&mut self, a: Action) {
+        if matches!(&a, Action::AddToPlaylist(..) | Action::RemoveFromPlaylist(..)
+            | Action::NewPlaylist(..) | Action::DeletePlaylist(..) | Action::ToggleLike(..)
+            | Action::ToggleBlockArtist(..) | Action::HideInPlaylist(..) | Action::RemoveLocal(..)) {
+            self.recommendations.invalidate();
+        }
         match a {
             Action::Navigate(r) => self.navigate(r),
             Action::Back => {
@@ -3204,12 +3176,9 @@ impl App {
                 }
                 self.store.save();
             }
-            Action::Download(t) => self.queue_download(t),
+            Action::Download(t) => { self.queue_downloads([t]); }
             Action::DownloadMany(ts) => {
-                let n = ts.iter().filter(|t| t.video_id().is_some() && self.store.download_for(t).is_none()).count();
-                for t in ts {
-                    self.queue_download(t);
-                }
+                let n = self.queue_downloads(ts);
                 if n > 0 {
                     self.toast(crate::i18n::trf("Downloading {} tracks…", &[&n]));
                 }
@@ -3217,16 +3186,19 @@ impl App {
             Action::RemoveDownload(t) => {
                 if let Some(pos) = self.store.downloads.iter().position(|d| d.track.key() == t.key()) {
                     let d = self.store.downloads.remove(pos);
-                    let _ = std::fs::remove_file(&d.path);
+                    if let Err(e) = std::fs::remove_file(&d.path) {
+                        if e.kind() != std::io::ErrorKind::NotFound {
+                            self.store.downloads.insert(pos, d);
+                            self.toast(e.to_string());
+                            return;
+                        }
+                    }
+                    self.downloads.removed(&t);
                     self.store.save();
                     self.toast(crate::i18n::trf("Removed “{}”", &[&(t.title)]));
                 }
             }
-            Action::CancelDownloads => {
-                let keep: Vec<String> = self.download_queue.iter().map(|t| t.key()).collect();
-                self.download_queue.clear();
-                self.downloading.retain(|t| !keep.contains(&t.key()));
-            }
+            Action::CancelDownloads => self.downloads.cancel_waiting(),
             Action::NewPlaylist(name, t) => {
                 let id = self.store.new_playlist(&name);
                 let from_song = t.is_some();
@@ -3561,6 +3533,10 @@ impl App {
     }
 
     pub fn update(&mut self) {
+        self.refresh_downloads();
+        if !matches!(self.route, Route::UserPlaylist(_)) {
+            self.recommendations.leave();
+        }
         match self.route {
             Route::Home if !self.home_started => self.load_home(),
             Route::Search if !self.browse_started && self.search_query.is_empty() && !matches!(self.search_tab,SearchTab::SoundCloud | SearchTab::Youtube) => self.load_categories(),

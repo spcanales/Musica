@@ -698,6 +698,7 @@ fn parse_row(r: &Value, fallback_album: Option<(&str, &str, Option<&str>)>) -> O
             artist_id: parts.first_id.clone(),
             album,
             album_id,
+            genre: None,
             duration_ms: parts.duration_ms,
             thumb: thumb.clone(),
         };
@@ -745,6 +746,7 @@ fn parse_card(r: &Value) -> Option<Item> {
             artist_id: parts.first_id.clone(),
             album: parts.album.clone(),
             album_id: parts.album_id.clone(),
+            genre: None,
             duration_ms: parts.duration_ms,
             thumb: thumb.clone(),
         };
@@ -853,6 +855,7 @@ pub fn search(query: &str, filter: Option<&str>) -> Result<Vec<Item>, String> {
                 artist_id: parts.first_id.clone(),
                 album: parts.album.clone(),
                 album_id: parts.album_id.clone(),
+                genre: None,
                 duration_ms: parts.duration_ms,
                 thumb: thumb.clone(),
             };
@@ -1046,6 +1049,7 @@ pub fn radio(video_id: &str, playlist_id: Option<&str>) -> Result<Vec<Track>, St
             artist_id: parts.first_id,
             album: parts.album,
             album_id: parts.album_id,
+            genre: None,
             duration_ms,
             thumb: best_thumb(&p["thumbnail"]),
         });

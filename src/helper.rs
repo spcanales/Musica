@@ -954,17 +954,31 @@ fn safe_name(s: &str) -> String {
 }
 
 /// Save a song into the music folder with its title, artist and album written into the file.
-pub fn download(track: &crate::model::Track, video_id: &str, quality: Quality, folder: &str) -> Result<String, String> {
-    if let crate::model::Source::Local(p) = &track.source {
-        return Ok(p.clone());
-    }
-    let src = fetch(video_id, quality)?;
+pub fn save_download(track: &crate::model::Track, src: &Path, folder: &str) -> Result<String, String> {
     let dir = PathBuf::from(folder);
     std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::trf("Can't create the music folder ({})", &[&e]))?;
     let ext = src.extension().and_then(|e| e.to_str()).unwrap_or("m4a");
     let name = safe_name(&format!("{} - {}", track.artist, track.title));
-    let dest = dir.join(format!("{name}.{ext}"));
-    std::fs::copy(&src, &dest).map_err(|e| e.to_string())?;
+    // Two recordings can share an artist and title. Never replace another file.
+    let mut input = std::fs::File::open(src).map_err(|e| e.to_string())?;
+    let mut suffix = 1;
+    let dest = loop {
+        let filename = if suffix == 1 { format!("{name}.{ext}") } else { format!("{name} ({suffix}).{ext}") };
+        let dest = dir.join(filename);
+        match std::fs::File::create_new(&dest) {
+            Ok(mut output) => {
+                let result = std::io::copy(&mut input, &mut output);
+                drop(output);
+                if !matches!(result, Ok(n) if n > 0) {
+                    let _ = std::fs::remove_file(&dest);
+                    return Err(result.err().map(|e|e.to_string()).unwrap_or_else(|| "Empty audio file".into()));
+                }
+                break dest;
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => suffix += 1,
+            Err(e) => return Err(e.to_string()),
+        }
+    };
     write_tags(&dest, track);
     Ok(dest.to_string_lossy().into_owned())
 }

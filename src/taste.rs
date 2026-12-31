@@ -134,6 +134,7 @@ mod tests {
             artist_id: None,
             album: String::new(),
             album_id: None,
+            genre: None,
             duration_ms: 180_000,
             thumb: None,
         }

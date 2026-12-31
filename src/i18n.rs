@@ -122,6 +122,17 @@ fn table() -> &'static HashMap<&'static str, Vec<&'static str>> {
 fn lookup<'a>(lang: Lang, text: &'a str) -> &'a str {
     if lang == Lang::Es {
         match text {
+            "Download status" => return "Descarga",
+            "Not downloaded" => return "Sin descargar",
+            "Queued" => return "En cola",
+            "Retry download" => return "Reintentar",
+            "Local file" => return "Archivo local",
+            "Online only" => return "Solo en línea",
+            "{} of {}" => return "{} de {}",
+            "{} of {} downloaded" => return "{} de {} descargadas",
+            "Pending: {}" => return "Pendientes · {}",
+            "Failed: {}" => return "Fallidas · {}",
+            "Download missing tracks" => return "Descargar las que faltan",
             "Quick start" => return "Inicio rápido",
             "Prepare the first search results, hovered tracks and next audio in memory." => return "Prepara en memoria los primeros resultados, la pista bajo el cursor y la siguiente de la cola.",
             "Type in the search bar and press Enter." => return "Escribe en la barra de búsqueda y pulsa Intro.",

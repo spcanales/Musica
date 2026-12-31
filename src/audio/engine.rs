@@ -6,7 +6,7 @@
 //! sweep (2 kHz → 20 Hz) on the new one, shaped by a sigmoid.
 
 use super::biquad::{exp_interpolate, sigmoid, Biquad, FilterType};
-use super::decode;
+use super::{decode, equalizer};
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use std::collections::VecDeque;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -72,6 +72,7 @@ struct Mixer {
     primary: usize,
     playing: bool,
     master: f32,
+    eq: equalizer::Equalizer,
     fade: Option<Fade>,
     fade_done: bool,
     starved_frames: u64,
@@ -146,10 +147,17 @@ impl Mixer {
             if !decoded && self.decks[self.primary].as_ref().is_some_and(|d| d.frames > 0) {
                 self.starved_frames += 1;
             }
-            let m = self.master;
-            frame[0] = (l * m).clamp(-1.0, 1.0);
+            if self.eq.process(&mut l, &mut r) {
+                // Smooth boosted peaks before final clipping, without changing the dry path.
+                l = soft_limit(l * self.master);
+                r = soft_limit(r * self.master);
+            } else {
+                l *= self.master;
+                r *= self.master;
+            }
+            frame[0] = l.clamp(-1.0, 1.0);
             if frame.len() > 1 {
-                frame[1] = (r * m).clamp(-1.0, 1.0);
+                frame[1] = r.clamp(-1.0, 1.0);
             }
         }
         // Mark the first callback that consumed samples, even with the app volume at zero.
@@ -282,6 +290,7 @@ impl Engine {
             primary: 0,
             playing: false,
             master: 1.0,
+            eq: equalizer::Equalizer::new(rate),
             fade: None,
             fade_done: false,
             starved_frames: 0,
@@ -424,6 +433,7 @@ impl Engine {
             m.decks = [None, None];
             m.primary = 0;
             m.starved_frames = 0;
+            m.eq.reset();
             m.playing = autoplay;
             0
         };
@@ -509,6 +519,7 @@ impl Engine {
             self.cancel_fade();
             m = self.mixer.lock().unwrap();
         }
+        m.eq.reset();
         let p = m.primary;
         if let Some(d) = m.decks[p].as_mut() {
             d.seek_to = Some(ms);
@@ -518,6 +529,15 @@ impl Engine {
             d.eof = false;
         }
         self.wake.notify_all();
+    }
+
+    pub fn set_equalizer(&self, settings: equalizer::Settings) {
+        let curve = equalizer::Curve::new(settings, self.rate());
+        let mut m = self.mixer.lock().unwrap();
+        m.eq.set(curve);
+        if !m.playing {
+            m.eq.reset();
+        }
     }
 
     pub fn set_volume(&self, v: f32) {
@@ -620,6 +640,7 @@ mod dj_tests {
             primary: 0,
             playing: true,
             master: 1.,
+            eq: equalizer::Equalizer::new(RATE),
             fade: Some(Fade {
                 from: 0,
                 to: 1,

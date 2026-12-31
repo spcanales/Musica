@@ -316,6 +316,7 @@ fn track_of(t: &Value) -> Option<Track> {
         artist_id: t["artists"][0]["id"].as_str().map(|s| format!("sp:artist:{s}")),
         album: t["album"]["name"].as_str().unwrap_or("").to_string(),
         album_id: t["album"]["id"].as_str().map(|s| format!("sp:album:{s}")),
+        genre: None,
         duration_ms: t["duration_ms"].as_u64().unwrap_or(0),
         thumb: best_image(&t["album"]),
     })

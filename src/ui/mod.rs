@@ -2,6 +2,9 @@
 
 mod air;
 mod dj;
+mod downloads;
+mod equalizer;
+mod suggestions;
 pub mod pages;
 pub mod screens;
 pub mod spotify_pages;
@@ -159,16 +162,6 @@ pub fn draw(ctx: &egui::Context, app: &mut App) {
     }
     dock::overlay(ctx, app);
     video_ui::overlays(ctx, app);
-    // Playing a song from anywhere opens the Now playing panel on the right.
-    let plays = app.actions.iter().any(|a| match a {
-        Action::PlayTracks { .. } | Action::PlayItem(..) => true,
-        Action::OpenItem(it) => it.track.is_some() || matches!(it.kind, ItemKind::Song | ItemKind::Video),
-        _ => false,
-    });
-    if plays {
-        ctx.data_mut(|d| d.insert_temp(egui::Id::new("np_open"), true));
-        ctx.request_repaint();
-    }
 }
 
 fn show_panel(ctx: &egui::Context, app: &mut App, panel: &str) {
@@ -484,7 +477,7 @@ fn library_entries(app: &App) -> Vec<Entry> {
     let st = &app.store;
     v.push(Entry { cover: EntryCover::Kind(SidebarKind::Liked), title: crate::i18n::tr("Liked Songs").into(), sub: crate::i18n::trf("Playlist • {} songs", &[&(st.liked_all().len())]), route: Route::Liked, group: Some(LibFilter::Playlists) });
     v.push(Entry { cover: EntryCover::Kind(SidebarKind::Local), title: crate::i18n::tr("Local files").into(), sub: crate::i18n::trf("Music on this computer • {}", &[&(st.local_tracks.len())]), route: Route::LocalFiles, group: Some(LibFilter::Playlists) });
-    v.push(Entry { cover: EntryCover::Kind(SidebarKind::Downloads), title: crate::i18n::tr("Downloads").into(), sub: crate::i18n::trf("{} downloaded", &[&(st.downloads.len())]), route: Route::Downloads, group: None });
+    v.push(Entry { cover: EntryCover::Kind(SidebarKind::Downloads), title: crate::i18n::tr("Downloads").into(), sub: crate::i18n::trf("{} downloaded", &[&(app.downloads.count())]), route: Route::Downloads, group: None });
     v.push(Entry { cover: EntryCover::Kind(SidebarKind::History), title: crate::i18n::tr("Listening history").into(), sub: crate::i18n::tr("Your plays and stats").into(), route: Route::History, group: None });
     let layout = crate::layout::get();
     let mut pinned: Vec<Option<Entry>> = v.drain(..).map(Some).collect();
@@ -1594,25 +1587,28 @@ fn player_part(ui: &mut egui::Ui, app: &mut App, zone: &str, r: Rect, layout: &c
                 let at_start = r.left() <= full_left + 1.0 && r.width() > 260.0;
                 let flow = if at_start { egui::Layout::left_to_right(egui::Align::Center) } else { egui::Layout::right_to_left(egui::Align::Center) };
                 ui.with_layout(flow, |ui| {
-                    ui.spacing_mut().item_spacing.x = 4.0;
+                    let size = ((r.width() - 42.) / 5.).clamp(21.,32.);
+                    let gap = if r.width()<224. {1.} else {4.};
+                    ui.spacing_mut().item_spacing.x = gap;
                     // Keep the volume bar off the window's edge.
                     ui.add_space(if r.width() > 260.0 { 28.0 } else { 0.0 });
                     if layout.button("volume") {
                     let mut v = app.store.settings.volume;
-                    if let Some(f) = bar(ui, (r.width() - 176.0).clamp(40.0, 96.0), v, "volume") {
+                    if let Some(f) = bar(ui, (r.width() - 5.*(size+gap) - if r.width()>260. {28.} else {0.}).clamp(28.,96.), v, "volume") {
                         v = f;
                         app.actions.push(Action::SetVolume(v));
                     }
-                    let vol = icon_button(ui, Icon::Volume, 32.0, theme::muted(), &crate::i18n::trf("Volume {}%", &[&((v * 100.0).round())]));
+                    let vol = icon_button(ui, Icon::Volume, size, theme::muted(), &crate::i18n::trf("Volume {}%", &[&((v * 100.0).round())]));
                     if vol.clicked() {
                         app.actions.push(Action::SetVolume(if v > 0.0 { 0.0 } else { 0.8 }));
                     }
                     }
-                    if layout.button("queue") && icon_button(ui, Icon::Queue, 32.0, if app.route == Route::Queue { theme::accent() } else { theme::muted() }, crate::i18n::tr("Queue")).clicked() {
+                    equalizer::button(ui, app, size);
+                    if layout.button("queue") && icon_button(ui, Icon::Queue, size, if app.route == Route::Queue { theme::accent() } else { theme::muted() }, crate::i18n::tr("Queue")).clicked() {
                         app.actions.push(Action::Navigate(if app.route == Route::Queue { Route::Player } else { Route::Queue }));
                     }
                     let on_lyrics = app.route == Route::Lyrics;
-                    if layout.button("lyrics") && icon_button(ui, Icon::Lyrics, 32.0, if on_lyrics { theme::accent() } else { theme::muted() }, if on_lyrics { crate::i18n::tr("Close lyrics") } else { crate::i18n::tr("Lyrics") }).clicked() {
+                    if layout.button("lyrics") && icon_button(ui, Icon::Lyrics, size, if on_lyrics { theme::accent() } else { theme::muted() }, if on_lyrics { crate::i18n::tr("Close lyrics") } else { crate::i18n::tr("Lyrics") }).clicked() {
                         // Pressing it again closes the lyrics and returns to the page you were on.
                         if on_lyrics {
                             app.actions.push(if app.back.is_empty() { Action::Navigate(Route::Home) } else { Action::Back });
@@ -1621,15 +1617,17 @@ fn player_part(ui: &mut egui::Ui, app: &mut App, zone: &str, r: Rect, layout: &c
                         }
                     }
                     if layout.button("panel") {
+                        // Only this button changes visibility. Playing a track keeps the current layout.
                         let nkey = egui::Id::new("np_open");
                         let on: bool = ui.ctx().data(|d| d.get_temp(nkey)).unwrap_or(false);
-                        let (r, resp) = ui.allocate_exact_size(vec2(32.0, 32.0), Sense::click());
+                        let (r, resp) = ui.allocate_exact_size(vec2(size, size), Sense::click());
                         let col = if on { theme::accent() } else if resp.hovered() { theme::text() } else { theme::muted() };
                         let b = Rect::from_center_size(r.center(), vec2(16.0, 14.0));
                         ui.painter().rect_stroke(b, 2.5, Stroke::new(1.6_f32, col));
                         ui.painter().rect_filled(Rect::from_min_max(pos2(b.right() - 6.0, b.top() + 3.0), pos2(b.right() - 2.5, b.bottom() - 3.0)), 1.0, col);
                         if resp.on_hover_text(crate::i18n::tr("Now playing view")).clicked() {
                             ui.ctx().data_mut(|d| d.insert_temp(nkey, !on));
+                            ui.ctx().request_repaint();
                         }
                     }
                 });

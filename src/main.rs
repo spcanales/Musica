@@ -7,6 +7,7 @@
 
 mod app;
 mod resolver;
+mod recommend;
 mod quick_start;
 mod audio;
 mod fallback;
@@ -49,6 +50,7 @@ struct Gui {
     test_update: bool,
     bench: Option<String>,
     test_dj_off: bool,
+    test_eq: bool,
     test_quality: Vec<(u64, u32)>,
     started: std::time::Instant,
 }
@@ -100,6 +102,10 @@ impl eframe::App for Gui {
             self.test_dj_off=false;
             app.test_wait_fade=false;
             eprintln!("[Musica] DJ disabled at {} ms",app.status.position_ms);
+        }
+        // Native startup/focus events can dismiss a popup before the screenshot.
+        if self.test_eq {
+            ctx.memory_mut(|m| m.open_popup(egui::Id::new("musica_eq")));
         }
         ui::draw(ctx, app);
         app.apply_actions();
@@ -371,6 +377,7 @@ fn main() -> eframe::Result<()> {
             artist_id: None,
             album: String::new(),
             album_id: None,
+            genre: None,
             duration_ms: p.get(3).and_then(|d| d.parse().ok()).unwrap_or(0),
             thumb: None,
         };
@@ -441,6 +448,7 @@ fn main() -> eframe::Result<()> {
             artist_id: None,
             album: String::new(),
             album_id: None,
+            genre: None,
             duration_ms: p.get(3).and_then(|d| d.parse().ok()).unwrap_or(0),
             thumb: None,
         };
@@ -464,6 +472,7 @@ fn main() -> eframe::Result<()> {
             artist_id: None,
             album: p.get(2).unwrap_or(&"").to_string(),
             album_id: None,
+            genre: None,
             duration_ms: p.get(3).and_then(|d| d.parse().ok()).unwrap_or(0),
             thumb: None,
         };
@@ -607,6 +616,7 @@ fn main() -> eframe::Result<()> {
                 wait_for_play,
                 bench,
                 test_dj_off: shot_mode && args.iter().any(|a|a=="--test-dj-off"),
+                test_eq: shot_mode && args.iter().any(|a| a == "--test-eq"),
                 test_update: args.iter().any(|a| a == "--test-update"),
                 play_wait_ms: arg_value(&args, "--play-seconds").and_then(|v| v.parse::<u64>().ok()).map(|v| v * 1000).unwrap_or(3000),
                 // "--test-quality 8000:240,16000:1080": ask for a quality when the song reaches a position.
