@@ -70,6 +70,11 @@ cd android
 adb reverse --remove tcp:18654
 ```
 
-El servidor local genera pulsos de 120, 80 y 122 BPM, una pista con retraso y segmentos HLS. Solo la variante de depuración admite HTTP en 127.0.0.1. Cuatro pruebas en línea consultan los dos catálogos y comprueban la reproducción de fragmentos de voz de la NASA. El resto prueba el fundido, el orden de la cola, el análisis de BPM, la reproducción en segundo plano, los perfiles guardados y la ganancia aplicada por los dos procesadores. Las pruebas del actualizador comprueban la selección de versiones, el origen del APK, la integridad de la descarga, el acceso a los archivos y la licencia incluida. La instalación completa se probó en un Pixel 6a virtual con Android 16, desde una compilación local anterior a la 1.5.4 hasta el APK de GitHub.
+El servidor local genera pulsos de 120, 80 y 122 BPM, una pista con retraso y segmentos HLS. Solo la variante de depuración admite HTTP en 127.0.0.1. Cuatro pruebas en línea consultan los dos catálogos y comprueban la reproducción de fragmentos de voz de la NASA. El resto prueba el fundido, el orden de la cola, el análisis de BPM, la reproducción en segundo plano, los perfiles guardados y la ganancia aplicada por los dos procesadores. Las pruebas del actualizador comprueban la selección de versiones, el origen del APK, la integridad de la descarga, el acceso a los archivos y la licencia incluida.
+
+Probamos dos rutas de actualización en un Pixel 6a virtual con Android 16.
+
+- **Desde Musica 1.5.5-rc.1.** Al iniciar, la app detectó la [versión estable 1.5.5](https://github.com/spcanales/Musica/releases/tag/v1.5.5). Tras actualizar desde Musica, comprobamos que el APK instalado coincidía con el publicado en GitHub y que se conservaron la cola, la posición, el perfil House y los tiempos del modo DJ.
+- **Desde Musica 1.5.4.** Instalamos el APK de la 1.5.5 sobre la versión anterior sin desinstalarla. El perfil Jazz se mantuvo activo al abrir la nueva versión.
 
 Basado en [Senthym](https://github.com/fabox-os/Senthym) de fabox-os. [GPL-3.0](../LICENSE).

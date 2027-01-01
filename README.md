@@ -15,7 +15,7 @@
 
 La [versión 1.5.5](https://github.com/spcanales/Musica/releases/tag/v1.5.5) incorpora el actualizador de Android. Musica busca una versión estable en GitHub al iniciar y descarga el APK cuando pulsas **Actualizar**. Elige **Luego** para seguir escuchando.
 
-**Si tienes Android 1.5.4**, [instala el APK de la 1.5.5](https://github.com/spcanales/Musica/releases/download/v1.5.5/Musica-android-arm64.apk) sobre la app actual una vez, sin desinstalarla. A partir de la 1.5.5 podrás actualizar desde Musica.
+**Si usas Musica 1.5.4 en Android**, [instala el APK de la 1.5.5](https://github.com/spcanales/Musica/releases/download/v1.5.5/Musica-android-arm64.apk) sobre la app actual una vez, sin desinstalarla. A partir de la 1.5.5 podrás actualizar desde Musica.
 
 1. Toca el icono o el nombre de **Musica** para abrir **Acerca de Musica**. Desde ahí puedes pulsar **Buscar actualizaciones** o desactivar **Buscar al iniciar**.
 2. Pulsa **Actualizar**. Musica comprueba el tamaño, la suma SHA-256, la versión, el identificador del paquete, la arquitectura ARM64 y la firma del APK.
@@ -27,7 +27,7 @@ La [versión 1.5.5](https://github.com/spcanales/Musica/releases/tag/v1.5.5) inc
   <a href="assets/android-acerca.png"><img src="assets/android-acerca.png" width="31%" alt="Acerca de Musica con la versión instalada, la búsqueda al iniciar y los créditos"></a>
 </p>
 
-*Capturas de las pruebas del actualizador en Android 16 con compilaciones preliminares.*
+*Actualización de Musica 1.5.5-rc.1 a 1.5.5 en un Pixel 6a virtual con Android 16. De izquierda a derecha se muestran el aviso al iniciar, la verificación del APK y la versión instalada.*
 
 **Acerca de Musica** también muestra **by sp001**, los créditos de Senthym de fabox-os y las bibliotecas utilizadas. Puedes abrir el código fuente y leer la licencia GNU GPL-3.0 completa sin conexión.
 
