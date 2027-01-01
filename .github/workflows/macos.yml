@@ -1,4 +1,4 @@
-name: Musica para macOS y Debian
+name: Musica para macOS, Debian y Android
 
 on:
   push:
@@ -8,6 +8,11 @@ on:
       - '[0-9]+.[0-9]+.[0-9]+'
       - '[0-9]+.[0-9]+.[0-9]+-*'
   workflow_dispatch:
+    inputs:
+      android_only:
+        description: Compilar solo el APK para Android
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,7 +24,7 @@ concurrency:
 jobs:
   build:
     name: Compilar y verificar en Apple Silicon
-    if: github.event_name == 'workflow_dispatch' || github.event.created == true
+    if: (github.event_name == 'workflow_dispatch' && !inputs.android_only) || github.event.created == true
     runs-on: macos-15
     timeout-minutes: 40
     env:
@@ -83,7 +88,7 @@ jobs:
 
   debian:
     name: Debian ${{ matrix.arch }}
-    if: github.event_name == 'workflow_dispatch' || github.event.created == true
+    if: (github.event_name == 'workflow_dispatch' && !inputs.android_only) || github.event.created == true
     strategy:
       fail-fast: false
       matrix:
@@ -114,9 +119,63 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  android:
+    name: Android ARM64
+    if: github.event_name == 'workflow_dispatch' || github.event.created == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Probar el motor de audio y compilar el APK
+        id: android
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          set -euo pipefail
+          version=$(python3 macos/release_version.py "$TAG" "$GITHUB_RUN_NUMBER")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          rustup target add aarch64-linux-android
+          rustc --edition=2021 --test android/native/mix.rs -o "$RUNNER_TEMP/test-mix"
+          "$RUNNER_TEMP/test-mix"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+          cd android
+          ./gradlew --no-daemon --max-workers=3 -PpreviewNumber="$GITHUB_RUN_NUMBER" \
+            :app:assembleRelease :app:assembleDebugAndroidTest :app:lintRelease
+
+      - name: Firmar y verificar el APK de Musica
+        env:
+          KEYSTORE: ${{ secrets.MUSICA_ANDROID_KEYSTORE }}
+          PASSWORD: ${{ secrets.MUSICA_ANDROID_PASSWORD }}
+          VERSION: ${{ steps.android.outputs.version }}
+        run: |
+          set -euo pipefail
+          umask 077
+          export MUSICA_SIGN_DIR
+          MUSICA_SIGN_DIR=$(mktemp -d "$RUNNER_TEMP/musica.XXXXXXXX")
+          trap 'rm -f "$MUSICA_SIGN_DIR/release.p12" "$MUSICA_SIGN_DIR/password"; rmdir "$MUSICA_SIGN_DIR"' EXIT
+          printf '%s' "${KEYSTORE:?}" | base64 --decode > "$MUSICA_SIGN_DIR/release.p12"
+          printf '%s' "${PASSWORD:?}" > "$MUSICA_SIGN_DIR/password"
+          unset KEYSTORE PASSWORD
+          bash android/sign.sh "$VERSION"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: musica-android-arm64
+          path: |
+            dist/Musica-android-arm64.apk
+            dist/Musica-android-arm64.apk.sha256
+          if-no-files-found: error
+          retention-days: 7
+
   publish:
     name: Publicar en GitHub Releases
-    needs: [build, debian]
+    needs: [build, debian, android]
     if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -128,7 +187,7 @@ jobs:
           pattern: musica-*
           merge-multiple: true
 
-      - name: Publicar las descargas para macOS y Debian
+      - name: Publicar las descargas para macOS, Debian y Android
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -137,7 +196,7 @@ jobs:
           set -euo pipefail
           test "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
           files=()
-          for package in Musica-arm64.zip Musica-linux-amd64.deb Musica-linux-arm64.deb; do
+          for package in Musica-arm64.zip Musica-linux-amd64.deb Musica-linux-arm64.deb Musica-android-arm64.apk; do
             test -s "$package"
             sha256sum --check "$package.sha256"
             files+=("$package" "$package.sha256")
@@ -166,5 +225,5 @@ jobs:
             flags=(--prerelease --latest=false)
           fi
           gh release create "$TAG" "${files[@]}" --verify-tag "${flags[@]}" \
-            --title "Musica ${TAG#v} para macOS y Debian" --generate-notes \
-            --notes 'Para Mac con Apple Silicon descomprime **Musica-arm64.zip** y arrastra Musica.app a Aplicaciones. Firma local ad hoc, sin notarización de Apple. En Debian descarga **Musica-linux-amd64.deb** (Intel/AMD) o **Musica-linux-arm64.deb** (ARM64) e instala con `sudo apt install ./Musica-linux-$(dpkg --print-architecture).deb`. Consulta el README para configurar el streaming. Basado en [Senthym](https://github.com/fabox-os/Senthym) de fabox-os.'
+            --title "Musica ${TAG#v} para macOS, Debian y Android" --generate-notes \
+            --notes 'Para Mac con Apple Silicon descomprime **Musica-arm64.zip** y arrastra Musica.app a Aplicaciones. Firma local ad hoc, sin notarización de Apple. En Debian descarga **Musica-linux-amd64.deb** (Intel/AMD) o **Musica-linux-arm64.deb** (ARM64) e instala con `sudo apt install ./Musica-linux-$(dpkg --print-architecture).deb`. En Android 8 o superior con ARM64 instala **Musica-android-arm64.apk**. Consulta el README para configurar el streaming. Basado en [Senthym](https://github.com/fabox-os/Senthym) de fabox-os.'
