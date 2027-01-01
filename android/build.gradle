@@ -1,0 +1,8 @@
+// NewPipeExtractor includes Kotlin 2.5 metadata. Override the older D8 bundled with AGP 8.
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies {
+        classpath 'com.android.tools:r8:9.6.3'
+        classpath 'com.android.tools.build:gradle:8.10.1'
+    }
+}

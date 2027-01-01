@@ -1,14 +1,31 @@
 <div align="center">
   <img src="assets/icon-256.png" alt="Icono de Musica" width="116">
-  <h1>Musica para macOS y Debian</h1>
-  <p>Tu biblioteca local, YouTube Music y SoundCloud en un reproductor para macOS y Linux.</p>
+  <h1>Musica para macOS, Debian y Android</h1>
+  <p>Tu biblioteca local, YouTube Music y SoundCloud con modo DJ y ecualizador en tiempo real.</p>
   <p>
     <a href="https://github.com/spcanales/Musica/releases/latest/download/Musica-arm64.zip"><img src="assets/descargar-mac.svg" width="264" alt="Descargar Musica para Mac con Apple Silicon"></a>
     <a href="https://github.com/spcanales/Musica/releases/latest/download/Musica-linux-amd64.deb"><img src="assets/descargar-amd64.svg" width="264" alt="Descargar para Debian · Intel / AMD (.deb)"></a>
     <a href="https://github.com/spcanales/Musica/releases/latest/download/Musica-linux-arm64.deb"><img src="assets/descargar-arm64.svg" width="264" alt="Descargar para Debian · ARM64 (.deb)"></a>
+    <a href="https://github.com/spcanales/Musica/releases/latest/download/Musica-android-arm64.apk"><img src="assets/descargar-android.svg" width="264" alt="Descargar Musica para Android ARM64 (APK)"></a>
   </p>
-  <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y sumas SHA-256</a> · <a href="#macos">Mac con Apple Silicon</a> · <a href="packaging/debian/README.md">Guía para Debian</a></p>
+  <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y sumas SHA-256</a> · <a href="#macos">Mac con Apple Silicon</a> · <a href="packaging/debian/README.md">Guía para Debian</a> · <a href="android/README.md">Guía para Android</a></p>
 </div>
+
+## Musica para Android
+
+En un teléfono **ARM64 con Android 8.0 o posterior**, [descarga el APK](https://github.com/spcanales/Musica/releases/latest/download/Musica-android-arm64.apk) y ábrelo para instalar Musica. Para actualizar, instala el siguiente APK sobre la versión anterior. Si probaste la alpha, la versión publicada se instala por separado.
+
+<p align="center">
+  <a href="assets/android-mezcla.png"><img src="assets/android-mezcla.png" width="31%" alt="Musica en Android mezclando dos pistas en la cola"></a>
+  <a href="assets/android-dj.png"><img src="assets/android-dj.png" width="31%" alt="Modo DJ en Android con duración por canción y fundido configurables"></a>
+  <a href="assets/android-ecualizador.png"><img src="assets/android-ecualizador.png" width="31%" alt="Ecualizador de siete bandas de Android con el perfil House activo"></a>
+</p>
+
+- **Streaming y archivos.** Busca en YouTube Music o SoundCloud, comparte un enlace con Musica o abre audio del teléfono. La cola sigue sonando con la pantalla bloqueada.
+- **Modo DJ.** Elige cuánto escuchar de cada pista y cuánto dura el fundido. Musica busca el BPM más cercano y prepara la siguiente pista antes de bajar la actual. Desactiva DJ para recuperar el orden de la cola.
+- **Ecualizador.** Pulsa los tres deslizadores junto a DJ. Elige uno de ocho perfiles o ajusta las siete bandas entre −12 y +12 dB. El cambio se aplica a las dos pistas durante la mezcla. El interruptor conserva tu ajuste para comparar el sonido. **Restablecer** devuelve las bandas a cero.
+
+La primera edición de Android se incorporó a la [release 1.5.4](https://github.com/spcanales/Musica/releases/tag/v1.5.4) después de publicar el tag de escritorio. Consulta la [guía de Android](android/README.md) para ver el alcance, las pruebas y cómo compilar. Las secciones siguientes describen la versión de escritorio.
 
 ## Musica 1.5.4 · Reproducción y rendimiento
 
@@ -190,7 +207,7 @@ En macOS los datos se guardan en `~/Library/Application Support/Musica` y `~/Lib
 
 ## Compilación
 
-Para Debian, sigue la [guía de compilación para AMD64 y ARM64](packaging/debian/README.md#compilar-desde-el-código-fuente).
+Para Debian, sigue la [guía de compilación para AMD64 y ARM64](packaging/debian/README.md#compilar-desde-el-código-fuente). Para Android, consulta [Compilar el APK](android/README.md#compilar).
 
 ### macOS
 
@@ -205,11 +222,11 @@ Si hace falta, el script obtiene yt-dlp de su repositorio oficial y verifica la 
 
 ## Publicación con GitHub Actions
 
-Al crear un tag de versión, [Musica para macOS y Debian](https://github.com/spcanales/Musica/actions/workflows/macos.yml) ejecuta las pruebas y compila en paralelo para Apple Silicon, Debian AMD64 y Debian ARM64. Verifica la firma local del Mac e instala y comprueba cada paquete en Debian 12. El tag determina la versión. La publicación espera a que las tres compilaciones terminen correctamente.
+Al crear un tag de versión, [Musica para macOS, Debian y Android](https://github.com/spcanales/Musica/actions/workflows/macos.yml) ejecuta las pruebas y compila en paralelo para Apple Silicon, Debian AMD64, Debian ARM64 y Android ARM64. Verifica la firma local del Mac e instala y comprueba cada paquete en Debian 12. El tag determina la versión. En Android comprueba los filtros y el detector de BPM en Rust, compila y firma el APK y verifica el certificado, la versión y la arquitectura. La publicación espera a que terminen correctamente las cuatro compilaciones.
 
-Cuando GitHub no consigue asignar un equipo Apple Silicon, [el flujo de reintento](.github/workflows/retry-macos.yml) vuelve a solicitar solo el trabajo de macOS hasta dos veces. Conserva las compilaciones de Debian.
+Cuando GitHub no consigue asignar un equipo Apple Silicon, [el flujo de reintento](.github/workflows/retry-macos.yml) vuelve a solicitar solo el trabajo de macOS hasta dos veces. Conserva las compilaciones de Debian y Android.
 
-Cada release incluye `Musica-arm64.zip`, `Musica-linux-amd64.deb` y `Musica-linux-arm64.deb` con sus sumas SHA-256. Los tres botones de descarga apuntan siempre a la última versión estable.
+Cada release incluye `Musica-arm64.zip`, `Musica-linux-amd64.deb`, `Musica-linux-arm64.deb` y `Musica-android-arm64.apk` con sus sumas SHA-256. Los cuatro botones de descarga apuntan siempre a la última versión estable.
 
 Para publicar desde el commit actual, sustituye el número de ejemplo por la versión nueva y envía el tag.
 
@@ -218,7 +235,7 @@ git tag v1.5.5
 git push origin v1.5.5
 ```
 
-También se admiten tags sin la `v`. Los sufijos como `-beta.1` y `-rc.1` crean versiones preliminares. Para probar la compilación sin publicar, selecciona **Actions → Musica para macOS y Debian → Run workflow**. Los tres instaladores quedan disponibles como artefactos durante siete días.
+También se admiten tags sin la `v`. Los sufijos como `-beta.1` y `-rc.1` crean versiones preliminares. Para probar la compilación sin publicar, selecciona **Actions → Musica para macOS, Debian y Android → Run workflow**. Marca **Compilar solo el APK para Android** para omitir Mac y Debian. Los instaladores generados quedan disponibles como artefactos durante siete días.
 
 ## Pruebas locales
 

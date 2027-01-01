@@ -6,6 +6,7 @@
 //! sweep (2 kHz → 20 Hz) on the new one, shaped by a sigmoid.
 
 use super::biquad::{exp_interpolate, sigmoid, Biquad, FilterType};
+use super::equalizer::soft_limit;
 use super::{decode, equalizer};
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use std::collections::VecDeque;
@@ -107,16 +108,6 @@ pub fn set_path_gain(path: &str, gain: f32) {
 
 fn path_gain(path: &str) -> f32 {
     gains().lock().unwrap().get(path).copied().unwrap_or(1.0)
-}
-
-/// Keeps peaks from clipping without touching normal levels.
-fn soft_limit(x: f32) -> f32 {
-    let a = x.abs();
-    if a <= 0.85 {
-        x
-    } else {
-        x.signum() * (0.85 + 0.15 * ((a - 0.85) / 0.15).tanh())
-    }
 }
 
 impl Mixer {

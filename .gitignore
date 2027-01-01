@@ -17,3 +17,7 @@ __pycache__/
 .env
 
 /dist
+
+*.p12
+*.jks
+*.keystore

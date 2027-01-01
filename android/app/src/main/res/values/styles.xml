@@ -1,0 +1,9 @@
+<resources>
+    <style name="Musica" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#100B15</item>
+        <item name="android:colorAccent">#FF886B</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">#100B15</item>
+    </style>
+</resources>

@@ -1,0 +1,58 @@
+plugins {
+    id 'com.android.application'
+}
+def appVersion = providers.gradleProperty('musicaVersion').getOrElse(
+    (rootProject.file('../Cargo.toml').text =~ /(?m)^version = "([^"]+)"/)[0][1])
+def versionParts = appVersion.split('-',2)
+def numbers = versionParts[0].tokenize('.').collect { it.toInteger() }
+if (numbers.size()!=3 || numbers[0] > 209 || numbers[1] > 99 || numbers[2] > 999) {
+    throw new GradleException("Versión Android no válida: $appVersion")
+}
+// Stable builds sort after pre-releases of the same version.
+def suffix = versionParts.length==1 ? 99 : Math.min(98, providers.gradleProperty('previewNumber').getOrElse('1').toInteger())
+def androidCode = numbers[0]*10000000 + numbers[1]*100000 + numbers[2]*100 + suffix
+android {
+    namespace 'local.musica.player'
+    compileSdk 36
+    ndkVersion '28.2.13676358'
+    defaultConfig {
+        applicationId 'local.musica.player'
+        minSdk 26
+        targetSdk 36
+        versionCode androidCode
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        versionName appVersion
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
+    }
+    // Sign release artifacts separately. Never install tests over a user's app.
+    buildTypes {
+        debug { applicationIdSuffix '.debug' }
+    }
+    buildFeatures { buildConfig true }
+    packaging { resources.excludes += ['META-INF/DEPENDENCIES','META-INF/versions/9/OSGI-INF/MANIFEST.MF'] }
+}
+dependencies {
+    implementation 'androidx.media3:media3-exoplayer:1.8.0'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.8.0'
+    implementation 'androidx.annotation:annotation:1.9.1'
+    implementation 'com.github.TeamNewPipe:NewPipeExtractor:v0.27.3'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}
+
+def mixOut = layout.buildDirectory.dir('mix')
+android.sourceSets.main.jniLibs.srcDir(mixOut.map { it.dir('jni') })
+tasks.register('buildMix', Exec) {
+    inputs.files('../native/mix.rs', '../native/eq.rs', '../../src/audio/eq_dsp.rs', '../native/bridge.c', '../native/build.sh', '../../src/audio/beat.rs')
+    outputs.file(mixOut.map { it.file('jni/arm64-v8a/libmusica.so') })
+    commandLine 'bash', '../native/build.sh', mixOut.get().asFile.absolutePath,
+        new File(android.sdkDirectory, "ndk/${android.ndkVersion}").absolutePath
+}
+tasks.named('preBuild').configure { dependsOn 'buildMix' }

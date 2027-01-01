@@ -1,17 +1,6 @@
 use super::*;
-use crate::audio::equalizer::{Settings, BANDS, HZ, LIMIT};
+use crate::audio::equalizer::{Settings, BANDS, HZ, LIMIT, PRESETS};
 use egui::{RichText, Ui};
-
-const PRESETS: [(&str, [f32; BANDS]); 8] = [
-    ("Rock", [4., 2., -2., -1., 2., 4., 3.]),
-    ("Hip hop", [6., 4., 1., 0., 2., 1., 3.]),
-    ("House", [5., 3., -2., -2., 1., 3., 5.]),
-    ("Pop", [1., 2., 1., 3., 3., 1., 2.]),
-    ("Jazz", [3., 1., -1., 1., 0., 2., 3.]),
-    ("Clásica", [2., 1., 0., -1., 0., 2., 3.]),
-    ("Acústica", [1., 0., 2., 2., 1., 3., 1.]),
-    ("Voz", [-5., -3., -1., 2., 4., 2., 0.]),
-];
 
 pub(super) fn button(ui: &mut Ui, app: &mut App, size: f32) {
     let id = egui::Id::new("musica_eq");
