@@ -99,6 +99,9 @@ public final class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        updates=(Updates)getLastNonConfigurationInstance();
+        if (updates==null) updates=new Updates(this);
+        updates.listener=this::updateChanged;
         root=column();
         root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
             new int[]{0xff28162e,0xff160e1b,0xff100b15,0xff100b15}));
@@ -113,11 +116,16 @@ public final class MainActivity extends Activity {
             });
         }
         LinearLayout header=add(root,row(),F,68);pad(header,18,0);
-        ImageView app=add(header,new ImageView(this),38,38);
-        app.setImageResource(R.drawable.musica);gap(header,10);
-        TextView brand=add(header,text("Musica",25,white,true),0,F,1);
+        LinearLayout about=add(header,row(),0,F,1);
+        about.setContentDescription("Acerca de Musica, by sp001. Actualizaciones y créditos");
+        about.setOnClickListener(v->about());
+        ImageView app=add(about,new ImageView(this),38,38);
+        app.setImageResource(R.drawable.musica);gap(about,10);
+        LinearLayout identity=add(about,column(),0,W,1);
+        TextView brand=add(identity,text("Musica",24,white,true),F,W);
         brand.setTypeface(Typeface.DEFAULT_BOLD);brand.setLetterSpacing(-.04f);
-        brand.setOnClickListener(v->about());
+        brand.setAutoSizeTextTypeUniformWithConfiguration(15,24,1,android.util.TypedValue.COMPLEX_UNIT_SP);
+        add(identity,text("by sp001",12,muted,false),F,W);
         add(header,icon("files","Añadir archivos de audio",white,v->files()),42,42);gap(header,4);
         eqIcon=add(header,icon("eq","Ecualizador",white,v->eqDialog()),42,42);gap(header,8);
         djButton=add(header,row(),W,40);pad(djButton,10,0);touch(djButton,0xff3e2a49,24);
@@ -229,6 +237,12 @@ public final class MainActivity extends Activity {
     @Override protected void onStart() {super.onStart();visible=true;refresh();ui.post(clock);}
     @Override protected void onStop() {visible=false;ui.removeCallbacks(clock);super.onStop();}
     @Override protected void onDestroy() {
+        updates.listener=null;
+        if (aboutDialog!=null) {
+            aboutDialog.dialog.setOnDismissListener(null);
+            aboutDialog.dialog.dismiss();
+        }
+        if (!isChangingConfigurations()) updates.close();
         if(player!=null) player.listener=null;
         if(bound) unbindService(connection);
         requests.shutdownNow();requestId++;ui.removeCallbacksAndMessages(null);
@@ -329,6 +343,14 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int code,int result,Intent i){
         super.onActivityResult(code,result,i);
+        if (code==UPDATE_SETTINGS) {
+            if (updates.verified!=null && updates.showing) {
+                updates.openInstaller=getPackageManager().canRequestPackageInstalls();
+                if (!updates.openInstaller) updates.message="Instalación sin autorizar. Puedes conceder el permiso más tarde.";
+                updateChanged();
+            }
+            return;
+        }
         if(code!=19||result!=RESULT_OK||i==null) return;
         List<Uri> picked=new ArrayList<>();
         if(i.getClipData()!=null){
@@ -350,11 +372,183 @@ public final class MainActivity extends Activity {
             ui.post(()->{if(!isDestroyed() && player!=null){page=2;player.add(loaded,false);refresh();}});
         });
     }
-    private void about(){
-        new AlertDialog.Builder(this).setTitle("Musica  ·  by sp001")
-            .setMessage(BuildConfig.VERSION_NAME+"  ·  Android ARM64\n\nBasado en Senthym de fabox-os. GPL-3.0.\n\nUsa Media3, OkHttp y NewPipeExtractor. El acceso a cada catálogo depende del servicio y tu región. Reproduce solo audio autorizado.")
-            .setPositiveButton("Cerrar",null).show();
+    private static final int UPDATE_SETTINGS=41;
+    private Updates updates;
+    private AboutDialog aboutDialog;
+    private boolean resumed;
+
+    @Override public Object onRetainNonConfigurationInstance() { return updates; }
+    @Override protected void onResume() {
+        super.onResume();
+        resumed=true;
+        updateChanged();
     }
+    @Override protected void onPause() { resumed=false;super.onPause(); }
+    @Override public void onWindowFocusChanged(boolean focused) {
+        super.onWindowFocusChanged(focused);
+        if (focused && updates!=null && updates.showNotice) updateChanged();
+    }
+    private void updateChanged() {
+        if (!resumed || isFinishing() || isDestroyed()) return;
+        if (aboutDialog==null && (updates.showing || (updates.showNotice && hasWindowFocus()))) about();
+        if (aboutDialog==null) return;
+        aboutDialog.render();
+        if (updates.openInstaller) {
+            updates.openInstaller=false;
+            if (getPackageManager().canRequestPackageInstalls()) launchInstaller();
+        }
+    }
+    private void about() {
+        if (aboutDialog!=null) return;
+        hideKeys();
+        updates.showNotice=false;
+        updates.showing=true;
+        aboutDialog=new AboutDialog();
+        aboutDialog.open();
+    }
+    private void launchInstaller() {
+        java.io.File apk=updates.verified;
+        if (apk==null || !apk.isFile()) {
+            updates.verified=null;
+            updates.message="El APK ya no está en la caché. Descárgalo de nuevo.";
+            updateChanged();
+            return;
+        }
+        try {
+            Uri uri=androidx.core.content.FileProvider.getUriForFile(this,getPackageName()+".updates",apk);
+            Intent install=new Intent(Intent.ACTION_VIEW)
+                .setDataAndType(uri,"application/vnd.android.package-archive")
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            if (player!=null) player.saveForUpdate();
+            startActivity(install);
+        } catch (ActivityNotFoundException | SecurityException | IllegalArgumentException e) {
+            updates.message="Android no pudo abrir el instalador. Revisa el permiso de instalación de Musica.";
+            updateChanged();
+        }
+    }
+
+    private final class AboutDialog {
+        final Dialog dialog=new Dialog(MainActivity.this);
+        final TextView status=text("",15,white,true);
+        final TextView detail=text("",14,muted,false);
+        final TextView action=button("",coral,ink);
+        final TextView later=button("Cerrar",0xff422943,white);
+        final ProgressBar progress=new ProgressBar(MainActivity.this,null,android.R.attr.progressBarStyleHorizontal);
+
+        void open() {
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            ScrollView scroll=new ScrollView(MainActivity.this);
+            LinearLayout sheet=column();pad(sheet,20,20);scroll.addView(sheet);
+            LinearLayout header=add(sheet,row(),F,60);
+            add(header,new ImageView(MainActivity.this),52,52).setImageResource(R.drawable.musica);
+            gap(header,12);
+            LinearLayout identity=add(header,column(),0,W,1);
+            add(identity,text("Acerca de Musica",20,white,true),F,W);
+            add(identity,text("by sp001",14,coral,true),F,W);
+            TextView version=add(sheet,text("Versión "+BuildConfig.VERSION_NAME+"  ·  Android ARM64",14,muted,false),F,W);
+            version.setSingleLine(false);pad(version,0,10);
+            gap(sheet,6);
+            LinearLayout card=add(sheet,column(),F,W);
+            card.setBackground(pill(0xff37253f,18));pad(card,14,14);
+            add(card,status,F,W).setSingleLine(false);
+            add(card,detail,F,W).setSingleLine(false);pad(detail,0,8);
+            add(card,progress,F,14);progress.setMax(100);
+            gap(card,6);
+            add(card,action,F,46).setOnClickListener(v->perform());
+            Switch automatic=add(sheet,new Switch(MainActivity.this),F,W);
+            automatic.setMinHeight(dp(58));
+            automatic.setText(R.string.update_startup);automatic.setTextColor(white);automatic.setTextSize(15);
+            automatic.setChecked(updates.automatic());
+            automatic.setOnCheckedChangeListener((v,on)->updates.automatic(on));
+            add(sheet,new View(MainActivity.this),F,1).setBackgroundColor(0xff493350);
+            gap(sheet,14);
+            add(sheet,text("Créditos y licencia",16,white,true),F,W);
+            TextView credits=add(sheet,text("Basado en Senthym de fabox-os.\nAudio en Rust con Media3, NewPipeExtractor y OkHttp.",14,muted,false),F,W);
+            credits.setSingleLine(false);pad(credits,0,6);
+            LinearLayout links=add(sheet,row(),F,44);
+            add(links,text("Licencia GPL-3.0",14,coral,true),0,F,1).setOnClickListener(v->license());
+            TextView source=add(links,text("Código fuente ↗",14,coral,true),0,F,1);
+            source.setGravity(Gravity.CENTER_VERTICAL|Gravity.END);
+            source.setOnClickListener(v->{
+                try { startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(UpdateClient.REPO))); }
+                catch (ActivityNotFoundException e) { toast("No se encontró un navegador."); }
+            });
+            gap(sheet,8);
+            add(sheet,later,F,46).setOnClickListener(v->dialog.dismiss());
+            dialog.setOnDismissListener(d->{
+                updates.showing=false;
+                updates.openInstaller=false;
+                aboutDialog=null;
+            });
+            dialog.setContentView(scroll);
+            dialog.getWindow().setBackgroundDrawable(pill(0xff281b31,26));
+            render();
+            dialog.show();
+            dialog.getWindow().setLayout(Math.min(dp(420),getResources().getDisplayMetrics().widthPixels-dp(28)),W);
+        }
+
+        void render() {
+            UpdateClient.Release next=updates.release;
+            boolean busy=updates.checking||updates.downloading;
+            progress.setVisibility(busy?View.VISIBLE:View.GONE);
+            progress.setIndeterminate(updates.checking);
+            progress.setProgress(updates.progress);
+            action.setEnabled(!busy);
+            action.setAlpha(busy?.7f:1f);
+            later.setText(next!=null ? "Luego" : "Cerrar");
+            String info;
+            if (updates.checking) {
+                status.setText(R.string.update_checking);
+                info="Consultando spcanales/Musica en GitHub.";
+                action.setText(R.string.update_wait);
+            } else if (next==null) {
+                status.setText(R.string.update_title);
+                info="Musica comprueba las versiones estables publicadas en GitHub.";
+                action.setText(R.string.update_check);
+            } else if (updates.downloading) {
+                status.setText(getString(R.string.update_progress,next.version,updates.progress));
+                info=updates.progress==100 ? "Comprobando el APK y su firma…" : "La reproducción puede continuar durante la descarga.";
+                action.setText(updates.progress==100 ? "Verificando…" : "Descargando…");
+            } else if (updates.verified!=null) {
+                status.setText(getString(R.string.update_verified,next.version));
+                boolean canInstall=getPackageManager().canRequestPackageInstalls();
+                info=canInstall ? "Confirma la actualización en Android. Después, abre Musica para retomar tu cola."
+                    : "En Ajustes, permite que Musica instale aplicaciones y vuelve aquí. Android te pedirá confirmar la actualización.";
+                action.setText(canInstall ? "Instalar actualización" : "Abrir ajustes de instalación");
+            } else {
+                status.setText(getString(R.string.update_available,next.version));
+                info=getString(R.string.update_details,next.size/1000000.0);
+                action.setText(updates.message==null ? "Actualizar" : "Reintentar descarga");
+            }
+            detail.setText(updates.message==null ? info : updates.message);
+        }
+
+        void perform() {
+            updates.message=null;
+            if (updates.release==null) { updates.check(false); return; }
+            if (updates.verified==null) { updates.download(); return; }
+            if (getPackageManager().canRequestPackageInstalls()) { launchInstaller(); return; }
+            try {
+                startActivityForResult(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:"+getPackageName())),UPDATE_SETTINGS);
+            } catch (ActivityNotFoundException | SecurityException e) {
+                updates.message="Busca «Instalar aplicaciones desconocidas» en Ajustes y elige Musica.";
+                render();
+            }
+        }
+    }
+
+    private void license() {
+        try (java.io.BufferedReader in=new java.io.BufferedReader(
+                new java.io.InputStreamReader(getAssets().open("LICENSE"),java.nio.charset.StandardCharsets.UTF_8))) {
+            StringBuilder license=new StringBuilder();
+            String line;
+            while ((line=in.readLine())!=null) license.append(line).append('\n');
+            new AlertDialog.Builder(this).setTitle("Licencia GNU GPL-3.0")
+                .setMessage(license.toString()).setPositiveButton("Cerrar",null).show();
+        } catch (java.io.IOException e) { toast("No se pudo abrir la licencia."); }
+    }
+
     private void options(Track item) {
         if(player==null||!player.queue.contains(item)) return;
         new AlertDialog.Builder(this).setTitle(item.title).setItems(new String[]{"Ajustar BPM","Quitar de la cola"},(d,i)->{

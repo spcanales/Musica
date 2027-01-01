@@ -1,4 +1,4 @@
-# Musica para Android · 1.5.4
+# Musica para Android · by sp001
 
 [Descargar Musica para Android](https://github.com/spcanales/Musica/releases/latest/download/Musica-android-arm64.apk) · [SHA-256](https://github.com/spcanales/Musica/releases/latest/download/Musica-android-arm64.apk.sha256)
 
@@ -12,6 +12,16 @@ Para teléfonos **ARM64 con Android 8.0 o posterior**. Abre el APK en el teléfo
 4. **DJ → Desactivar DJ** cancela la mezcla y recupera el orden de la cola. El reproductor mantiene la posición y guarda la cola entre sesiones.
 5. Pulsa el icono de **tres deslizadores** junto a DJ para ecualizar en tiempo real. Elige Rock, Hip hop, House, Pop, Jazz, Clásica, Acústica o Voz. Cada banda admite de −12 a +12 dB. Puedes desactivar el efecto sin perder la curva o pulsar **Restablecer** para volver a cero.
 
+## Actualizar desde Musica
+
+**Si tienes la 1.5.4**, instala el [APK de la 1.5.5](https://github.com/spcanales/Musica/releases/download/v1.5.5/Musica-android-arm64.apk) sobre la instalación anterior una vez. Conserva la cola, la posición y tus ajustes. Desde la 1.5.5 puedes actualizar dentro de la app. [Ver las capturas](../README.md#musica-155--actualizaciones-en-android).
+
+Al iniciar, Musica consulta en segundo plano la [última versión estable en GitHub](https://github.com/spcanales/Musica/releases/latest). Solo descarga el APK al pulsar **Actualizar**. Puedes elegir **Luego** y retomarlo al tocar el icono o el nombre de Musica. En **Acerca de Musica** también puedes desactivar **Buscar al iniciar** o pulsar **Buscar actualizaciones**.
+
+La app comprueba el tamaño, la suma SHA-256, la identidad del paquete, la firma, la arquitectura y la versión. Si aparece **Abrir ajustes de instalación**, permite la instalación desde Musica y vuelve a la app. Confirma la actualización en Android. Cuando termine, pulsa **Abrir** para recuperar la cola. El audio se interrumpe durante la instalación.
+
+El panel incluye **by sp001**, los créditos de Senthym y sus bibliotecas, un enlace al código fuente y el texto completo de la **GNU GPL-3.0** disponible sin conexión.
+
 ## Alcance
 
 - Audio local, enlaces directos HTTPS, listas M3U y audio HLS. Las listas de los proveedores se importan desde la primera página disponible. Los enlaces directos se guardan en la cola local. Evita pegar enlaces con secretos.
@@ -19,7 +29,7 @@ Para teléfonos **ARM64 con Android 8.0 o posterior**. Abre el APK en el teléfo
 - Dos reproductores [Media3](https://developer.android.com/media/media3/exoplayer) con precarga, controles multimedia y reproducción en segundo plano. El DJ espera a que la siguiente pista tenga audio preparado. Si falla el acceso a una pista, puede ser necesario reintentar.
 - El detector de tempo y el cálculo del inicio del fundido se comparten con escritorio en [Rust](../src/audio/beat.rs). La app mantiene el tono original. Busca el BPM más cercano entre las pistas analizadas y sigue el orden de la cola si no hay una estimación fiable. Limita el análisis a cinco pistas nuevas por turno y a 1 MiB de audio por pista remota, además de la precarga. El análisis HLS se limita a listas finitas sin cifrar.
 - Cada reproductor procesa audio PCM de 16 bits mono o estéreo con el [ecualizador de escritorio](../src/audio/eq_dsp.rs). Los filtros cambian en 15 ms, con memoria independiente por pista. Otros formatos de salida se reproducen sin ecualizar.
-- No incluye sincronización con el Mac, descargas sin conexión, recomendaciones ALS ni actualizador interno de Android.
+- No incluye sincronización con el Mac, descargas sin conexión ni recomendaciones ALS.
 
 ## Compilar
 
@@ -39,7 +49,7 @@ El [flujo de Actions](../.github/workflows/macos.yml) compila las cuatro platafo
 
 La firma usa un almacén PKCS12 con alias `musica` y la misma contraseña para el almacén y la clave. Configura los secretos de Actions `MUSICA_ANDROID_KEYSTORE` (archivo en Base64) y `MUSICA_ANDROID_PASSWORD`. El paso de firma verifica la huella pública de [signing.sha256](signing.sha256). Conserva una copia de seguridad privada de la clave y su contraseña. Cambiar de firma impediría actualizar instalaciones existentes.
 
-Para firmar localmente desde la raíz, coloca `release.p12` y `password` en una carpeta privada fuera del repositorio, indicada por `MUSICA_SIGN_DIR` (por defecto `~/.android/musica`). Ejecuta `bash android/sign.sh 1.5.4` con la versión compilada. Obtendrás `dist/Musica-android-arm64.apk` y su suma SHA-256.
+Para firmar localmente desde la raíz, coloca `release.p12` y `password` en una carpeta privada fuera del repositorio, indicada por `MUSICA_SIGN_DIR` (por defecto `~/.android/musica`). Ejecuta `bash android/sign.sh 1.5.5` con la versión compilada. Obtendrás `dist/Musica-android-arm64.apk` y su suma SHA-256.
 
 ## Pruebas
 
@@ -60,6 +70,6 @@ cd android
 adb reverse --remove tcp:18654
 ```
 
-El servidor local genera pulsos de 120, 80 y 122 BPM, una pista con retraso y segmentos HLS. Solo la variante de depuración admite HTTP en 127.0.0.1. Cuatro pruebas en línea consultan los dos catálogos y comprueban la reproducción de fragmentos de voz de la NASA. El resto prueba el fundido, el orden de la cola, el análisis de BPM, la reproducción en segundo plano, los perfiles guardados y la ganancia aplicada por los dos procesadores. La versión 1.5.4 se verificó en un Pixel 6a virtual con Android 16.
+El servidor local genera pulsos de 120, 80 y 122 BPM, una pista con retraso y segmentos HLS. Solo la variante de depuración admite HTTP en 127.0.0.1. Cuatro pruebas en línea consultan los dos catálogos y comprueban la reproducción de fragmentos de voz de la NASA. El resto prueba el fundido, el orden de la cola, el análisis de BPM, la reproducción en segundo plano, los perfiles guardados y la ganancia aplicada por los dos procesadores. Las pruebas del actualizador comprueban la selección de versiones, el origen del APK, la integridad de la descarga, el acceso a los archivos y la licencia incluida. La instalación completa se probó en un Pixel 6a virtual con Android 16, desde una compilación local anterior a la 1.5.4 hasta el APK de GitHub.
 
 Basado en [Senthym](https://github.com/fabox-os/Senthym) de fabox-os. [GPL-3.0](../LICENSE).

@@ -11,9 +11,31 @@
   <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y sumas SHA-256</a> · <a href="#macos">Mac con Apple Silicon</a> · <a href="packaging/debian/README.md">Guía para Debian</a> · <a href="android/README.md">Guía para Android</a></p>
 </div>
 
+## Musica 1.5.5 · Actualizaciones en Android
+
+La [versión 1.5.5](https://github.com/spcanales/Musica/releases/tag/v1.5.5) incorpora el actualizador de Android. Musica busca una versión estable en GitHub al iniciar y descarga el APK cuando pulsas **Actualizar**. Elige **Luego** para seguir escuchando.
+
+**Si tienes Android 1.5.4**, [instala el APK de la 1.5.5](https://github.com/spcanales/Musica/releases/download/v1.5.5/Musica-android-arm64.apk) sobre la app actual una vez, sin desinstalarla. A partir de la 1.5.5 podrás actualizar desde Musica.
+
+1. Toca el icono o el nombre de **Musica** para abrir **Acerca de Musica**. Desde ahí puedes pulsar **Buscar actualizaciones** o desactivar **Buscar al iniciar**.
+2. Pulsa **Actualizar**. Musica comprueba el tamaño, la suma SHA-256, la versión, el identificador del paquete, la arquitectura ARM64 y la firma del APK.
+3. Si Android solicita autorización, pulsa **Abrir ajustes de instalación**, permite la instalación desde Musica y vuelve a la app. Confirma la actualización y pulsa **Abrir**. La reproducción se interrumpe durante la instalación y se conservan la cola, la posición y los ajustes del DJ y del ecualizador.
+
+<p align="center">
+  <a href="assets/android-actualizacion.png"><img src="assets/android-actualizacion.png" width="31%" alt="Musica muestra una actualización disponible y permite elegir Actualizar o Luego"></a>
+  <a href="assets/android-verificacion.png"><img src="assets/android-verificacion.png" width="31%" alt="APK verificado y acceso al permiso de instalación de Android"></a>
+  <a href="assets/android-acerca.png"><img src="assets/android-acerca.png" width="31%" alt="Acerca de Musica con la versión instalada, la búsqueda al iniciar y los créditos"></a>
+</p>
+
+*Capturas de las pruebas del actualizador en Android 16 con compilaciones preliminares.*
+
+**Acerca de Musica** también muestra **by sp001**, los créditos de Senthym de fabox-os y las bibliotecas utilizadas. Puedes abrir el código fuente y leer la licencia GNU GPL-3.0 completa sin conexión.
+
+**En Mac y Debian**, abre **Ajustes → Acerca de Musica → Buscar actualizaciones** y pulsa **Actualizar y reiniciar**. En Debian, confirma la instalación cuando te lo pida el escritorio.
+
 ## Musica para Android
 
-En un teléfono **ARM64 con Android 8.0 o posterior**, [descarga el APK](https://github.com/spcanales/Musica/releases/latest/download/Musica-android-arm64.apk) y ábrelo para instalar Musica. Para actualizar, instala el siguiente APK sobre la versión anterior. Si probaste la alpha, la versión publicada se instala por separado.
+En un teléfono **ARM64 con Android 8.0 o posterior**, [descarga el último APK](https://github.com/spcanales/Musica/releases/latest/download/Musica-android-arm64.apk) y ábrelo para instalar Musica. Si probaste la alpha, la versión publicada se instala por separado.
 
 <p align="center">
   <a href="assets/android-mezcla.png"><img src="assets/android-mezcla.png" width="31%" alt="Musica en Android mezclando dos pistas en la cola"></a>
@@ -57,7 +79,7 @@ Esta versión corrige tres problemas en Debian.
 
 Si la 1.5.2 no muestra el diálogo de autorización, consulta la [guía de Debian](packaging/debian/README.md#actualizaciones) o instala el paquete de arriba una vez para incorporar la corrección.
 
-## Actualizaciones desde la app
+## Actualizaciones desde la app en Mac y Debian
 
 Al iniciar, Musica busca en segundo plano la última versión estable de GitHub. Si hay una nueva para tu equipo, muestra la versión y el tamaño de la descarga.
 
@@ -231,8 +253,8 @@ Cada release incluye `Musica-arm64.zip`, `Musica-linux-amd64.deb`, `Musica-linux
 Para publicar desde el commit actual, sustituye el número de ejemplo por la versión nueva y envía el tag.
 
 ```sh
-git tag v1.5.5
-git push origin v1.5.5
+git tag v1.5.6
+git push origin v1.5.6
 ```
 
 También se admiten tags sin la `v`. Los sufijos como `-beta.1` y `-rc.1` crean versiones preliminares. Para probar la compilación sin publicar, selecciona **Actions → Musica para macOS, Debian y Android → Run workflow**. Marca **Compilar solo el APK para Android** para omitir Mac y Debian. Los instaladores generados quedan disponibles como artefactos durante siete días.

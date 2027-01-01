@@ -1,6 +1,6 @@
 [package]
 name = "musica"
-version = "1.5.4"
+version = "1.5.5"
 edition = "2021"
 license = "GPL-3.0-only"
 description = "Musica, reproductor para macOS y Linux basado en Senthym de fabox-os."

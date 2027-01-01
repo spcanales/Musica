@@ -1,0 +1,11 @@
+<resources>
+    <string name="update_startup">Buscar al iniciar</string>
+    <string name="update_checking">Buscando actualizaciones…</string>
+    <string name="update_wait">Buscando…</string>
+    <string name="update_title">Actualizaciones</string>
+    <string name="update_check">Buscar actualizaciones</string>
+    <string name="update_progress">Musica %1$s  ·  %2$d %%</string>
+    <string name="update_verified">Musica %1$s verificada</string>
+    <string name="update_available">Musica %1$s disponible</string>
+    <string name="update_details">Descarga de GitHub · %1$.1f MB. Al confirmar la instalación se cerrará Musica. Tu cola y tus ajustes se conservan.</string>
+</resources>

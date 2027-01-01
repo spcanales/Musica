@@ -37,6 +37,7 @@ android {
     packaging { resources.excludes += ['META-INF/DEPENDENCIES','META-INF/versions/9/OSGI-INF/MANIFEST.MF'] }
 }
 dependencies {
+    implementation 'androidx.core:core:1.8.0'
     implementation 'androidx.media3:media3-exoplayer:1.8.0'
     implementation 'androidx.media3:media3-exoplayer-hls:1.8.0'
     implementation 'androidx.annotation:annotation:1.9.1'
@@ -47,6 +48,14 @@ dependencies {
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
 }
 
+// Keep a single, offline copy of the project's license in the APK.
+def licenseDir = layout.buildDirectory.dir('generated/license')
+tasks.register('licenseAssets', Sync) {
+    from('../../LICENSE')
+    into(licenseDir)
+}
+android.sourceSets.main.assets.srcDir(licenseDir)
+
 def mixOut = layout.buildDirectory.dir('mix')
 android.sourceSets.main.jniLibs.srcDir(mixOut.map { it.dir('jni') })
 tasks.register('buildMix', Exec) {
@@ -55,4 +64,4 @@ tasks.register('buildMix', Exec) {
     commandLine 'bash', '../native/build.sh', mixOut.get().asFile.absolutePath,
         new File(android.sdkDirectory, "ndk/${android.ndkVersion}").absolutePath
 }
-tasks.named('preBuild').configure { dependsOn 'buildMix' }
+tasks.named('preBuild').configure { dependsOn 'buildMix', 'licenseAssets' }

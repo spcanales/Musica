@@ -172,6 +172,10 @@ public final class Playback extends Service {
         handler.post(tick);
         return true;
     }
+    void saveForUpdate() {
+        save();
+        tone.save();
+    }
     private void save() {
         if (prefs == null) return;
         JSONArray items = new JSONArray();
