@@ -94,7 +94,7 @@ final class Mix {
         MediaExtractor extractor = new MediaExtractor();
         MediaCodec codec = null;
         try {
-            if (audio.url.startsWith("content:")) extractor.setDataSource(context, Uri.parse(audio.url), null);
+            if (audio.url.startsWith("content:") || audio.url.startsWith("file:")) extractor.setDataSource(context, Uri.parse(audio.url), null);
             else extractor.setDataSource(new Probe(audio,cancelled));
             int stream = -1;
             for (int i = 0; i < extractor.getTrackCount(); i++) {

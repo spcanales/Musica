@@ -19,13 +19,21 @@
 Necesitas un **iPhone con iOS 17 o posterior**, un Mac con Apple Silicon, Xcode y una cuenta de Apple. El ZIP incluye el motor Rust compilado para iPhone y simulador. La app se firma con tu cuenta al instalarla desde Xcode.
 
 <p align="center">
-  <a href="assets/ios-home.png"><img src="assets/ios-home.png" width="23%" alt="Inicio de Musica con búsqueda en YouTube Music y SoundCloud"></a>
-  <a href="assets/ios-native.png"><img src="assets/ios-native.png" width="23%" alt="Cola de prueba con selección de 122 BPM para mezclar desde 120 BPM"></a>
-  <a href="assets/ios-dj.png"><img src="assets/ios-dj.png" width="23%" alt="Ajustes de duración y fundido del modo DJ"></a>
-  <a href="assets/ios-eq.png"><img src="assets/ios-eq.png" width="23%" alt="Ecualizador de siete bandas y ocho perfiles"></a>
+  <a href="assets/ios-autocomplete.png"><img src="assets/ios-autocomplete.png" width="23%" alt="Búsqueda de artistas y canciones mientras escribes"></a>
+  <a href="assets/ios-discovery.png"><img src="assets/ios-discovery.png" width="23%" alt="Sugerencias de una playlist con botones para escuchar y añadir"></a>
+  <a href="assets/ios-offline.png"><img src="assets/ios-offline.png" width="23%" alt="Cola con descargas guardadas y pendientes en iOS"></a>
+  <a href="assets/ios-eq.png"><img src="assets/ios-eq.png" width="23%" alt="Ecualizador de siete bandas"></a>
 </p>
 
-*Inicio, cola, modo DJ y ecualizador en un iPhone 17 Pro simulado con iOS 26.5.*
+*Capturas del simulador de iPhone. Las pistas de demostración usan pulsos de prueba.*
+
+### Novedades móviles
+
+- **Buscar** sugiere artistas y canciones mientras escribes. Cambia de catálogo o vuelve a la cola mientras escuchas.
+- **Listas** permite crear, guardar la cola, renombrar, reordenar y marcar favoritas con el corazón. Cada lista conserva su orden aunque actives el modo aleatorio.
+- **Sugerencias** combina artistas de tus listas y resultados del catálogo mediante ALS para feedback implícito. Toca una canción para escucharla sin agregarla. **+** la guarda y **×** recupera la reproducción anterior.
+- **Descargas** guarda audio autorizado de enlaces HTTPS directos. Usa la flecha para descargar, el indicador de progreso para cancelar y la marca de verificación para eliminar la copia local. En pistas de YouTube Music y SoundCloud, el icono de enlace permite asociar un archivo autorizado que tú proporciones. Los enlaces de streaming de ambos catálogos quedan excluidos de las descargas.
+- **Reproductor compacto**, aleatorio, repetición de una canción o de toda la lista y precarga de la pista siguiente.
 
 ### Instalar en el iPhone
 
@@ -34,9 +42,21 @@ Necesitas un **iPhone con iOS 17 o posterior**, un Mac con Apple Silicon, Xcode 
 3. En Xcode selecciona el proyecto y el destino **Musica → Signing & Capabilities**. Activa **Automatically manage signing** y elige tu **Personal Team**. Si falta tu cuenta, añádela en **Xcode → Settings → Apple Accounts**. Si el identificador ya está ocupado, usa uno propio.
 4. Selecciona tu iPhone como destino y pulsa **⌘R**. Para actualizar, instala el nuevo proyecto con el mismo equipo e identificador.
 
-El DJ mezcla archivos locales y enlaces directos compatibles. La app detecta el BPM de archivos locales y permite ajustarlo en la cola. El ecualizador funciona con archivos y audio progresivo compatible. YouTube y SoundCloud usan sus reproductores web, se pausan en segundo plano y quedan fuera de la mezcla y la ecualización.
+El modo DJ mezcla archivos locales, descargas y enlaces de audio nativo compatibles. El ecualizador procesa audio PCM compatible. El proyecto estándar incluye los reproductores web de los catálogos. YouTube se pausa al salir de Musica. La continuidad de SoundCloud depende de iOS y del servicio.
+
+El ZIP también incluye los archivos para preparar la [edición nativa experimental de iPhone](ios/README.md#edición-nativa-de-desarrollo-para-iphone). Usa AVPlayer para pistas compatibles de YouTube Music y SoundCloud y permite escuchar con la pantalla bloqueada. Requiere preparar el proyecto en el Mac y firmarlo para el dispositivo.
 
 La edición de iOS se añadió a la [release 1.5.5](https://github.com/spcanales/Musica/releases/tag/v1.5.5) después de crear el tag. En esa release elige **Musica-iOS-Xcode.zip**. El archivo **Source code** generado por GitHub corresponde al tag original.
+
+### Android · nuevas funciones en el código fuente
+
+La [versión de Android del repositorio](android/README.md) incorpora las mejoras móviles anteriores. Las capturas corresponden al emulador de Android. El APK publicado con la 1.5.5 conserva las funciones de su lanzamiento original.
+
+<p align="center">
+  <a href="assets/android-search.png"><img src="assets/android-search.png" width="31%" alt="Búsqueda con autocompletado en Android"></a>
+  <a href="assets/android-playlist.png"><img src="assets/android-playlist.png" width="31%" alt="Lista con escucha previa y recomendaciones en Android"></a>
+  <a href="assets/android-offline.png"><img src="assets/android-offline.png" width="31%" alt="Estado de descarga, favoritos y controles de reproducción en Android"></a>
+</p>
 
 ## Musica 1.5.5 · Actualizaciones en Android
 

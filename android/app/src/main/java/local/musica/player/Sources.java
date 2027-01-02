@@ -109,6 +109,21 @@ final class Sources {
     }
 
     // Only page URLs, never a resolved URL, are exposed to the saved queue.
+    static List<Track> related(Track seed,boolean sc) throws Exception {
+        StreamExtractor stream=(sc?ServiceList.SoundCloud:ServiceList.YouTube).getStreamExtractor(seed.url);
+        stream.fetchPage();
+        List<Track> tracks=new ArrayList<>();
+        InfoItemsCollector<?,?> related=stream.getRelatedItems();
+        if(related!=null)for(InfoItem row:related.getItems()){
+            if(row instanceof StreamInfoItem)tracks.add(item((StreamInfoItem)row));
+        }
+        return tracks;
+    }
+
+    static List<String> phrases(String q,boolean sc) throws Exception {
+        return (sc?ServiceList.SoundCloud:ServiceList.YouTube).getSuggestionExtractor().suggestionList(q);
+    }
+
     static List<Track> search(String term, boolean sc) throws Exception {
         List<Track> result = new ArrayList<>();
         if (accepts(term)) {

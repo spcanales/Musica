@@ -74,7 +74,9 @@ struct EqualizerPanel: View {
         Toggle(isOn: $model.library.eq) {
           Label("Ecualizador", systemImage: "slider.vertical.3").font(.title2.bold())
         }.onChange(of: model.library.eq) { model.applyEQ() }
-        if model.song?.provider != nil || model.song?.hls == true {
+        if model.web != nil || model.song?.hls == true
+          || (model.song?.provider == .soundCloud && !model.applyingEQ)
+        {
           Text(
             "El ecualizador se aplica a archivos y audio directo compatible. No modifica los reproductores web ni HLS."
           ).font(.footnote).foregroundStyle(Color.dim)
@@ -145,6 +147,7 @@ struct EqualizerPanel: View {
 }
 
 struct About: View {
+  let model: Player
   @Environment(\.dismiss) private var dismiss
   var body: some View {
     NavigationStack {
@@ -159,9 +162,25 @@ struct About: View {
             ).font(.caption)
           }
         }
+        #if MUSICA_NATIVE_YT
+          Section("Prueba de audio") {
+            NavigationLink {
+              ApolloView(model: model)
+            } label: {
+              Label("Probar con Apollo 11", systemImage: "waveform")
+            }
+            Text(
+              "Pausa la pista actual y reproduce un fragmento de voz de la NASA con yt-dlp y Rust. Las pistas compatibles de YouTube Music también usan este motor."
+            )
+            .font(.footnote)
+          }
+        #endif
         Section("Reproducción") {
           Text(
-            "Para mezclar, importa archivos o pega enlaces HTTPS de audio. En YouTube Music y SoundCloud abre una pista y toca Añadir. La reproducción web requiere conexión y depende del proveedor."
+            "El corazón guarda la pista en Tus me gusta. Contrae el reproductor con la flecha y toca la carátula para volver a ampliarlo. Con DJ activo se suspenden el orden aleatorio y la repetición."
+          )
+          Text(
+            "Para mezclar, importa archivos o pega enlaces HTTPS de audio. Toca un resultado para reproducirlo o pulsa + para añadirlo a la cola. Puedes seguir buscando mientras suena. SoundCloud puede seguir sonando con la pantalla bloqueada. Cuando se usa el reproductor web de YouTube, la reproducción se pausa al salir. Usa «Abrir en YouTube Music» para escuchar en la app oficial con Premium."
           )
           Text("Esta edición de desarrollo se instala y actualiza con Xcode.")
         }.font(.subheadline)

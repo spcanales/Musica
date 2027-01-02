@@ -12,8 +12,12 @@
 		3D4077EB894A929D0287FC71 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0A783CC9C0B09349760F9B69 /* Assets.xcassets */; };
 		64C266A3A8914266FF4F8883 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = CA0B073ABF3B32F7510976B8 /* LICENSE */; };
 		A1CA2640CB21AB2748116572 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A959835975817FEB688ED2C /* Library.swift */; };
+		5D2449B78E674383B1702E75 /* Downloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA018D58F2F48BC81102231 /* Downloads.swift */; };
 		A48586C53067A115427A043E /* Player.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8E86FE3F325A9B6DC1751E /* Player.swift */; };
 		B97813007E64396B84CF9B88 /* Audio.c in Sources */ = {isa = PBXBuildFile; fileRef = 5F78067F9725E0909BED2CA9 /* Audio.c */; };
+		F39209374A124D248CD9E000 /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B850919D5F8C440584AF33D2 /* Catalog.swift */; };
+		4AA9D5297DE348C5981BD403 /* Playlists.swift in Sources */ = {isa = PBXBuildFile; fileRef = 778EFDB403B24FAE98335FCE /* Playlists.swift */; };
+		25865AC781234841A799D231 /* Discovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10DA5AA104DC44BE9B3A63CA /* Discovery.swift */; };
 		BD3A0F700C1956426C598C03 /* Providers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43CC54F0D5383C94013F75CE /* Providers.swift */; };
 		C95BD2FC35F1874113875C08 /* SimulatorCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CF4DB5561B8BC49B5FF3EBF /* SimulatorCheck.swift */; };
 		D1879B771C7452078FDAE1C4 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2027FCB70E4A951CB2FB6F2 /* Foundation.framework */; };
@@ -25,7 +29,11 @@
 		1CF4DB5561B8BC49B5FF3EBF /* SimulatorCheck.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SimulatorCheck.swift; sourceTree = "<group>"; };
 		229252712BB8B5419C1B0046 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		2A959835975817FEB688ED2C /* Library.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+		BBA018D58F2F48BC81102231 /* Downloads.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Downloads.swift; sourceTree = "<group>"; };
 		346A0C242FE0CD997B32D802 /* Musica.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Musica.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B850919D5F8C440584AF33D2 /* Catalog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Catalog.swift; sourceTree = "<group>"; };
+		778EFDB403B24FAE98335FCE /* Playlists.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Playlists.swift; sourceTree = "<group>"; };
+		10DA5AA104DC44BE9B3A63CA /* Discovery.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Discovery.swift; sourceTree = "<group>"; };
 		43CC54F0D5383C94013F75CE /* Providers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Providers.swift; sourceTree = "<group>"; };
 		5AC25B657E15334C876302E8 /* DSP.rs */ = {isa = PBXFileReference; includeInIndex = 1; path = DSP.rs; sourceTree = "<group>"; };
 		5F78067F9725E0909BED2CA9 /* Audio.c */ = {isa = PBXFileReference; includeInIndex = 1; path = Audio.c; sourceTree = "<group>"; };
@@ -53,9 +61,13 @@
 			isa = PBXGroup;
 			children = (
 				2A959835975817FEB688ED2C /* Library.swift */,
+				BBA018D58F2F48BC81102231 /* Downloads.swift */,
 				0D18E84AD11F6E9A295F5ED0 /* MusicaApp.swift */,
 				A7937B8687EED69A8C5EE9A5 /* Panels.swift */,
 				DB8E86FE3F325A9B6DC1751E /* Player.swift */,
+				B850919D5F8C440584AF33D2 /* Catalog.swift */,
+				778EFDB403B24FAE98335FCE /* Playlists.swift */,
+				10DA5AA104DC44BE9B3A63CA /* Discovery.swift */,
 				43CC54F0D5383C94013F75CE /* Providers.swift */,
 				1CF4DB5561B8BC49B5FF3EBF /* SimulatorCheck.swift */,
 			);
@@ -213,9 +225,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1CA2640CB21AB2748116572 /* Library.swift in Sources */,
+				5D2449B78E674383B1702E75 /* Downloads.swift in Sources */,
 				0DB34ED9D50A586E2E636AE2 /* MusicaApp.swift in Sources */,
 				1FBA8EBAA093C6EE96863598 /* Panels.swift in Sources */,
 				A48586C53067A115427A043E /* Player.swift in Sources */,
+				F39209374A124D248CD9E000 /* Catalog.swift in Sources */,
+				4AA9D5297DE348C5981BD403 /* Playlists.swift in Sources */,
+				25865AC781234841A799D231 /* Discovery.swift in Sources */,
 				BD3A0F700C1956426C598C03 /* Providers.swift in Sources */,
 				C95BD2FC35F1874113875C08 /* SimulatorCheck.swift in Sources */,
 				B97813007E64396B84CF9B88 /* Audio.c in Sources */,

@@ -66,6 +66,95 @@ public class PlayerTest {
         fail(title+" timeout, "+msg[0]);
     }
 
+
+    private void snapshot(String name) throws Exception {
+        if(!"yes".equals(InstrumentationRegistry.getArguments().getString("screenshots")))return;
+        test.waitForIdleSync();
+        Thread.sleep(750);
+        android.graphics.Bitmap bitmap=test.getUiAutomation().takeScreenshot();
+        try(java.io.FileOutputStream out=context.openFileOutput(name+".png",Context.MODE_PRIVATE)){
+            assertTrue(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,out));
+        }finally{bitmap.recycle();}
+    }
+
+    @Test public void offlineCollection() throws Exception {
+        String server="http://127.0.0.1:18654/";
+        assertFalse(Offline.allowed("https://music.youtube.com/watch?v=test"));
+        assertFalse(Offline.allowed("https://soundcloud.com/nasa/test"));
+        assertFalse(Offline.allowed("https://example.org/audio.m3u8"));
+        assertFalse(Offline.allowed("https://user:pass@example.org/data.wav"));
+        Track a=new Track("https://example.invalid/track.wav","Horizonte","Musica · Demo","",21000);
+        Track b=new Track(server+"pulse1.wav","Brisa","Musica · Demo","",21000);
+        Track c=new Track(server+"pulse2.wav","La bahía","Musica · Demo","",21000);
+        Track d=new Track(server+"pulse0.wav","Días de verano","Musica · Demo","",21000);
+        CollectionsStore.Playlist[] p={null};
+        test.runOnMainSync(()->{
+            player.configure(false,60,6);
+            player.modes(false,0,false);
+            player.offline.remove(a);
+            player.offline.start(a,server+"slow.wav");
+            player.offline.cancel(a);
+            player.offline.start(a,server+"pulse0.wav");
+            player.offline.start(c,c.url);
+            player.add(Arrays.asList(a,c,b,d),false);
+            p[0]=player.library.create("En movimiento",Arrays.asList(a,c));
+            assertNotNull(p[0]);
+            assertFalse(p[0].add(a));
+            assertNull(player.library.create("EN MOVIMIENTO",Collections.emptyList()));
+            player.favorite(b);
+            player.favorite(b);
+            assertTrue(player.library.favorites.tracks.isEmpty());
+        });
+        await("copias locales",15,()->player.offline.file(a)!=null&&player.offline.file(c)!=null);
+        test.runOnMainSync(()->player.playList(p[0],a));
+        await("pista sin origen accesible",10,()->player.position()>500);
+        test.runOnMainSync(()->{player.toggle();assertEquals(4,player.queue.size());});
+        snapshot("android-offline");
+        long[] pos={0};
+        test.runOnMainSync(()->{
+            pos[0]=player.position();
+            activity.showList(p[0]);
+        });
+        test.waitForIdleSync();
+        test.runOnMainSync(()->player.listen(b));
+        await("escucha previa",8,()->player.preview&&player.position()>350);
+        test.runOnMainSync(()->{
+            player.listen(b);assertFalse(player.playing);
+            assertEquals(2,p[0].tracks.size());
+            assertEquals(4,player.queue.size());
+        });
+        snapshot("android-playlist");
+        test.runOnMainSync(()->{
+            assertTrue(p[0].add(b));player.editList(p[0]);
+            assertEquals(3,new CollectionsStore(context.getSharedPreferences("player",0)).lists.get(p[0].id).tracks.size());
+            activity.closeLists();
+            player.endPreview(true);
+            assertSame(a,player.current);assertFalse(player.playing);assertEquals(pos[0],player.position());
+            player.modes(false,2,false);assertSame(a,player.upcoming());
+            player.modes(false,1,false);assertSame(c,player.upcoming());
+            player.modes(true,0,true);assertNotNull(player.upcoming());
+            player.modes(false,0,false);
+            player.library.lists.remove(p[0].id);player.editList(p[0]);
+            player.offline.remove(a);player.offline.remove(c);
+            assertNull(player.offline.file(a));
+            assertEquals(4,player.queue.size());
+        });
+    }
+    @Test public void playlistRanking() {
+        Track seed=new Track("https://example.org/a.mp3","Horizonte","Luz","",0);
+        Track duplicate=new Track("https://example.org/b.mp3","Horizonte (Audio)","Luz","",0);
+        Track more=new Track("https://example.org/c.mp3","Otra pista","Luz","",0);
+        Track neighbor=new Track("https://example.org/d.mp3","Brisa","Mar","",0);
+        CollectionsStore.Playlist a=new CollectionsStore.Playlist("a","Lista");
+        CollectionsStore.Playlist b=new CollectionsStore.Playlist("b","Otra");
+        a.add(seed);b.add(seed);b.add(neighbor);
+        CollectionsStore.Picks picks=new CollectionsStore.Picks(a,Arrays.asList(a,b),Arrays.asList(duplicate,more,more),0);
+        List<Track> result=picks.load();
+        assertEquals(2,result.size());
+        assertTrue(result.contains(more)&&result.contains(neighbor));
+        assertTrue(picks.model.fit().get("luz")>0);
+    }
+
     @Test public void profilesAndPreferences() {
         assertArrayEquals(new int[]{90,180,400,1000,2500,5500,10000}, Tone.HZ);
         assertEquals(Arrays.asList("Rock","Hip hop","House","Pop","Jazz","Clásica","Acústica","Voz"), Tone.names);

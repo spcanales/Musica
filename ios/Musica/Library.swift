@@ -5,14 +5,6 @@ enum Provider: String, Codable, CaseIterable, Identifiable {
   case youtube = "YouTube Music"
   case soundCloud = "SoundCloud"
   var id: String { rawValue }
-  func search(_ text: String) -> URL {
-    var c = URLComponents(
-      string: self == .youtube
-        ? "https://music.youtube.com/search" : "https://soundcloud.com/search/sounds")!
-    c.queryItems = [URLQueryItem(name: "q", value: text)]
-    return c.url!
-  }
-
   static func match(_ url: URL) -> Provider? {
     let host = url.host?.lowercased() ?? ""
     if ["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be"]
@@ -58,6 +50,7 @@ struct Song: Identifiable, Codable, Equatable, Sendable {
   var title: String
   var artist: String
   var source: String
+  var artwork: URL?
   var local = false
   var bpm: Float = 0
   var phase: Float = -1
@@ -65,7 +58,9 @@ struct Song: Identifiable, Codable, Equatable, Sendable {
   var analyzed = false
   static var folder: URL {
     #if DEBUG && targetEnvironment(simulator)
-      if ProcessInfo.processInfo.environment["MUSICA_TEST"] != nil {
+      if ProcessInfo.processInfo.environment["MUSICA_TEST"] != nil
+        || ProcessInfo.processInfo.environment["MUSICA_PANEL"] != nil
+      {
         return URL.temporaryDirectory.appending(path: "TestAudio")
       }
     #endif
@@ -75,6 +70,20 @@ struct Song: Identifiable, Codable, Equatable, Sendable {
     local ? Self.folder.appending(path: source) : URL(string: source)!
   }
   var provider: Provider? { local ? nil : Provider.match(url) }
+  var streamKey: String? {
+    if provider == .soundCloud, url.host != "on.soundcloud.com", url.pathComponents.count == 3 {
+      return "sc:/" + url.pathComponents.dropFirst().joined(separator: "/")
+    }
+    return Provider.videoID(url)
+  }
+  @MainActor var nativePlayback: Bool {
+    if Downloads.shared.file(self) != nil { return true }
+    #if MUSICA_NATIVE_YT
+      return provider == nil || streamKey != nil
+    #else
+      return provider == nil
+    #endif
+  }
   var hls: Bool { url.pathExtension.lowercased() == "m3u8" }
   var subtitle: String {
     artist.isEmpty
@@ -166,7 +175,74 @@ struct Song: Identifiable, Codable, Equatable, Sendable {
   }
 }
 
+struct Playlist: Identifiable, Codable {
+  var id = UUID()
+  var name: String
+  var songs: [Song] = []
+}
+
 struct Library: Codable {
+  enum RepeatMode: String, Codable {
+    case off, all, one
+    var next: Self { self == .off ? .all : self == .all ? .one : .off }
+    var label: String {
+      switch self {
+      case .off: "Sin repetición"
+      case .all: "Repetir lista"
+      case .one: "Repetir canción"
+      }
+    }
+  }
+
+  // Optional storage keeps libraries from earlier builds decodable.
+  private var savedLists: [Playlist]?
+  var favoritesID: UUID?
+  var favorites: Playlist? { playlists.first { $0.id == favoritesID } }
+  var repeatMode: RepeatMode?
+  private var shuffled: [UUID]?
+  var shuffle: Bool { shuffled != nil }
+  var compactPlayer: Bool?
+  var listID: UUID?
+  var playlists: [Playlist] {
+    get { savedLists ?? [] }
+    set { savedLists = newValue }
+  }
+  var activeList: Playlist? { playlists.first { $0.id == listID } }
+  var order: [Song] { activeList?.songs ?? queue }
+  // Store the sequence once so preloading, skip and previous all agree. Never reorder the list.
+  var playbackOrder: [Song] {
+    guard !dj, let shuffled else { return order }
+    let tracks = order
+    var remaining = Dictionary(uniqueKeysWithValues: tracks.map { ($0.id, $0) })
+    let planned = shuffled.compactMap { remaining.removeValue(forKey: $0) }
+    return planned + tracks.filter { remaining[$0.id] != nil }
+  }
+  mutating func setShuffle(_ enabled: Bool, startingAt first: UUID?) {
+    guard enabled else {
+      shuffled = nil
+      return
+    }
+    let ids = order.map(\.id).filter { $0 != first }.shuffled()
+    shuffled = [first].compactMap { $0 } + ids
+  }
+  func references(_ file: String) -> Bool {
+    queue.contains { $0.local && $0.source == file }
+      || playlists.contains { list in list.songs.contains { $0.local && $0.source == file } }
+  }
+  mutating func updateTrack(_ song: Song, with update: (inout Song) -> Void) {
+    for i in queue.indices where queue[i].local == song.local && queue[i].source == song.source {
+      update(&queue[i])
+    }
+    guard var lists = savedLists else { return }
+    for i in lists.indices {
+      for j in lists[i].songs.indices
+      where lists[i].songs[j].source == song.source && lists[i].songs[j].local == song.local {
+        update(&lists[i].songs[j])
+      }
+    }
+    savedLists = lists
+  }
+
   var queue: [Song] = []
   var current: UUID?
   var position = 0.0
@@ -175,20 +251,25 @@ struct Library: Codable {
   var fade = 6.0
   var eq = false
   var gains: [Int8] = Array(repeating: 0, count: 7)
-  var song: Song? { queue.first { $0.id == current } }
-  var index: Int? { queue.firstIndex { $0.id == current } }
+  var song: Song? { order.first { $0.id == current } }
+  var index: Int? { order.firstIndex { $0.id == current } }
   var crossfade: Double { min(clip / 2, fade) }
 
-  func next(played: Set<UUID>) -> Song? {
-    guard let index, let song else { return queue.first }
-    guard dj && song.provider == nil else {
-      return index + 1 < queue.count ? queue[index + 1] : nil
+  @MainActor func next(played: Set<UUID>, manual: Bool = false) -> Song? {
+    let queue = playbackOrder
+    guard let index = queue.firstIndex(where: { $0.id == current }), let song else {
+      return queue.first
+    }
+    guard dj && song.nativePlayback else {
+      if !dj && !manual && repeatMode == .one { return song }
+      if index + 1 < queue.count { return queue[index + 1] }
+      return !dj && repeatMode == .all ? queue.first : nil
     }
     let order = Array(queue.dropFirst(index + 1)) + Array(queue.prefix(index))
     let rest = order.filter { !played.contains($0.id) }
     let choices = rest.isEmpty ? order : rest
     guard song.bpm > 0 else { return choices.first }
-    return choices.filter { $0.provider == nil && $0.bpm > 0 }.min {
+    return choices.filter { $0.nativePlayback && $0.bpm > 0 }.min {
       abs($0.bpm - song.bpm) < abs($1.bpm - song.bpm)
     } ?? choices.first
   }
@@ -213,8 +294,15 @@ struct Library: Codable {
   }
 
   static var path: URL {
+    #if DEBUG && MUSICA_NATIVE_YT
+      if ProcessInfo.processInfo.environment["MUSICA_VOICE_QA"] == "1" {
+        return URL.temporaryDirectory.appending(path: "VoiceLibrary.json")
+      }
+    #endif
     #if DEBUG && targetEnvironment(simulator)
-      if ProcessInfo.processInfo.environment["MUSICA_TEST"] != nil {
+      if ProcessInfo.processInfo.environment["MUSICA_TEST"] != nil
+        || ProcessInfo.processInfo.environment["MUSICA_PANEL"] != nil
+      {
         return URL.temporaryDirectory.appending(path: "TestLibrary.json")
       }
     #endif
@@ -223,15 +311,28 @@ struct Library: Codable {
     return dir.appending(path: "musica.json")
   }
   static func load() -> Library {
+    func valid(_ tracks: [Song]) -> Bool {
+      tracks.count <= 500 && Set(tracks.map(\.id)).count == tracks.count
+        && tracks.allSatisfy { song in
+          if song.local {
+            return !song.source.isEmpty && !song.source.contains("/") && song.source != ".."
+              && song.source != "."
+          }
+          guard let url = URL(string: song.source) else { return false }
+          return (try? Song.remote(url)) != nil
+        }
+    }
     guard let data = try? Data(contentsOf: path),
-      let result = try? JSONDecoder().decode(Library.self, from: data),
-      result.gains.count == 7, result.queue.count <= 500,
-      result.queue.allSatisfy({ song in
-        if song.local { return !song.source.contains("/") && song.source != ".." }
-        guard let url = URL(string: song.source) else { return false }
-        return (try? Song.remote(url)) != nil
-      })
+      var result = try? JSONDecoder().decode(Library.self, from: data),
+      result.gains.count == 7, valid(result.queue)
     else { return Library() }
+    var ids = Set<UUID>()
+    result.playlists = result.playlists.filter { valid($0.songs) && ids.insert($0.id).inserted }
+    if result.activeList?.songs.isEmpty != false { result.listID = nil }
+    if result.song == nil {
+      result.current = result.order.first?.id
+      result.position = 0
+    }
     return result
   }
   func save() throws {

@@ -16,12 +16,18 @@ xcrun simctl install "$SIMULATOR_UDID" "$out/build/Build/Products/Debug-iphonesi
 data=$(xcrun simctl get_app_container "$SIMULATOR_UDID" "$app" data)
 log="$data/Documents/checks.txt"
 cases=(native)
-if [[ "${1:-}" == --online ]]; then cases+=(youtube soundcloud); fi
+if [[ "${1:-}" == --download ]]; then cases=(download); fi
+if [[ "${1:-}" == --online ]]; then cases+=(discovery autocomplete youtube soundcloud youtube-background soundcloud-background); fi
 for test in "${cases[@]}"; do
     echo "Musica · $test"
     : > "$log"
     SIMCTL_CHILD_MUSICA_TEST="$test" xcrun simctl launch --terminate-running-process "$SIMULATOR_UDID" "$app"
+    switched=0
     for ((i=0;i<60;i++)); do
+        if [[ "$test" == *-background && "$switched" == 0 ]] && grep -q '^BACKGROUND_READY' "$log"; then
+            xcrun simctl launch "$SIMULATOR_UDID" com.apple.Preferences
+            switched=1
+        fi
         if grep -qE '^(FAIL|SUCCESS)' "$log"; then break; fi
         sleep 1
     done

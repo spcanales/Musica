@@ -49,11 +49,90 @@ public final class Playback extends Service {
     String error;
     Track current;
     Runnable listener;
+    Offline offline;
+    CollectionsStore library;
+    CollectionsStore.Playlist list;
+    boolean preview, shuffle, mini;
+    int repeat;
+    private final ArrayList<Track> shuffled=new ArrayList<>();
+    private Track original;
+    private long offset;
+    private boolean resume;
+    private List<Track> tracks(){ return list==null?queue:list.tracks; }
+    private List<Track> order(){ return shuffle && !dj?shuffled:tracks(); }
+    private void rebuild() {
+        shuffled.clear();
+        if(shuffle) {
+            shuffled.addAll(tracks());
+            Collections.shuffle(shuffled);
+            if(shuffled.remove(preview?original:current))shuffled.add(0,preview?original:current);
+        }
+        if(!mixing) discard();
+    }
+    void modes(boolean random,int loop,boolean compact) {
+        boolean reset=shuffle!=random;
+        shuffle=random;repeat=loop;mini=compact;
+        if(reset)rebuild(); else if(!mixing)discard();
+        save();changed();
+    }
+    void playList(CollectionsStore.Playlist selected,Track track) {
+        if(!selected.tracks.contains(track))return;
+        endPreview(false);
+        list=selected;
+        select(track);
+    }
+    void editList(CollectionsStore.Playlist p) {
+        library.save();
+        if(p==list) {
+            Track was=preview?original:current;
+            if(!p.tracks.contains(was) || !library.lists.containsKey(p.id)) {
+                endPreview(false);
+                stop();
+                if(p.tracks.isEmpty()||!library.lists.containsKey(p.id))list=null;
+                current=tracks().isEmpty()?null:tracks().get(0);
+                savedPosition=0;
+            }
+            history.retainAll(tracks());
+            played.retainAll(tracks());
+            cancelScan();cancelFade();rebuild();save();
+        }
+        changed();
+    }
+    void favorite(Track t) {
+        CollectionsStore.Playlist p=library.favorites;
+        if(!p.tracks.remove(p.find(t)))p.add(t);
+        editList(p);
+    }
+    void listen(Track t) {
+        if(preview && current.url.equals(t.url)){toggle();return;}
+        if(!preview){original=current;offset=position();resume=playing;}
+        preview=true;
+        open(t,0);
+    }
+    void endPreview(boolean restore) {
+        if(!preview)return;
+        stop();
+        preview=false;
+        current=original;original=null;
+        savedPosition=offset;
+        error=null;
+        if(restore && resume && current!=null)open(current,savedPosition);
+        else {save();changed();}
+    }
+    private Sources.Audio audio(Track t,boolean refresh) throws Exception {
+        java.io.File file=offline.file(t);
+        return file!=null?new Sources.Audio(android.net.Uri.fromFile(file).toString(),false):sources.resolve(t,refresh);
+    }
 
     @Override public IBinder onBind(Intent intent) { return new Connection(); }
     @Override public void onCreate() {
         super.onCreate();
         prefs = getSharedPreferences("player", MODE_PRIVATE);
+        library=new CollectionsStore(prefs);
+        offline=new Offline(this,()->{if(!destroyed && listener!=null)listener.run();});
+        shuffle=prefs.getBoolean("shuffle",false);
+        repeat=prefs.getInt("repeat",0);
+        mini=prefs.getBoolean("mini",false);
         tone = new Tone(prefs);
         seconds = prefs.getInt("seconds", 60);
         fade = prefs.getInt("fade", 6);
@@ -61,11 +140,14 @@ public final class Playback extends Service {
         try {
             JSONArray saved = new JSONArray(prefs.getString("queue","[]"));
             for (int i = 0; i < saved.length(); i++) queue.add(Track.from(saved.getJSONObject(i)));
-            if (!queue.isEmpty()) {
-                current = queue.get(Math.min(queue.size()-1, Math.max(0,prefs.getInt("index",0))));
+            list=library.lists.get(prefs.getString("activeList",""));
+            if(list!=null && list.tracks.isEmpty())list=null;
+            if (!tracks().isEmpty()) {
+                current = tracks().get(Math.min(tracks().size()-1, Math.max(0,prefs.getInt("index",0))));
                 savedPosition = prefs.getLong("position",0);
             }
         } catch (JSONException ignored) { queue.clear(); }
+        rebuild();
         getSystemService(NotificationManager.class).createNotificationChannel(
             new NotificationChannel("audio","Reproducción",NotificationManager.IMPORTANCE_LOW));
         session = new MediaSession(this, "Musica");
@@ -182,8 +264,10 @@ public final class Playback extends Service {
         try {
             for (Track t : queue) items.put(t.json());
         } catch (JSONException e) { return; }
-        prefs.edit().putString("queue",items.toString()).putInt("index",queue.indexOf(current))
-            .putLong("position",position()).putInt("seconds",seconds).putInt("fade",fade)
+        prefs.edit().putString("queue",items.toString()).putInt("index",tracks().indexOf(preview?original:current))
+            .putString("activeList",list==null?"":list.id)
+            .putBoolean("shuffle",shuffle).putInt("repeat",repeat).putBoolean("mini",mini)
+            .putLong("position",preview?offset:position()).putInt("seconds",seconds).putInt("fade",fade)
             .putBoolean("dj",dj).apply();
     }
     long position() { return active == null || active.loading ? savedPosition : active.player.getCurrentPosition(); }
@@ -192,7 +276,13 @@ public final class Playback extends Service {
         return current == null ? 0 : current.duration;
     }
     long buffered() { return active == null ? 0 : active.player.getBufferedPosition(); }
-    Track upcoming() { return standby != null ? standby.track : Mix.next(queue,current,played,dj); }
+    private Track following(boolean manual) {
+        if(preview||current==null)return null;
+        if(!dj && repeat==2 && !manual)return current;
+        Track next=Mix.next(order(),current,played,dj);
+        return next==null && !dj && repeat==1 && !order().isEmpty()?order().get(0):next;
+    }
+    Track upcoming() { return standby != null ? standby.track : following(false); }
     String state() {
         if (error != null) return error;
         if (mixing) return "Mezclando con " + standby.track.title;
@@ -238,7 +328,7 @@ public final class Playback extends Service {
             if (this == active) savedPosition = pos;
             network.execute(() -> {
                 try {
-                    Sources.Audio src = sources.resolve(track, retries > 0);
+                    Sources.Audio src = audio(track, retries > 0);
                     handler.post(() -> {
                         if (released) return;
                         MediaItem.Builder item = new MediaItem.Builder().setUri(src.url);
@@ -314,15 +404,17 @@ public final class Playback extends Service {
             if (selected == null) selected = match;
         }
         if (selected == null) return;
-        if (play) select(selected);
+        if (play) { endPreview(false); list=null; select(selected); }
         else {
             if (current == null) current = selected;
+            if (list==null && shuffle && !dj) { for(Track t:queue)if(!shuffled.contains(t))shuffled.add(t); }
             save();
             changed();
         }
     }
     void remove(Track item) {
-        if (item == current) {
+        if(list==null && preview && item==original)endPreview(false);
+        if (list==null && item == current) {
             int pos = queue.indexOf(item);
             stop();
             queue.remove(item);
@@ -333,8 +425,7 @@ public final class Playback extends Service {
             if (standby != null && standby.track == item) cancelFade();
             queue.remove(item);
         }
-        history.removeIf(t -> t == item);
-        played.remove(item);
+        if(list==null){history.removeIf(t -> t == item);played.remove(item);rebuild();}
         save();
         changed();
     }
@@ -343,6 +434,7 @@ public final class Playback extends Service {
         item.phase = -1;
         item.scanned = bpm > 0;
         if (scanning == item) cancelScan();
+        library.save();
         save();
         changed();
     }
@@ -356,15 +448,16 @@ public final class Playback extends Service {
         fade = Math.max(1,Math.min(Math.min(12,seconds/2),overlap));
         dj = enabled;
         anchor = position();
-        if (current != null) played.add(current);
+        if (current != null && !preview) played.add(current);
+        rebuild();
         save();
         changed();
     }
     private void cancelScan() { scanGeneration++; scanning = null; }
     private void scan() {
         if (scanning != null || scanned >= 5) return;
-        for (int i = 0, start = queue.indexOf(current); i < queue.size(); i++) {
-            Track t = queue.get((start+i)%queue.size());
+        for (int i = 0, start = tracks().indexOf(current); start>=0 && i < tracks().size(); i++) {
+            Track t = tracks().get((start+i)%tracks().size());
             if (t.scanned || t.bpm > 0 || (t != current && played.contains(t))) continue;
             int generation = scanGeneration;
             scanning = t;
@@ -373,7 +466,7 @@ public final class Playback extends Service {
                 float[] bpm = null;
                 try {
                     if (generation != scanGeneration) return;
-                    bpm = Mix.scan(this,sources.resolve(t,false),() -> generation != scanGeneration);
+                    bpm = Mix.scan(this,audio(t,false),() -> generation != scanGeneration);
                 } catch (Exception ignored) { /* An unknown tempo falls back to queue order. */ }
                 final float[] result = bpm;
                 handler.post(() -> {
@@ -393,6 +486,10 @@ public final class Playback extends Service {
         }
     }
     void select(Track t) {
+        endPreview(false);
+        if(list!=null && !list.tracks.contains(t))list=null;
+        current=t;
+        rebuild();
         played.clear();
         history.clear();
         open(t,0);
@@ -404,7 +501,7 @@ public final class Playback extends Service {
         current = t;
         active = null;
         anchor = savedPosition = ms;
-        played.add(t);
+        if(!preview)played.add(t);
         scanned = 0;
         if (!begin()) return;
         active = new Deck(t);
@@ -458,24 +555,28 @@ public final class Playback extends Service {
         }
     }
     void previous() {
+        if(preview){seek(0);return;}
         if (current == null) return;
         if (!history.isEmpty()) {
             played.remove(current);
             open(history.removeLast(),0);
         } else {
-            int i = queue.indexOf(current);
-            if (i > 0) select(queue.get(i-1));
+            int i = order().indexOf(current);
+            if (i > 0) open(order().get(i-1),0);
             else seek(0);
         }
     }
     void next() { advance(false); }
     private void advance(boolean ended) {
-        Track next = upcoming();
+        if(preview){endPreview(true);return;}
+        if(!ended && !dj && repeat==2)discard();
+        Track next = standby!=null?standby.track:following(!ended);
         if (next == null) {
             if (ended) { stop(); savedPosition = 0; save(); changed(); }
             return;
         }
-        history.addLast(current);
+        if(next!=current && current!=null)history.addLast(current);
+        if(history.size()>500)history.removeFirst();
         if (standby == null) { open(next,0); return; }
         cancelScan();
         Deck old = active;
@@ -511,15 +612,15 @@ public final class Playback extends Service {
         if (standby != null) standby.player.setVolume((float)Math.sin(ratio*Math.PI/2)*duck);
     }
     private void plan() {
-        if (active == null || !active.player.isPlaying()) return;
-        if (dj && queue.size()>1) scan();
+        if (preview || active == null || !active.player.isPlaying()) return;
+        if (dj && tracks().size()>1) scan();
         long limit = anchor + seconds*1000L;
         long end = duration() > 0 ? Math.min(duration(),limit) : limit;
         long p = position();
-        Track next = Mix.next(queue,current,played,dj);
+        Track next = following(false);
         if (next == null) return;
         if (!dj && (duration() <= 0 || duration()-p > 30000)) return;
-        if (!dj && played.contains(next)) return;
+        if (!dj && (next==current || repeat==0 && played.contains(next))) return;
         if (standby == null || standby.track != next && end - p > (fade+2)*1000L) {
             discard();
             standby = new Deck(next);
@@ -559,7 +660,7 @@ public final class Playback extends Service {
             long now = SystemClock.elapsedRealtime();
             if (now-lastSave > 5000) {
                 lastSave = now;
-                prefs.edit().putLong("position",position()).apply();
+                if(!preview)prefs.edit().putLong("position",position()).apply();
             }
             handler.postDelayed(this,mixing ? 32 : dj ? 110 : 500);
         }
@@ -568,6 +669,7 @@ public final class Playback extends Service {
         destroyed = true;
         listener = null;
         stop();
+        offline.close();
         session.release();
         unregisterReceiver(unplug);
         handler.removeCallbacksAndMessages(null);

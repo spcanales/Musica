@@ -69,6 +69,15 @@ final class Art {
                 case "dj":
                     c.drawCircle(0,0,10,p);c.drawCircle(0,0,3,p);
                     c.drawArc(-7,-7,7,7,190,64,false,p);c.drawArc(-7,-7,7,7,10,64,false,p);break;
+                case "down":
+                    c.drawCircle(0,0,9,p);c.drawLine(0,-5,0,4,p);
+                    c.drawLine(-4,0,0,4,p);c.drawLine(4,0,0,4,p);break;
+                case "saved":
+                    c.drawCircle(0,0,9,p);c.drawLine(-4,0,-1,3,p);c.drawLine(-1,3,5,-4,p);break;
+                case "cancel":
+                    c.drawCircle(0,0,9,p);c.drawLine(-3,-3,3,3,p);c.drawLine(-3,3,3,-3,p);break;
+                case "link":
+                    c.rotate(-45);c.drawRoundRect(-10,-4,0,4,4,4,p);c.drawRoundRect(0,-4,10,4,4,4,p);c.drawLine(-4,0,4,0,p);break;
                 case "files":
                     Path folder=new Path();folder.moveTo(-10,-7);folder.lineTo(-2,-7);folder.lineTo(1,-4);
                     folder.lineTo(10,-4);folder.lineTo(10,8);folder.lineTo(-10,8);folder.close();c.drawPath(folder,p);

@@ -4,6 +4,22 @@
 
 Para teléfonos **ARM64 con Android 8.0 o posterior**. Abre el APK en el teléfono y confirma la instalación. El paquete firmado `local.musica.player` conserva la cola y los ajustes al instalar una actualización compatible. La alpha de prueba usa otro identificador (`local.musica.player.alpha`) y conserva sus propios datos.
 
+## Novedades del código fuente
+
+El APK de la release 1.5.5 es anterior a estas mejoras. Para probarlas, compila la rama principal.
+
+- Abre **Listas** junto al icono de carpeta. Crea una lista, guarda la cola o abre **Tus me gusta**. En el menú de cada pista puedes cambiar el orden, quitarla o añadirla a otra lista.
+- Las sugerencias combinan artistas y pistas relacionadas con otras listas y la cola mediante ALS local. Pulsa **▶** para escuchar, **+** para añadir sin interrumpir y **×** para volver a la pista anterior. Mantén pulsada una sugerencia para descartarla.
+- Pulsa la flecha de descarga en la cola, o usa el menú de la lista, para guardar audio autorizado de un enlace directo HTTPS de hasta 250 MB. Para pistas de catálogo puedes vincular tu propio enlace a un archivo autorizado. Las URL temporales de streaming no se guardan. El progreso permite cancelar. Pulsa la marca para eliminar una copia de **Listas → Descargas**.
+- Toca el corazón para marcar favoritos, la flecha del reproductor para compactarlo y los controles laterales para alternar orden aleatorio y repetición. DJ tiene prioridad sobre ambos modos.
+- Al escribir en la búsqueda aparecen artistas, canciones y frases. Usa **↖** para completar una consulta.
+
+<p align="center">
+  <img src="../assets/android-search.png" width="31%" alt="Autocompletado">
+  <img src="../assets/android-playlist.png" width="31%" alt="Lista y escucha previa">
+  <img src="../assets/android-offline.png" width="31%" alt="Descargas y controles de reproducción">
+</p>
+
 ## Uso
 
 1. Elige **YouTube Music** o **SoundCloud**, escribe una búsqueda y pulsa la flecha. También puedes pegar un enlace HTTPS, compartirlo desde otra aplicación o elegir archivos con el icono de carpeta.
@@ -29,7 +45,7 @@ El panel incluye **by sp001**, los créditos de Senthym y sus bibliotecas, un en
 - Dos reproductores [Media3](https://developer.android.com/media/media3/exoplayer) con precarga, controles multimedia y reproducción en segundo plano. El DJ espera a que la siguiente pista tenga audio preparado. Si falla el acceso a una pista, puede ser necesario reintentar.
 - El detector de tempo y el cálculo del inicio del fundido se comparten con escritorio en [Rust](../src/audio/beat.rs). La app mantiene el tono original. Busca el BPM más cercano entre las pistas analizadas y sigue el orden de la cola si no hay una estimación fiable. Limita el análisis a cinco pistas nuevas por turno y a 1 MiB de audio por pista remota, además de la precarga. El análisis HLS se limita a listas finitas sin cifrar.
 - Cada reproductor procesa audio PCM de 16 bits mono o estéreo con el [ecualizador de escritorio](../src/audio/eq_dsp.rs). Los filtros cambian en 15 ms, con memoria independiente por pista. Otros formatos de salida se reproducen sin ecualizar.
-- No incluye sincronización con el Mac, descargas sin conexión ni recomendaciones ALS.
+- Las listas, los favoritos y las descargas se guardan en este dispositivo.
 
 ## Compilar
 

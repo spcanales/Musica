@@ -20,6 +20,9 @@ FILES = (
     "ios/Assets.xcassets/AppIcon.appiconset/Musica.png",
     "ios/Assets.xcassets/Brand.imageset/Contents.json",
     "ios/Assets.xcassets/Brand.imageset/Musica.png",
+    "ios/Probe/Apollo.swift", "ios/Probe/Bridge.c", "ios/Probe/musica_stream.py",
+    "ios/Probe/prepare.sh", "ios/Probe/embed.sh",
+    "assets/ios-autocomplete.png", "assets/ios-offline.png", "assets/ios-discovery.png",
     "assets/ios-home.png", "assets/ios-native.png", "assets/ios-dj.png", "assets/ios-eq.png",
 )
 
@@ -35,10 +38,13 @@ def package(version, build, libs):
     out = ROOT / "dist" / "Musica-iOS-Xcode.zip"
     out.parent.mkdir(exist_ok=True)
     swift = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "ios/Musica").glob("*.swift"))
+    wheels = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "macos/runtime").glob("*.whl"))
+    if not any(name.startswith("macos/runtime/yt_dlp-") for name in wheels):
+        raise ValueError("Falta yt-dlp para la edición nativa opcional")
     if "ios/Musica/MusicaApp.swift" not in swift:
         raise ValueError("No se encuentra la app de iPhone")
     with ZipFile(out, "w", compression=ZIP_DEFLATED) as archive:
-        for name in (*FILES, *DSP, *swift):
+        for name in (*FILES, *DSP, *swift, *wheels):
             path = ROOT / name
             if not path.is_file() or path.resolve() != path:
                 raise ValueError(name)
