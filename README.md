@@ -1,15 +1,42 @@
 <div align="center">
   <img src="assets/icon-256.png" alt="Icono de Musica" width="116">
-  <h1>Musica para macOS, Debian y Android</h1>
+  <h1>Musica para macOS, Debian, Android e iOS</h1>
   <p>Tu biblioteca local, YouTube Music y SoundCloud con modo DJ y ecualizador en tiempo real.</p>
   <p>
     <a href="https://github.com/spcanales/Musica/releases/latest/download/Musica-arm64.zip"><img src="assets/descargar-mac.svg" width="264" alt="Descargar Musica para Mac con Apple Silicon"></a>
     <a href="https://github.com/spcanales/Musica/releases/latest/download/Musica-linux-amd64.deb"><img src="assets/descargar-amd64.svg" width="264" alt="Descargar para Debian · Intel / AMD (.deb)"></a>
     <a href="https://github.com/spcanales/Musica/releases/latest/download/Musica-linux-arm64.deb"><img src="assets/descargar-arm64.svg" width="264" alt="Descargar para Debian · ARM64 (.deb)"></a>
     <a href="https://github.com/spcanales/Musica/releases/latest/download/Musica-android-arm64.apk"><img src="assets/descargar-android.svg" width="264" alt="Descargar Musica para Android ARM64 (APK)"></a>
+    <a href="https://github.com/spcanales/Musica/releases/latest/download/Musica-iOS-Xcode.zip"><img src="assets/descargar-ios.svg" width="264" alt="Descargar el proyecto de Musica para iPhone con Xcode"></a>
   </p>
-  <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y sumas SHA-256</a> · <a href="#macos">Mac con Apple Silicon</a> · <a href="packaging/debian/README.md">Guía para Debian</a> · <a href="android/README.md">Guía para Android</a></p>
+  <p><a href="https://github.com/spcanales/Musica/releases/latest">Última versión y sumas SHA-256</a> · <a href="#macos">Mac con Apple Silicon</a> · <a href="packaging/debian/README.md">Guía para Debian</a> · <a href="android/README.md">Guía para Android</a> · <a href="#musica-para-iphone">Instalar en iPhone</a></p>
 </div>
+
+## Musica para iPhone
+
+[Descarga el proyecto para Xcode](https://github.com/spcanales/Musica/releases/latest/download/Musica-iOS-Xcode.zip) · [Verificar SHA-256](https://github.com/spcanales/Musica/releases/latest/download/Musica-iOS-Xcode.zip.sha256) · [Guía de iOS](ios/README.md)
+
+Necesitas un **iPhone con iOS 17 o posterior**, un Mac con Apple Silicon, Xcode y una cuenta de Apple. El ZIP incluye el motor Rust compilado para iPhone y simulador. La app se firma con tu cuenta al instalarla desde Xcode.
+
+<p align="center">
+  <a href="assets/ios-home.png"><img src="assets/ios-home.png" width="23%" alt="Inicio de Musica con búsqueda en YouTube Music y SoundCloud"></a>
+  <a href="assets/ios-native.png"><img src="assets/ios-native.png" width="23%" alt="Cola de prueba con selección de 122 BPM para mezclar desde 120 BPM"></a>
+  <a href="assets/ios-dj.png"><img src="assets/ios-dj.png" width="23%" alt="Ajustes de duración y fundido del modo DJ"></a>
+  <a href="assets/ios-eq.png"><img src="assets/ios-eq.png" width="23%" alt="Ecualizador de siete bandas y ocho perfiles"></a>
+</p>
+
+*Inicio, cola, modo DJ y ecualizador en un iPhone 17 Pro simulado con iOS 26.5.*
+
+### Instalar en el iPhone
+
+1. Descarga **Musica-iOS-Xcode.zip**, descomprímelo completo y abre `ios/Musica.xcodeproj`. Mantén las carpetas juntas.
+2. Conecta y desbloquea tu iPhone. Acepta **Confiar** y activa el modo de desarrollador si el dispositivo lo solicita.
+3. En Xcode selecciona el proyecto y el destino **Musica → Signing & Capabilities**. Activa **Automatically manage signing** y elige tu **Personal Team**. Si falta tu cuenta, añádela en **Xcode → Settings → Apple Accounts**. Si el identificador ya está ocupado, usa uno propio.
+4. Selecciona tu iPhone como destino y pulsa **⌘R**. Para actualizar, instala el nuevo proyecto con el mismo equipo e identificador.
+
+El DJ mezcla archivos locales y enlaces directos compatibles. La app detecta el BPM de archivos locales y permite ajustarlo en la cola. El ecualizador funciona con archivos y audio progresivo compatible. YouTube y SoundCloud usan sus reproductores web, se pausan en segundo plano y quedan fuera de la mezcla y la ecualización.
+
+La edición de iOS se añadió a la [release 1.5.5](https://github.com/spcanales/Musica/releases/tag/v1.5.5) después de crear el tag. En esa release elige **Musica-iOS-Xcode.zip**. El archivo **Source code** generado por GitHub corresponde al tag original.
 
 ## Musica 1.5.5 · Actualizaciones en Android
 
@@ -244,11 +271,11 @@ Si hace falta, el script obtiene yt-dlp de su repositorio oficial y verifica la 
 
 ## Publicación con GitHub Actions
 
-Al crear un tag de versión, [Musica para macOS, Debian y Android](https://github.com/spcanales/Musica/actions/workflows/macos.yml) ejecuta las pruebas y compila en paralelo para Apple Silicon, Debian AMD64, Debian ARM64 y Android ARM64. Verifica la firma local del Mac e instala y comprueba cada paquete en Debian 12. El tag determina la versión. En Android comprueba los filtros y el detector de BPM en Rust, compila y firma el APK y verifica el certificado, la versión y la arquitectura. La publicación espera a que terminen correctamente las cuatro compilaciones.
+Al crear un tag de versión, [Musica para macOS, Debian, Android e iOS](https://github.com/spcanales/Musica/actions/workflows/macos.yml) ejecuta las pruebas y compila en paralelo para Apple Silicon, Debian AMD64, Debian ARM64 y Android ARM64. Verifica la firma local del Mac e instala y comprueba cada paquete en Debian 12. El tag determina la versión. En Android comprueba los filtros y el detector de BPM en Rust, compila y firma el APK y verifica el certificado, la versión y la arquitectura. En el mismo Mac compila el motor Rust para iPhone y simulador ARM64. Después abre el ZIP de Xcode y compila ambas variantes sin certificados de Apple. La publicación espera a que pasen todas las comprobaciones.
 
-Cuando GitHub no consigue asignar un equipo Apple Silicon, [el flujo de reintento](.github/workflows/retry-macos.yml) vuelve a solicitar solo el trabajo de macOS hasta dos veces. Conserva las compilaciones de Debian y Android.
+Cuando GitHub no consigue asignar un equipo Apple Silicon, [el flujo de reintento](.github/workflows/retry-macos.yml) vuelve a solicitar solo el trabajo de macOS e iOS hasta dos veces. Conserva las compilaciones de Debian y Android.
 
-Cada release incluye `Musica-arm64.zip`, `Musica-linux-amd64.deb`, `Musica-linux-arm64.deb` y `Musica-android-arm64.apk` con sus sumas SHA-256. Los cuatro botones de descarga apuntan siempre a la última versión estable.
+Cada release incluye `Musica-arm64.zip`, `Musica-linux-amd64.deb`, `Musica-linux-arm64.deb`, `Musica-android-arm64.apk` y `Musica-iOS-Xcode.zip` con sus sumas SHA-256. Los cinco botones de descarga apuntan siempre a la última versión estable.
 
 Para publicar desde el commit actual, sustituye el número de ejemplo por la versión nueva y envía el tag.
 
@@ -257,7 +284,7 @@ git tag v1.5.6
 git push origin v1.5.6
 ```
 
-También se admiten tags sin la `v`. Los sufijos como `-beta.1` y `-rc.1` crean versiones preliminares. Para probar la compilación sin publicar, selecciona **Actions → Musica para macOS, Debian y Android → Run workflow**. Marca **Compilar solo el APK para Android** para omitir Mac y Debian. Los instaladores generados quedan disponibles como artefactos durante siete días.
+También se admiten tags sin la `v`. Los sufijos como `-beta.1` y `-rc.1` crean versiones preliminares. Para probar la compilación sin publicar, selecciona **Actions → Musica para macOS, Debian, Android e iOS → Run workflow**. Marca **Compilar solo el proyecto de iOS** o **Compilar solo el APK para Android** para probar una plataforma. Los archivos generados quedan disponibles como artefactos durante siete días.
 
 ## Pruebas locales
 

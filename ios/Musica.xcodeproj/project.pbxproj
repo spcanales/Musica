@@ -1,0 +1,426 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0DB34ED9D50A586E2E636AE2 /* MusicaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D18E84AD11F6E9A295F5ED0 /* MusicaApp.swift */; };
+		1FBA8EBAA093C6EE96863598 /* Panels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7937B8687EED69A8C5EE9A5 /* Panels.swift */; };
+		3D4077EB894A929D0287FC71 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0A783CC9C0B09349760F9B69 /* Assets.xcassets */; };
+		64C266A3A8914266FF4F8883 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = CA0B073ABF3B32F7510976B8 /* LICENSE */; };
+		A1CA2640CB21AB2748116572 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A959835975817FEB688ED2C /* Library.swift */; };
+		A48586C53067A115427A043E /* Player.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8E86FE3F325A9B6DC1751E /* Player.swift */; };
+		B97813007E64396B84CF9B88 /* Audio.c in Sources */ = {isa = PBXBuildFile; fileRef = 5F78067F9725E0909BED2CA9 /* Audio.c */; };
+		BD3A0F700C1956426C598C03 /* Providers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43CC54F0D5383C94013F75CE /* Providers.swift */; };
+		C95BD2FC35F1874113875C08 /* SimulatorCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CF4DB5561B8BC49B5FF3EBF /* SimulatorCheck.swift */; };
+		D1879B771C7452078FDAE1C4 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2027FCB70E4A951CB2FB6F2 /* Foundation.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0A783CC9C0B09349760F9B69 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0D18E84AD11F6E9A295F5ED0 /* MusicaApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MusicaApp.swift; sourceTree = "<group>"; };
+		1CF4DB5561B8BC49B5FF3EBF /* SimulatorCheck.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SimulatorCheck.swift; sourceTree = "<group>"; };
+		229252712BB8B5419C1B0046 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		2A959835975817FEB688ED2C /* Library.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+		346A0C242FE0CD997B32D802 /* Musica.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Musica.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		43CC54F0D5383C94013F75CE /* Providers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Providers.swift; sourceTree = "<group>"; };
+		5AC25B657E15334C876302E8 /* DSP.rs */ = {isa = PBXFileReference; includeInIndex = 1; path = DSP.rs; sourceTree = "<group>"; };
+		5F78067F9725E0909BED2CA9 /* Audio.c */ = {isa = PBXFileReference; includeInIndex = 1; path = Audio.c; sourceTree = "<group>"; };
+		A7937B8687EED69A8C5EE9A5 /* Panels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Panels.swift; sourceTree = "<group>"; };
+		CA0B073ABF3B32F7510976B8 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
+		D2027FCB70E4A951CB2FB6F2 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		DB8E86FE3F325A9B6DC1751E /* Player.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
+		E0ED18BF2C27A7947F0424E0 /* build-rust.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "build-rust.sh"; sourceTree = "<group>"; };
+		F7CDA528A9A840DF024A0F05 /* Audio.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Audio.h; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		37896094020C7CB50BE36D0F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D1879B771C7452078FDAE1C4 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3B4AB0A52338243033B73A42 /* Musica */ = {
+			isa = PBXGroup;
+			children = (
+				2A959835975817FEB688ED2C /* Library.swift */,
+				0D18E84AD11F6E9A295F5ED0 /* MusicaApp.swift */,
+				A7937B8687EED69A8C5EE9A5 /* Panels.swift */,
+				DB8E86FE3F325A9B6DC1751E /* Player.swift */,
+				43CC54F0D5383C94013F75CE /* Providers.swift */,
+				1CF4DB5561B8BC49B5FF3EBF /* SimulatorCheck.swift */,
+			);
+			name = Musica;
+			path = Musica;
+			sourceTree = "<group>";
+		};
+		76F4F125E86018D0B6F14700 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				346A0C242FE0CD997B32D802 /* Musica.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7A0852304B31914F9A0309DC = {
+			isa = PBXGroup;
+			children = (
+				76F4F125E86018D0B6F14700 /* Products */,
+				9E46DC851DCE5293256FC0DB /* Frameworks */,
+				3B4AB0A52338243033B73A42 /* Musica */,
+				F0833B9AE97B18FC19440AF7 /* Native */,
+				229252712BB8B5419C1B0046 /* Info.plist */,
+				E0ED18BF2C27A7947F0424E0 /* build-rust.sh */,
+				0A783CC9C0B09349760F9B69 /* Assets.xcassets */,
+				CA0B073ABF3B32F7510976B8 /* LICENSE */,
+			);
+			sourceTree = "<group>";
+		};
+		8BEFD3932DF0E8F4EBC8257B /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				D2027FCB70E4A951CB2FB6F2 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		9E46DC851DCE5293256FC0DB /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				8BEFD3932DF0E8F4EBC8257B /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F0833B9AE97B18FC19440AF7 /* Native */ = {
+			isa = PBXGroup;
+			children = (
+				5F78067F9725E0909BED2CA9 /* Audio.c */,
+				F7CDA528A9A840DF024A0F05 /* Audio.h */,
+				5AC25B657E15334C876302E8 /* DSP.rs */,
+			);
+			name = Native;
+			path = Native;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EEEC90873798F6C478985E32 /* Musica */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 24380F06632392861E98058A /* Build configuration list for PBXNativeTarget "Musica" */;
+			buildPhases = (
+				63CC812E68FD645389CB0EDC /* Compilar el motor de audio Rust */,
+				62CB25137DD909ACE56B863C /* Sources */,
+				37896094020C7CB50BE36D0F /* Frameworks */,
+				BA71A176A7CFEFD4A10EE1FE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Musica;
+			productName = Musica;
+			productReference = 346A0C242FE0CD997B32D802 /* Musica.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BC9016071B0FDBFC71FAF4DC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					EEEC90873798F6C478985E32 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 2FCEE467763E63804D003061 /* Build configuration list for PBXProject "Musica" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 7A0852304B31914F9A0309DC;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 76F4F125E86018D0B6F14700 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EEEC90873798F6C478985E32 /* Musica */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BA71A176A7CFEFD4A10EE1FE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3D4077EB894A929D0287FC71 /* Assets.xcassets in Resources */,
+				64C266A3A8914266FF4F8883 /* LICENSE in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		63CC812E68FD645389CB0EDC /* Compilar el motor de audio Rust */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/build-rust.sh",
+				"$(SRCROOT)/Native/DSP.rs",
+				"$(SRCROOT)/../src/audio/eq_dsp.rs",
+				"$(SRCROOT)/../src/audio/beat.rs",
+				"$(SRCROOT)/../android/native/mix.rs",
+				"$(SRCROOT)/../android/native/eq.rs",
+			);
+			name = "Compilar el motor de audio Rust";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/libMusicaDSP.a",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "bash \"$SRCROOT/build-rust.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		62CB25137DD909ACE56B863C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1CA2640CB21AB2748116572 /* Library.swift in Sources */,
+				0DB34ED9D50A586E2E636AE2 /* MusicaApp.swift in Sources */,
+				1FBA8EBAA093C6EE96863598 /* Panels.swift in Sources */,
+				A48586C53067A115427A043E /* Player.swift in Sources */,
+				BD3A0F700C1956426C598C03 /* Providers.swift in Sources */,
+				C95BD2FC35F1874113875C08 /* SimulatorCheck.swift in Sources */,
+				B97813007E64396B84CF9B88 /* Audio.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0E22DB589EF6DE7555E648DF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.5.5;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"$(DERIVED_FILE_DIR)/libMusicaDSP.a",
+					"-framework",
+					MediaToolbox,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cl.sp001.musica.ios;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = Native/Audio.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		57EFE43D53849D5BA55487C9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		5D16964BA00A8CCDDF2F428B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.5.5;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"$(DERIVED_FILE_DIR)/libMusicaDSP.a",
+					"-framework",
+					MediaToolbox,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cl.sp001.musica.ios;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = Native/Audio.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E4C5489A423ECF7A98F18467 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		24380F06632392861E98058A /* Build configuration list for PBXNativeTarget "Musica" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0E22DB589EF6DE7555E648DF /* Release */,
+				5D16964BA00A8CCDDF2F428B /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2FCEE467763E63804D003061 /* Build configuration list for PBXProject "Musica" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				57EFE43D53849D5BA55487C9 /* Debug */,
+				E4C5489A423ECF7A98F18467 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BC9016071B0FDBFC71FAF4DC /* Project object */;
+}
