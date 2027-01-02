@@ -1,4 +1,4 @@
-name: Musica para macOS, Debian y Android
+name: Musica para macOS, Debian, Android e iOS
 
 on:
   push:
@@ -9,6 +9,10 @@ on:
       - '[0-9]+.[0-9]+.[0-9]+-*'
   workflow_dispatch:
     inputs:
+      ios_only:
+        description: Compilar solo el proyecto de iOS
+        type: boolean
+        default: false
       android_only:
         description: Compilar solo el APK para Android
         type: boolean
@@ -24,7 +28,7 @@ concurrency:
 jobs:
   build:
     name: Compilar y verificar en Apple Silicon
-    if: (github.event_name == 'workflow_dispatch' && !inputs.android_only) || github.event.created == true
+    if: (github.event_name == 'workflow_dispatch' && (!inputs.android_only || inputs.ios_only)) || github.event.created == true
     runs-on: macos-15
     timeout-minutes: 40
     env:
@@ -49,9 +53,11 @@ jobs:
           rustc --version
 
       - name: Ejecutar las pruebas de Rust
+        if: ${{ !inputs.ios_only }}
         run: cargo test --locked --release -j 3
 
       - name: Verificar el motor de streaming de la distribución
+        if: ${{ !inputs.ios_only }}
         run: |
           set -euo pipefail
           mkdir -p target/stream/data/bin
@@ -62,6 +68,7 @@ jobs:
           codesign --verify --strict yt-dlp
 
       - name: Compilar, firmar y comprobar el ZIP
+        if: ${{ !inputs.ios_only }}
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
@@ -78,6 +85,7 @@ jobs:
           shasum -a 256 Musica-arm64.zip > Musica-arm64.zip.sha256
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !inputs.ios_only }}
         with:
           name: musica-mac
           path: |
@@ -86,9 +94,26 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Compilar y comprobar el proyecto de iOS en iPhone y simulador ARM64
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+          bash ios/ci.sh "$VERSION" "$GITHUB_RUN_NUMBER"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: musica-ios
+          path: |
+            dist/Musica-iOS-Xcode.zip
+            dist/Musica-iOS-Xcode.zip.sha256
+          if-no-files-found: error
+          retention-days: 7
+
   debian:
     name: Debian ${{ matrix.arch }}
-    if: (github.event_name == 'workflow_dispatch' && !inputs.android_only) || github.event.created == true
+    if: (github.event_name == 'workflow_dispatch' && !inputs.android_only && !inputs.ios_only) || github.event.created == true
     strategy:
       fail-fast: false
       matrix:
@@ -121,7 +146,7 @@ jobs:
 
   android:
     name: Android ARM64
-    if: github.event_name == 'workflow_dispatch' || github.event.created == true
+    if: (github.event_name == 'workflow_dispatch' && (!inputs.ios_only || inputs.android_only)) || github.event.created == true
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -187,7 +212,7 @@ jobs:
           pattern: musica-*
           merge-multiple: true
 
-      - name: Publicar las descargas para macOS, Debian y Android
+      - name: Publicar las descargas para macOS, Debian, Android e iOS
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -196,7 +221,7 @@ jobs:
           set -euo pipefail
           test "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
           files=()
-          for package in Musica-arm64.zip Musica-linux-amd64.deb Musica-linux-arm64.deb Musica-android-arm64.apk; do
+          for package in Musica-arm64.zip Musica-linux-amd64.deb Musica-linux-arm64.deb Musica-android-arm64.apk Musica-iOS-Xcode.zip; do
             test -s "$package"
             sha256sum --check "$package.sha256"
             files+=("$package" "$package.sha256")
@@ -225,5 +250,5 @@ jobs:
             flags=(--prerelease --latest=false)
           fi
           gh release create "$TAG" "${files[@]}" --verify-tag "${flags[@]}" \
-            --title "Musica ${TAG#v} para macOS, Debian y Android" --generate-notes \
-            --notes 'Para Mac con Apple Silicon descomprime **Musica-arm64.zip** y arrastra Musica.app a Aplicaciones. Firma local ad hoc, sin notarización de Apple. En Debian descarga **Musica-linux-amd64.deb** (Intel/AMD) o **Musica-linux-arm64.deb** (ARM64) e instala con `sudo apt install ./Musica-linux-$(dpkg --print-architecture).deb`. En Android 8 o superior con ARM64 instala **Musica-android-arm64.apk**. Consulta el README para configurar el streaming. Basado en [Senthym](https://github.com/fabox-os/Senthym) de fabox-os.'
+            --title "Musica ${TAG#v} para macOS, Debian, Android e iOS" --generate-notes \
+            --notes 'Para Mac con Apple Silicon descomprime **Musica-arm64.zip** y arrastra Musica.app a Aplicaciones. Firma local ad hoc, sin notarización de Apple. En Debian descarga **Musica-linux-amd64.deb** (Intel/AMD) o **Musica-linux-arm64.deb** (ARM64) e instala con `sudo apt install ./Musica-linux-$(dpkg --print-architecture).deb`. En Android 8 o superior con ARM64 instala **Musica-android-arm64.apk**. Para iPhone con iOS 17 o posterior, descarga **Musica-iOS-Xcode.zip** en un Mac con Apple Silicon, descomprime el proyecto y abre `ios/Musica.xcodeproj` en Xcode. Elige tu Personal Team y tu iPhone, y pulsa ⌘R. Consulta el README para ver las instrucciones completas. Basado en [Senthym](https://github.com/fabox-os/Senthym) de fabox-os.'

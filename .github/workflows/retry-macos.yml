@@ -2,7 +2,7 @@ name: Reintentar macOS sin equipo disponible
 
 on:
   workflow_run:
-    workflows: ['Musica para macOS, Debian y Android', 'Musica para macOS y Debian']
+    workflows: ['Musica para macOS, Debian, Android e iOS', 'Musica para macOS, Debian y Android', 'Musica para macOS y Debian']
     types: [completed]
 
 permissions:
