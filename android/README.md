@@ -4,9 +4,9 @@
 
 Para teléfonos **ARM64 con Android 8.0 o posterior**. Abre el APK en el teléfono y confirma la instalación. El paquete firmado `local.musica.player` conserva la cola y los ajustes al instalar una actualización compatible. La alpha de prueba usa otro identificador (`local.musica.player.alpha`) y conserva sus propios datos.
 
-## Novedades del código fuente
+## Novedades del APK actualizado de la 1.5.5
 
-El APK de la release 1.5.5 es anterior a estas mejoras. Para probarlas, compila la rama principal.
+Si tienes la primera compilación 1.5.5, [descarga el APK actualizado](https://github.com/spcanales/Musica/releases/download/v1.5.5/Musica-android-arm64.apk) e instálalo sobre la app existente. Conserva la cola y los ajustes. El actualizador solo avisa de versiones superiores. El [código fuente de este APK](https://github.com/spcanales/Musica/tree/124730162fc14b370c06dd2098c3de4a7adc31b9/android) es posterior al tag original.
 
 - Abre **Listas** junto al icono de carpeta. Crea una lista, guarda la cola o abre **Tus me gusta**. En el menú de cada pista puedes cambiar el orden, quitarla o añadirla a otra lista.
 - Las sugerencias combinan artistas y pistas relacionadas con otras listas y la cola mediante ALS local. Pulsa **▶** para escuchar, **+** para añadir sin interrumpir y **×** para volver a la pista anterior. Mantén pulsada una sugerencia para descartarla.

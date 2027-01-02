@@ -48,9 +48,9 @@ El ZIP también incluye los archivos para preparar la [edición nativa experimen
 
 La edición de iOS se añadió a la [release 1.5.5](https://github.com/spcanales/Musica/releases/tag/v1.5.5) después de crear el tag. En esa release elige **Musica-iOS-Xcode.zip**. El archivo **Source code** generado por GitHub corresponde al tag original.
 
-### Android · nuevas funciones en el código fuente
+### Android · APK actualizado de la 1.5.5
 
-La [versión de Android del repositorio](android/README.md) incorpora las mejoras móviles anteriores. Las capturas corresponden al emulador de Android. El APK publicado con la 1.5.5 conserva las funciones de su lanzamiento original.
+El [APK actualizado de Musica 1.5.5](https://github.com/spcanales/Musica/releases/download/v1.5.5/Musica-android-arm64.apk) incluye las mejoras móviles anteriores. Si ya tienes la primera compilación 1.5.5, instala este APK sobre ella sin desinstalar Musica. El actualizador solo avisa de versiones superiores. [Guía de Android](android/README.md).
 
 <p align="center">
   <a href="assets/android-search.png"><img src="assets/android-search.png" width="31%" alt="Búsqueda con autocompletado en Android"></a>
